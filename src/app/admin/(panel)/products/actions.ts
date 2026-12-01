@@ -2,7 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { PUBLIC_CACHE_TAG } from "@/data/db";
-import { requireRole } from "@/server/auth";
+import { requireRole, isReadOnly, readOnlyResult } from "@/server/auth";
 import { rolesFor } from "@/server/rbac";
 import { writeAudit } from "@/server/audit";
 import { productSchema } from "@/server/validators/product";
@@ -19,6 +19,7 @@ function revalidateAll() {
 
 export async function saveProduct(input: unknown & { id?: string }): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("content.edit"));
+  if (isReadOnly(session)) return readOnlyResult();
   const parsed = productSchema.safeParse(input);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
@@ -42,6 +43,7 @@ export async function saveProduct(input: unknown & { id?: string }): Promise<Act
 
 export async function reorderProduct(id: string, dir: "up" | "down"): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("content.edit"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     await moveProduct(id, dir);
     await writeAudit({ userId: session.sub, action: "product.reorder", entity: `Product:${id}` });
@@ -55,6 +57,7 @@ export async function reorderProduct(id: string, dir: "up" | "down"): Promise<Ac
 
 export async function removeProduct(id: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("content.delete"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     await deleteProduct(id);
     await writeAudit({ userId: session.sub, action: "product.delete", entity: `Product:${id}` });

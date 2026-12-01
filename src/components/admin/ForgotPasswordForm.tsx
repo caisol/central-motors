@@ -38,12 +38,12 @@ export default function ForgotPasswordForm() {
   if (noAccount) {
     return (
       <div className="space-y-4">
-        <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">
+        <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">
           You don&apos;t have an account with <strong>{email}</strong>. Please contact the administration to get access.
         </div>
         <button
           onClick={() => { setNoAccount(false); setEmail(""); }}
-          className="text-sm font-semibold text-suzuki-blue"
+          className="text-sm font-semibold text-brand-blue"
         >
           ← Try another email
         </button>
@@ -58,7 +58,7 @@ export default function ForgotPasswordForm() {
           A password-reset link has been sent to <strong>{email}</strong>. Check the inbox (and spam). The link is
           valid for 1 hour.
         </div>
-        <Link href="/admin/login" className="inline-block text-sm font-semibold text-suzuki-blue">← Back to sign in</Link>
+        <Link href="/admin/login" className="inline-block text-sm font-semibold text-brand-blue">← Back to sign in</Link>
       </div>
     );
   }
@@ -66,17 +66,17 @@ export default function ForgotPasswordForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">{error}</div>
+        <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">{error}</div>
       )}
       <div>
         <label className="flabel" htmlFor="email">Email</label>
-        <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@scm.com.pk" className="field" autoComplete="email" />
+        <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@example.com" className="field" autoComplete="email" />
       </div>
-      <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-suzuki-red py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk disabled:opacity-60">
+      <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-brand-primary py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-brand-primary-dk disabled:opacity-60">
         {loading && <Spinner />}
         {loading ? "Sending…" : "Send reset link"}
       </button>
-      <Link href="/admin/login" className="inline-block text-sm font-semibold text-suzuki-blue">← Back to sign in</Link>
+      <Link href="/admin/login" className="inline-block text-sm font-semibold text-brand-blue">← Back to sign in</Link>
     </form>
   );
 }

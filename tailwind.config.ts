@@ -5,29 +5,42 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        suzuki: {
-          red: "#E11622",
-          "red-dk": "#B30F1A",
-          dark: "#06245C", // navy
-          darker: "#081B3E", // footer
-          blue: "#1E55A8",
-          accent: "#2E7BD6",
-          sky: "#7FB0F0",
+        // Theme colours come from CSS variables (see globals.css and src/lib/themes.ts).
+        brand: {
+          primary: "rgb(var(--c-primary) / <alpha-value>)", // main call-to-action
+          "primary-dk": "rgb(var(--c-primary-dk) / <alpha-value>)",
+          dark: "rgb(var(--c-dark) / <alpha-value>)", // headers, hero overlays
+          darker: "rgb(var(--c-darker) / <alpha-value>)", // footer
+          blue: "rgb(var(--c-blue) / <alpha-value>)", // links and active states on white
+          accent: "rgb(var(--c-accent) / <alpha-value>)", // highlights and focus rings
+          sky: "rgb(var(--c-sky) / <alpha-value>)", // light highlight on dark
         },
-        ink: { DEFAULT: "#11161F", soft: "#3A4458", muted: "#626B7C", faint: "#94A1B3" },
-        paper: "#F4F6F9",
-        line: "#E3E7ED",
+        // Text on dark backgrounds (footer, page heroes), tinted per theme.
+        ondark: {
+          DEFAULT: "rgb(var(--c-ondark) / <alpha-value>)",
+          soft: "rgb(var(--c-ondark-soft) / <alpha-value>)",
+          muted: "rgb(var(--c-ondark-muted) / <alpha-value>)",
+          faint: "rgb(var(--c-ondark-faint) / <alpha-value>)",
+        },
+        // Neutrals are per theme too (luxury uses warm ivory and ink).
+        ink: {
+          DEFAULT: "rgb(var(--c-ink) / <alpha-value>)",
+          soft: "rgb(var(--c-ink-soft) / <alpha-value>)",
+          muted: "rgb(var(--c-ink-muted) / <alpha-value>)",
+          faint: "rgb(var(--c-ink-faint) / <alpha-value>)",
+        },
+        paper: "rgb(var(--c-paper) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
-        urdu: ["var(--font-urdu)", "var(--font-body)", "system-ui", "sans-serif"],
       },
       boxShadow: {
         card: "0 1px 3px rgba(16,22,31,.06)",
-        lift: "0 16px 36px rgba(6,36,92,.14)",
-        liftlg: "0 18px 40px rgba(6,36,92,.16)",
-        cta: "0 8px 24px rgba(225,22,34,.3)",
+        lift: "0 16px 36px rgb(var(--c-dark) / .14)",
+        liftlg: "0 18px 40px rgb(var(--c-dark) / .16)",
+        cta: "0 8px 24px rgb(var(--c-primary) / .3)",
       },
       maxWidth: { site: "1240px" },
       keyframes: {

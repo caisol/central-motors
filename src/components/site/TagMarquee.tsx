@@ -27,20 +27,20 @@ export default function TagMarquee({ phrases }: { phrases: string[] }) {
           >
             {p}
           </span>
-          <Spark className="mx-6 h-4 w-4 flex-shrink-0 text-suzuki-red sm:mx-8" />
+          <Spark className="mx-6 h-4 w-4 flex-shrink-0 text-brand-primary sm:mx-8" />
         </span>
       ))}
     </div>
   );
 
   return (
-    <section className="relative overflow-hidden border-y border-white/10 bg-suzuki-darker py-5">
+    <section className="relative overflow-hidden border-y border-white/10 bg-brand-darker py-5">
       {/* subtle brand glows */}
-      <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 h-40 w-64 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(225,22,34,.25),transparent_70%)]" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 top-1/2 h-40 w-64 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(46,123,214,.3),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 h-40 w-64 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgb(var(--c-accent)/.25),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 top-1/2 h-40 w-64 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgb(var(--c-accent)/.3),transparent_70%)]" />
       {/* edge fade */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-16 bg-gradient-to-r from-suzuki-darker to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-16 bg-gradient-to-l from-suzuki-darker to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-16 bg-gradient-to-r from-brand-darker to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-16 bg-gradient-to-l from-brand-darker to-transparent" />
 
       <div className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
         {strip("a")}

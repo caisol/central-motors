@@ -1,12 +1,15 @@
 /**
- * SMTP smoke test — verifies the Titan connection and (optionally) sends one
- * sample of each lead email using the REAL template, so you can confirm
- * delivery + rendering (dark/light, mobile) in the destination inbox.
+ * LOCAL-ONLY SMTP smoke test. Verifies the connection to the Mailpit catcher and
+ * (optionally) sends one sample of each lead email using the REAL template, so you
+ * can check rendering (dark/light, mobile) in the Mailpit inbox at http://127.0.0.1:8026.
  *
- *   node --experimental-strip-types scripts/test-email.mjs          # verify + send
- *   node --experimental-strip-types scripts/test-email.mjs verify   # verify only
+ *   docker compose up -d                                              # starts Mailpit
+ *   node --experimental-strip-types scripts/test-email.mjs            # verify + send
+ *   node --experimental-strip-types scripts/test-email.mjs verify     # verify only
  *
- * Reads SMTP_* / MAIL_* from .env.local.
+ * Reads SMTP_* / MAIL_* from .env.local (or .env). SAFETY: it refuses to run unless
+ * SMTP_HOST is 127.0.0.1 or localhost, so it can only ever reach the local catcher
+ * and can never email a real person.
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -14,10 +17,15 @@ import { dirname, join } from "node:path";
 import nodemailer from "nodemailer";
 import { renderLeadEmail } from "../src/lib/email.ts";
 
-// --- minimal .env.local loader (no extra deps) ---
+// --- minimal .env loader (no extra deps); real environment variables win ---
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-try {
-  const env = readFileSync(join(root, ".env.local"), "utf8");
+for (const file of [".env.local", ".env"]) {
+  let env;
+  try {
+    env = readFileSync(join(root, file), "utf8");
+  } catch {
+    continue;
+  }
   for (const line of env.split(/\r?\n/)) {
     const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
     if (!m) continue;
@@ -25,44 +33,50 @@ try {
     if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
     if (!(m[1] in process.env)) process.env[m[1]] = v;
   }
-} catch {
-  console.error("Could not read .env.local"); process.exit(1);
 }
 
-const { SMTP_HOST = "smtp.titan.email", SMTP_PORT = "465", SMTP_USER, SMTP_PASS } = process.env;
-if (!SMTP_USER || !SMTP_PASS || SMTP_PASS === "REPLACE_WITH_PASSWORD") {
-  console.error("✗ SMTP_USER / SMTP_PASS not set in .env.local"); process.exit(1);
+const SMTP_HOST = (process.env.SMTP_HOST || "127.0.0.1").trim();
+const port = Number(process.env.SMTP_PORT || 1026);
+const LOCAL_HOSTS = ["127.0.0.1", "localhost", "::1"];
+if (!LOCAL_HOSTS.includes(SMTP_HOST.toLowerCase())) {
+  console.error(`✗ Refusing to run: SMTP_HOST is "${SMTP_HOST}". This script only talks to the local Mailpit catcher (127.0.0.1 / localhost).`);
+  process.exit(1);
 }
 
-const port = Number(SMTP_PORT);
+const { SMTP_USER, SMTP_PASS } = process.env;
 const transport = nodemailer.createTransport({
-  host: SMTP_HOST, port, secure: port === 465,
-  auth: { user: SMTP_USER, pass: SMTP_PASS },
-  connectionTimeout: 10000, greetingTimeout: 8000,
+  host: SMTP_HOST,
+  port,
+  secure: false, // Mailpit speaks plain SMTP
+  auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS || "" } : undefined,
+  connectionTimeout: 10000,
+  greetingTimeout: 8000,
 });
 
+// Fictional sample data only: example.com addresses, 555-01xx phone numbers.
 const SAMPLES = {
-  contact: { firstName: "Ahmed", lastName: "Khan", email: "ahmed.khan@example.com", phone: "0300-1234567", method: "WhatsApp", intent: "Buy a vehicle", message: "Salam, I'm interested in the Swift GLX. What's the on-road price and is it available this week?" },
-  inquiry: { product: "Fronx", name: "Sara Malik", phone: "0321-9876543", email: "sara.malik@example.com", cnic: "37405-1234567-8", address: "Bahria Town, Rawalpindi", message: "Please share the GLX 6AT two-tone availability and booking process." },
-  appointment: { name: "M Hammad", phone: "0300-1232132", email: "mhammad@vectortechsol.com", model: "Swift 2018", registration: "RIK-1234", date: "2026-07-02", serviceType: "General service", notes: "Car pulls slightly to the left and AC cooling is weak. Please check during the service." },
+  contact: { firstName: "Jordan", lastName: "Sample", email: "jordan.sample@example.com", phone: "(212) 555-0191", method: "Phone", intent: "Buy a vehicle", message: "Hi, I'm interested in the BMW X3. Is one available for a test drive this week?\n\nDo you also offer leasing?" },
+  inquiry: { product: "BMW X5", name: "Taylor Placeholder", phone: "(212) 555-0192", email: "taylor.placeholder@example.com", address: "123 Placeholder Ave, [City], [ST] 00000", message: "Please share availability and pricing for the X5 xDrive40i." },
+  appointment: { name: "Casey Example", phone: "(212) 555-0193", email: "casey.example@example.com", model: "2019 BMW X3", registration: "ABC-1234", date: "2026-07-02", serviceType: "Scheduled maintenance", notes: "Oil service due and the tire pressure light is on. Please check during the visit." },
 };
 
 async function main() {
-  process.stdout.write(`→ Verifying ${SMTP_HOST}:${port} as ${SMTP_USER} … `);
+  process.stdout.write(`→ Verifying ${SMTP_HOST}:${port} … `);
   await transport.verify();
   console.log("OK ✓");
   if (process.argv[2] === "verify") return;
 
-  const to = process.env.MAIL_TO || SMTP_USER;
-  const from = process.env.MAIL_FROM || `Suzuki Central Motors <${SMTP_USER}>`;
+  const to = process.env.MAIL_TO || "info@example.com";
+  const mailFrom = process.env.MAIL_FROM || "no-reply@example.com";
+  const from = mailFrom.includes("<") ? mailFrom : `[Dealership Name] <${mailFrom}>`;
 
   for (const [kind, data] of Object.entries(SAMPLES)) {
     const { subject, html, text } = renderLeadEmail({ kind, data });
     process.stdout.write(`→ Sending ${kind} (real template) to ${to} … `);
     const info = await transport.sendMail({ from, to, subject: `[TEST] ${subject}`, html, text, replyTo: data.email });
-    console.log(`sent ✓ (${info.messageId})`);
+    console.log(`caught ✓ (${info.messageId})`);
   }
-  console.log("\nDone. Check the inbox for both messages.");
+  console.log("\nDone. Open the Mailpit inbox at http://127.0.0.1:8026 to see the messages.");
 }
 
 main().catch((e) => { console.error("\n✗ FAILED:", e.message); process.exit(1); });

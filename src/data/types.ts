@@ -1,14 +1,16 @@
-export type CategorySlug = "automobiles";
+import type { ThemeId } from "@/lib/themes";
+/** One category per brand. */
+export type CategorySlug = "bmw" | "mercedes-benz" | "audi" | "lexus";
 
 export type Variant = { name: string; price: number };
 
-/* ── Flexible per-car specs (variant comparison + colours) ─────────
+/* ── Flexible per-car specs (variant comparison + colors) ─────────
    Stored as JSON on Product.specs and managed from the admin panel.
    Every part is optional so each car can show only what it has.   */
 
 /** One column of the comparison table (usually a variant). */
 export type SpecColumn = {
-  name: string; // "GL MT", "GLX 6AT Mono"
+  name: string; // trim, e.g. "X3 30 xDrive"
   price?: number; // shown under the column header
   discontinued?: boolean; // renders a badge and dims the column
 };
@@ -22,10 +24,10 @@ export type SpecRow = { label: string; values: SpecValue[] };
 export type SpecGroup = { title: string; rows: SpecRow[] };
 
 export type ProductColor = {
-  name: string; // "Solid White"
-  hex: string; // body colour swatch
-  roofHex?: string; // set for two-tone (roof colour)
-  images?: string[]; // photos of the car in this colour (shown in the gallery)
+  name: string; // paint, e.g. "Alpine White"
+  hex: string; // body color swatch
+  roofHex?: string; // set for two-tone (roof color)
+  images?: string[]; // photos of the car in this color (shown in the gallery)
   discontinued?: boolean;
 };
 
@@ -34,8 +36,6 @@ export type ProductSpecs = {
   colors?: ProductColor[];
   /** Scrolling announcement banner on the car's page. Absent = shown with auto-generated text. */
   announcement?: { enabled: boolean; phrases: string[] };
-  /** Advance registration tax (u/s 231B). Absent = section hidden on the page. */
-  tax?: { filer: number; nonFiler: number };
   /** Spotlight treatment on listing cards (badge + accent ring). Absent = off. */
   highlight?: { enabled: boolean; label: string };
 };
@@ -45,8 +45,8 @@ export type Product = {
   name: string;
   category: CategorySlug;
   desc: string;
-  tag: string; // e.g. "1.3L · Petrol"
-  /** Real spec features scraped from the manufacturer/dealer spec table. */
+  tag: string; // body style, e.g. "Compact SUV"
+  /** Short highlight labels shown on the car page. */
   features: string[];
   variants: Variant[];
   startPrice: number;
@@ -59,7 +59,7 @@ export type Product = {
   brochure?: string | null;
   /** IN_STOCK | COMING_SOON | DISCONTINUED */
   status?: string;
-  /** Flexible per-car comparison matrix + colours (admin-managed). */
+  /** Flexible per-car comparison matrix + colors (admin-managed). */
   specs?: ProductSpecs | null;
 };
 
@@ -98,11 +98,11 @@ export type Settings = {
   siteName: string;
   tagline: string;
   address: string;
-  /** Primary public number (UAN). */
+  /** Main public number. */
   phone: string;
   uan: string;
   tel: string;
-  /** How `tel` is displayed: "ptcl" → local format (0…), "phone" → international (+92…). */
+  /** Kept for schema compatibility; US numbers are shown exactly as stored. */
   telType: "ptcl" | "phone";
   fax: string;
   email: string;
@@ -112,4 +112,8 @@ export type Settings = {
   facebook: string;
   instagram: string;
   youtube: string;
+  /** Default colour theme (Admin → Settings → Appearance). Visitors can override it with ?theme=. */
+  theme: ThemeId;
+  /** Show the floating theme switcher on the public site. */
+  themeSwitcher: boolean;
 };

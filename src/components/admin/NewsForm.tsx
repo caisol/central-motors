@@ -59,7 +59,7 @@ export default function NewsForm({ post }: { post?: NewsFormData }) {
   return (
     <form onSubmit={submit} className="max-w-3xl space-y-6">
       {error && (
-        <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">{error}</div>
+        <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">{error}</div>
       )}
 
       <section className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-card">
@@ -79,7 +79,7 @@ export default function NewsForm({ post }: { post?: NewsFormData }) {
         </div>
         <div>
           <label className="flabel">Cover image</label>
-          <ImageUploader value={cover} onChange={(imgs) => setCover(imgs.slice(-1))} folder="suzuki-central-motors/news" />
+          <ImageUploader value={cover} onChange={(imgs) => setCover(imgs.slice(-1))} folder="dealer-template/news" />
         </div>
       </section>
 
@@ -90,7 +90,7 @@ export default function NewsForm({ post }: { post?: NewsFormData }) {
 
       <div className="flex items-center justify-between">
         <label className="flex items-center gap-2 text-sm font-medium text-ink-soft">
-          <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red" />
+          <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary" />
           Published (visible on the site)
         </label>
         <div className="flex gap-3">

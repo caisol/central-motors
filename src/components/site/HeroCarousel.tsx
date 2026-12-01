@@ -6,16 +6,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export type HeroSlide = {
-  slug: string;
-  name: string;
   kicker: string;
   lead: string;
   big: string;
   sub: string;
-  price: string;
+  /** Full-bleed background photo. */
   image?: string | null;
-  blur?: string;
+  imageAlt?: string;
   tone: string;
+  cta: { href: string; label: string };
+  secondary?: { href: string; label: string };
 };
 
 const INTERVAL = 6000;
@@ -60,14 +60,14 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <section
-      className="relative isolate min-h-[580px] overflow-hidden bg-[#040f28] text-white sm:min-h-[700px] lg:min-h-[760px]"
+      className="relative isolate min-h-[580px] overflow-hidden bg-brand-darker text-white sm:min-h-[700px] lg:min-h-[760px]"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
     >
       {/* ── shared base backdrop (never changes) ─────────────── */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(130%_120%_at_74%_20%,#0a2c70_0%,#061844_48%,#040e26_100%)]" />
-        <div className="absolute -bottom-56 -left-40 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(225,22,34,.16),transparent_65%)] animate-glow" />
+        <div className="hero-bg absolute inset-0 bg-[radial-gradient(130%_120%_at_74%_20%,#0a2c70_0%,#061844_48%,#040e26_100%)]" />
+        <div className="absolute -bottom-56 -left-40 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.16),transparent_65%)] animate-glow" />
         <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:30px_30px]" />
         <div className="absolute inset-0 bg-[radial-gradient(120%_95%_at_50%_42%,transparent_52%,rgba(2,7,20,.8)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-[linear-gradient(to_top,rgba(1,6,20,.9),transparent)]" />
@@ -88,91 +88,64 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             )}
             style={{ transform: active ? "scale(1)" : `scale(1.05) translateX(${dir * 3}%)` }}
           >
-            {/* ambient: blown-up, blurred car → scene shares the car's colour + light */}
+            {/* full-bleed photo with a slow cinematic zoom */}
             {s.image && (
-              <Image
-                src={s.image}
-                alt=""
-                fill
-                priority={idx === 0}
-                sizes="100vw"
-                quality={20}
-                aria-hidden
-                className="scale-[1.7] object-cover object-[70%_40%] opacity-40 blur-[70px] saturate-150"
-              />
+              <div className={cn("absolute inset-0", active && "animate-hero-zoom")}>
+                <Image
+                  src={s.image}
+                  alt={s.imageAlt ?? ""}
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  quality={80}
+                  className="object-cover object-center"
+                />
+              </div>
             )}
-            <div className="absolute inset-0 bg-[radial-gradient(130%_120%_at_74%_20%,rgba(10,44,112,.5)_0%,rgba(6,24,68,.84)_48%,#040e26_100%)]" />
             {/* tone spotlight */}
             <div
-              className="absolute right-[4%] top-[2%] h-[600px] w-[600px] rounded-full blur-[8px] animate-glow"
+              className="hero-glow absolute right-[4%] top-[2%] h-[600px] w-[600px] rounded-full opacity-60 blur-[8px] animate-glow"
               style={{ background: `radial-gradient(circle, ${tone.glow}, transparent 66%)` }}
             />
 
-            {/* the car */}
-            {s.image && (
-              <div className="pointer-events-none absolute z-[1] bottom-[58px] left-0 right-0 top-auto h-[216px] sm:h-[300px] lg:bottom-[9%] lg:left-[36%] lg:right-[-2%] lg:top-[3%] lg:h-auto">
-                <div
-                  className="absolute left-1/2 top-1/2 h-[64%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-50 blur-3xl"
-                  style={{ background: `radial-gradient(ellipse at center, ${tone.rim}, transparent 62%)` }}
-                />
-                <div className={cn("relative h-full w-full", active && "animate-hero-zoom")}>
-                  {/* floor reflection (desktop) */}
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 hidden translate-y-[99%] scale-y-[-1] [mask-image:linear-gradient(to_bottom,rgba(0,0,0,.5),transparent_52%)] lg:block"
-                  >
-                    <Image src={s.image} alt="" fill sizes="66vw" className="object-contain object-bottom opacity-35 blur-[1.5px]" />
-                  </div>
-                  {/* contact shadow */}
-                  <div aria-hidden className="absolute bottom-[3%] left-1/2 h-[30px] w-[66%] -translate-x-1/2 rounded-[100%] bg-black/60 blur-2xl lg:left-[54%] lg:w-[56%]" />
-                  {/* car */}
-                  <Image
-                    src={s.image}
-                    alt={s.name}
-                    fill
-                    priority={idx === 0}
-                    sizes="(max-width:1024px) 100vw, 66vw"
-                    quality={92}
-                    placeholder={s.blur ? "blur" : "empty"}
-                    blurDataURL={s.blur}
-                    className="object-contain object-bottom drop-shadow-[0_30px_38px_rgba(0,0,0,.5)] lg:object-right"
-                  />
-                </div>
-              </div>
-            )}
-
             {/* legibility scrim */}
-            <div className="absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,rgba(4,15,40,.5),rgba(4,15,40,.15)_42%,transparent_60%)] lg:bg-[linear-gradient(to_right,#040f28_9%,rgba(4,15,40,.42)_30%,transparent_54%)]" />
+            <div className="absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,rgba(4,10,20,.82),rgba(4,10,20,.55)_55%,rgba(4,10,20,.7))] lg:bg-[linear-gradient(to_right,rgba(4,10,20,.9)_8%,rgba(4,10,20,.55)_38%,rgba(4,10,20,.1)_70%)]" />
 
             {/* content */}
-            <div className="relative z-[3] mx-auto flex w-full max-w-[1500px] flex-col justify-start px-6 pb-[300px] pt-7 sm:px-8 sm:pb-[390px] lg:min-h-[760px] lg:justify-center lg:px-14 lg:pb-24 lg:pt-24">
-              <div className={cn("max-w-[300px] sm:max-w-[460px]", active ? "pointer-events-auto" : "pointer-events-none")}>
-                <div className={cn("text-[12.5px] font-bold uppercase tracking-[0.22em]", active && "animate-hero-reveal")} style={{ color: tone.accent, animationDelay: "120ms" }}>
+            <div className="relative z-[3] mx-auto flex w-full max-w-[1500px] flex-col justify-start px-6 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:min-h-[760px] lg:justify-center lg:px-14 lg:pb-24 lg:pt-24">
+              <div className={cn("max-w-[340px] sm:max-w-[520px]", active ? "pointer-events-auto" : "pointer-events-none")}>
+                <div className={cn("hero-kicker text-[12.5px] font-bold uppercase tracking-[0.22em]", active && "animate-hero-reveal")} style={{ color: tone.accent, animationDelay: "120ms" }}>
                   {s.kicker}
                 </div>
                 <h1 className="mt-3 font-display font-black uppercase leading-[.92] tracking-tight">
-                  <span className="sr-only">Suzuki {s.name} price in Pakistan, new Suzuki cars at Central Motors Rawalpindi</span>
-                  <span className={cn("block text-[clamp(20px,2.4vw,30px)] text-white/65", active && "animate-hero-reveal")} style={{ animationDelay: "220ms" }}>
+                  {idx === 0 && <span className="sr-only">New BMW, Mercedes-Benz, Audi and Lexus vehicles at our dealership. </span>}
+                  <span className={cn("hero-lead block text-[clamp(20px,2.4vw,30px)] text-white/65", active && "animate-hero-reveal")} style={{ animationDelay: "220ms" }}>
                     {s.lead}
                   </span>
                   <span className={cn("mt-0.5 block text-[clamp(38px,4.8vw,64px)] text-white [text-shadow:0_14px_50px_rgba(0,0,0,.5)]", active && "animate-hero-rise")} style={{ animationDelay: "320ms" }}>
                     {s.big}
                   </span>
                 </h1>
-                <p className={cn("mt-3 line-clamp-2 max-w-[400px] text-[14px] leading-relaxed text-[#C6D4EC] [text-shadow:0_2px_10px_rgba(0,0,0,.5)] sm:text-[15px] lg:mt-4 lg:line-clamp-none", active && "animate-hero-reveal")} style={{ animationDelay: "430ms" }}>
+                <p className={cn("mt-3 line-clamp-2 max-w-[400px] text-[14px] leading-relaxed text-ondark [text-shadow:0_2px_10px_rgba(0,0,0,.5)] sm:text-[15px] lg:mt-4 lg:line-clamp-none", active && "animate-hero-reveal")} style={{ animationDelay: "430ms" }}>
                   {s.sub}
                 </p>
                 <div className={cn("mt-5 flex flex-wrap items-center gap-3 lg:mt-7", active && "animate-hero-reveal")} style={{ animationDelay: "530ms" }}>
                   <Link
-                    href={`/product/${s.slug}`}
+                    href={s.cta.href}
                     tabIndex={active ? undefined : -1}
-                    className="inline-flex items-center gap-2 rounded-full bg-suzuki-red px-7 py-3.5 text-[15px] font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk"
+                    className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-7 py-3.5 text-[15px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk"
                   >
-                    Explore {s.name} →
+                    {s.cta.label} →
                   </Link>
-                  <span className="text-[13px] text-[#9DB4D6]">
-                    Starting at <span className="font-display text-[15px] font-bold text-white">{s.price}</span>
-                  </span>
+                  {s.secondary && (
+                    <Link
+                      href={s.secondary.href}
+                      tabIndex={active ? undefined : -1}
+                      className="inline-flex items-center rounded-full border border-white/30 bg-white/[.06] px-6 py-3.5 text-[15px] font-bold text-white backdrop-blur-sm transition hover:bg-white/[.16]"
+                    >
+                      {s.secondary.label}
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -193,7 +166,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 aria-label={`Slide ${idx + 1}`}
                 className="group grid h-6 w-6 place-items-center"
               >
-                <span className={cn("h-[7px] rounded-full transition-all duration-300", idx === i ? "w-8 bg-suzuki-red" : "w-[7px] bg-white/35 group-hover:bg-white/60")} />
+                <span className={cn("h-[7px] rounded-full transition-all duration-300", idx === i ? "w-8 bg-brand-primary" : "w-[7px] bg-white/35 group-hover:bg-white/60")} />
               </button>
             ))}
           </div>

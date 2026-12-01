@@ -81,7 +81,7 @@ export default function CategoriesClient({
       </PageHeader>
 
       {categories.length === 0 ? (
-        <EmptyState title="No categories yet" hint="Add your first category to organise the lineup." />
+        <EmptyState title="No categories yet" hint="Add your first category to organize the lineup." />
       ) : (
         <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
           <table className="w-full text-left">
@@ -98,14 +98,14 @@ export default function CategoriesClient({
                 <tr key={c.id} className="hover:bg-paper/60">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-suzuki-red/10 text-suzuki-red">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary">
                         <CategoriesIcon className="h-5 w-5" />
                       </span>
                       <span className="font-bold text-ink">{c.name}</span>
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="inline-flex min-w-9 items-center justify-center rounded-full bg-suzuki-blue/10 px-2.5 py-1 text-sm font-bold text-suzuki-blue">
+                    <span className="inline-flex min-w-9 items-center justify-center rounded-full bg-brand-blue/10 px-2.5 py-1 text-sm font-bold text-brand-blue">
                       {c.productCount}
                     </span>
                   </td>
@@ -113,12 +113,12 @@ export default function CategoriesClient({
                   <td className="px-6 py-4">
                     <div className="flex items-center justify-end gap-3">
                       {canEdit && (
-                        <button onClick={() => openEdit(c)} className="text-suzuki-blue hover:text-suzuki-dark" aria-label="Edit">
+                        <button onClick={() => openEdit(c)} className="text-brand-blue hover:text-brand-dark" aria-label="Edit">
                           <EditIcon className="h-5 w-5" />
                         </button>
                       )}
                       {canDelete && (
-                        <button onClick={() => onDelete(c)} disabled={pending} className="text-suzuki-red hover:text-suzuki-red-dk disabled:opacity-50" aria-label="Delete">
+                        <button onClick={() => onDelete(c)} disabled={pending} className="text-brand-primary hover:text-brand-primary-dk disabled:opacity-50" aria-label="Delete">
                           {deletingId === c.id ? <Spinner className="h-5 w-5" /> : <TrashIcon className="h-5 w-5" />}
                         </button>
                       )}
@@ -148,7 +148,7 @@ export default function CategoriesClient({
       >
         <form id="category-form" onSubmit={onSave} className="space-y-5">
           {error && (
-            <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">
+            <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">
               {error}
             </div>
           )}

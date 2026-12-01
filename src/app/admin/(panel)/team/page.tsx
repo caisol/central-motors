@@ -1,6 +1,6 @@
 import { listTeam } from "@/server/services/teamService";
 import { getSession } from "@/server/auth";
-import { can } from "@/server/rbac";
+import { can, canPreview } from "@/server/rbac";
 import TeamClient from "./TeamClient";
 
 export default async function TeamPage() {
@@ -16,8 +16,8 @@ export default async function TeamPage() {
         photoUrl: m.photoUrl ?? "",
         published: m.published,
       }))}
-      canEdit={session ? can(session.role, "content.edit") : false}
-      canDelete={session ? can(session.role, "content.delete") : false}
+      canEdit={session ? canPreview(session.role, "content.edit") : false}
+      canDelete={session ? canPreview(session.role, "content.delete") : false}
     />
   );
 }

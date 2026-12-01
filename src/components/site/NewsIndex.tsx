@@ -52,10 +52,10 @@ export default function NewsIndex({
           >
             <NewsCover src={post.image} alt={post.title} className="h-[190px]" />
             <div className="flex flex-1 flex-col p-5">
-              <div className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-suzuki-red">{formatDateShort(post.date)}</div>
+              <div className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-brand-primary">{formatDateShort(post.date)}</div>
               <h3 className="mt-1.5 font-display text-[17px] font-bold leading-tight text-ink">{post.title}</h3>
               {post.excerpt && <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-relaxed text-ink-muted">{post.excerpt}</p>}
-              <span className="mt-auto pt-3 text-[12.5px] font-bold text-suzuki-blue">Read more →</span>
+              <span className="mt-auto pt-3 text-[12.5px] font-bold text-brand-blue">Read more →</span>
             </div>
           </Link>
         ))}
@@ -66,7 +66,7 @@ export default function NewsIndex({
           <button
             onClick={loadMore}
             disabled={loading}
-            className="rounded-full bg-suzuki-red px-7 py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk disabled:opacity-60"
+            className="rounded-full bg-brand-primary px-7 py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-brand-primary-dk disabled:opacity-60"
           >
             {loading ? "Loading…" : "Load more news"}
           </button>

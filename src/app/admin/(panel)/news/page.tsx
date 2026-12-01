@@ -1,6 +1,6 @@
 import { listNews } from "@/server/services/newsService";
 import { getSession } from "@/server/auth";
-import { can } from "@/server/rbac";
+import { can, canPreview } from "@/server/rbac";
 import NewsClient from "./NewsClient";
 
 export default async function NewsPage({ searchParams }: { searchParams: { filter?: string; q?: string } }) {
@@ -25,8 +25,8 @@ export default async function NewsPage({ searchParams }: { searchParams: { filte
       rows={rows}
       filter={filter}
       search={search}
-      canEdit={session ? can(session.role, "content.edit") : false}
-      canDelete={session ? can(session.role, "content.delete") : false}
+      canEdit={session ? canPreview(session.role, "content.edit") : false}
+      canDelete={session ? canPreview(session.role, "content.delete") : false}
     />
   );
 }

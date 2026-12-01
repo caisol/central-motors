@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireRole } from "@/server/auth";
+import { requireRole, isReadOnly, readOnlyResult } from "@/server/auth";
 import { rolesFor } from "@/server/rbac";
 import { writeAudit } from "@/server/audit";
 import { userCreateSchema, userUpdateSchema } from "@/server/validators/user";
@@ -11,6 +11,7 @@ import type { ActionResult } from "@/lib/action-result";
 
 export async function saveUser(input: unknown & { id?: string }): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("users.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   const id = (input as { id?: string }).id;
   const schema = id ? userUpdateSchema : userCreateSchema;
   const parsed = schema.safeParse(input);

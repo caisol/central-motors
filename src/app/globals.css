@@ -3,60 +3,156 @@
 @tailwind utilities;
 
 @layer base {
+  /* ---- Colour themes (see src/lib/themes.ts). Values are "R G B" so Tailwind
+     opacity modifiers work, e.g. bg-brand-primary/20. Classic is the default. */
+  :root, [data-theme="classic"] {
+    --c-primary: 225 22 34;      /* #E11622 red */
+    --c-primary-dk: 179 15 26;   /* #B30F1A */
+    --c-dark: 6 36 92;           /* #06245C navy */
+    --c-darker: 8 27 62;         /* #081B3E */
+    --c-blue: 30 85 168;         /* #1E55A8 */
+    --c-accent: 46 123 214;      /* #2E7BD6 */
+    --c-sky: 127 176 240;        /* #7FB0F0 */
+    --c-ondark: 195 210 234;
+    --c-ondark-soft: 169 189 219;
+    --c-ondark-muted: 157 180 214;
+    --c-ondark-faint: 126 150 188;
+    /* neutrals (shared by classic and modern) */
+    --c-ink: 17 22 31;           /* #11161F */
+    --c-ink-soft: 58 68 88;      /* #3A4458 */
+    --c-ink-muted: 98 107 124;   /* #626B7C */
+    --c-ink-faint: 148 161 179;  /* #94A1B3 */
+    --c-paper: 244 246 249;      /* #F4F6F9 */
+    --c-line: 227 231 237;       /* #E3E7ED */
+  }
+  [data-theme="modern"] {
+    --c-primary: 29 78 216;      /* #1D4ED8 electric blue */
+    --c-primary-dk: 30 58 138;   /* #1E3A8A */
+    --c-dark: 17 24 39;          /* #111827 charcoal */
+    --c-darker: 11 15 23;        /* #0B0F17 */
+    --c-blue: 51 65 85;          /* #334155 slate */
+    --c-accent: 59 130 246;      /* #3B82F6 */
+    --c-sky: 147 197 253;        /* #93C5FD */
+    --c-ondark: 203 213 225;
+    --c-ondark-soft: 168 179 196;
+    --c-ondark-muted: 148 163 184;
+    --c-ondark-faint: 125 139 161;
+  }
+  /* Luxury: onyx black, antique gold, champagne and warm ivory. Every text pair
+     passes WCAG AA (checked): white on gold 4.9:1, gold link on white 6.3:1,
+     muted ink on ivory 5.4:1, faintest on-dark text 6.1:1. */
+  [data-theme="luxury"] {
+    --c-primary: 142 107 46;     /* #8E6B2E antique gold */
+    --c-primary-dk: 111 82 34;   /* #6F5222 */
+    --c-dark: 18 16 13;          /* #12100D onyx */
+    --c-darker: 10 9 8;          /* #0A0908 */
+    --c-blue: 122 90 34;         /* #7A5A22 gold for links on white */
+    --c-accent: 201 164 92;      /* #C9A45C gold on dark, hairlines */
+    --c-sky: 227 203 151;        /* #E3CB97 champagne */
+    --c-ondark: 233 225 208;     /* #E9E1D0 */
+    --c-ondark-soft: 207 196 174;
+    --c-ondark-muted: 181 169 144;
+    --c-ondark-faint: 156 145 123;
+    --c-ink: 27 24 19;           /* #1B1813 warm ink */
+    --c-ink-soft: 74 66 55;      /* #4A4237 */
+    --c-ink-muted: 106 97 85;    /* #6A6155 */
+    --c-ink-faint: 143 133 118;  /* #8F8576 */
+    --c-paper: 246 241 232;      /* #F6F1E8 ivory */
+    --c-line: 231 223 210;       /* #E7DFD2 */
+  }
+
   html { scroll-behavior: smooth; }
   body { @apply bg-white text-ink font-body antialiased; text-rendering: optimizeLegibility; }
   h1, h2, h3, h4 { @apply font-display tracking-tight; }
-  ::selection { @apply bg-suzuki-red text-white; }
+  ::selection { @apply bg-brand-primary text-white; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
   .skip-link {
-    @apply absolute left-[-999px] top-0 z-[200] rounded-lg bg-suzuki-dark px-4 py-2.5 text-white;
+    @apply absolute left-[-999px] top-0 z-[200] rounded-lg bg-brand-dark px-4 py-2.5 text-white;
   }
   .skip-link:focus { @apply left-3 top-3; }
 }
 
 @layer components {
   .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
-  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.14em] text-suzuki-blue; }
-  .eyebrow-light { @apply text-xs font-bold uppercase tracking-[0.14em] text-suzuki-sky; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.14em] text-brand-blue; }
+  .eyebrow-light { @apply text-xs font-bold uppercase tracking-[0.14em] text-brand-sky; }
   .section-title { @apply font-display text-[clamp(26px,3.4vw,38px)] font-extrabold tracking-tight text-ink; }
 
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2; }
-  .btn-primary { @apply btn bg-suzuki-red px-6 py-3.5 text-sm text-white shadow-cta hover:bg-suzuki-red-dk focus-visible:ring-suzuki-red; }
-  .btn-light { @apply btn bg-white px-6 py-3.5 text-sm text-suzuki-dark shadow-card hover:shadow-lift focus-visible:ring-white; }
-  .btn-ghost { @apply btn border border-line bg-white px-6 py-3.5 text-sm text-suzuki-dark hover:border-suzuki-blue hover:text-suzuki-blue focus-visible:ring-suzuki-blue; }
+  .btn-primary { @apply btn bg-brand-primary px-6 py-3.5 text-sm text-white shadow-cta hover:bg-brand-primary-dk focus-visible:ring-brand-primary; }
+  .btn-light { @apply btn bg-white px-6 py-3.5 text-sm text-brand-dark shadow-card hover:shadow-lift focus-visible:ring-white; }
+  .btn-ghost { @apply btn border border-line bg-white px-6 py-3.5 text-sm text-brand-dark hover:border-brand-blue hover:text-brand-blue focus-visible:ring-brand-blue; }
   .btn-outline-light { @apply btn border border-white/25 bg-white/10 px-6 py-3.5 text-sm text-white hover:bg-white/15; }
 
   .card { @apply rounded-2xl border border-line bg-white shadow-card; }
   .card-lift { @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lift; }
 
-  .field { @apply mt-1.5 w-full rounded-[10px] border border-[#D8DEE8] bg-white px-3.5 py-3 text-[14.5px] text-ink outline-none transition focus:border-suzuki-accent focus:ring-[3px] focus:ring-suzuki-accent/20; }
+  .field { @apply mt-1.5 w-full rounded-[10px] border border-[#D8DEE8] bg-white px-3.5 py-3 text-[14.5px] text-ink outline-none transition focus:border-brand-accent focus:ring-[3px] focus:ring-brand-accent/20; }
   .flabel { @apply text-[12.5px] font-bold text-ink-soft; }
 
   .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-bold text-ink-soft transition; }
-  .chip-active { @apply border-suzuki-dark bg-suzuki-dark text-white; }
+  .chip-active { @apply border-brand-dark bg-brand-dark text-white; }
 
   /* Page hero band (navy) */
-  .page-hero { @apply relative overflow-hidden bg-suzuki-dark py-12 sm:py-[50px]; }
+  .page-hero { @apply relative overflow-hidden bg-brand-dark py-12 sm:py-[50px]; }
 }
 
 @layer utilities {
   .text-balance { text-wrap: balance; }
   .well-stripe {
-    background-image: repeating-linear-gradient(135deg, rgba(6,36,92,.035) 0, rgba(6,36,92,.035) 1px, transparent 1px, transparent 9px);
+    background-image: repeating-linear-gradient(135deg, rgb(var(--c-dark) / .035) 0, rgb(var(--c-dark) / .035) 1px, transparent 1px, transparent 9px);
   }
   .bg-hero {
     background:
-      radial-gradient(600px 600px at 100% -30%, rgba(46,123,214,.5), transparent 65%),
-      radial-gradient(500px 500px at -10% 120%, rgba(225,22,34,.24), transparent 65%),
-      #06245C;
+      radial-gradient(600px 600px at 100% -30%, rgb(var(--c-accent) / .5), transparent 65%),
+      radial-gradient(500px 500px at -10% 120%, rgb(var(--c-primary) / .24), transparent 65%),
+      rgb(var(--c-dark));
   }
   /* nav underline */
   .navlink { position: relative; }
   .navlink::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
-    background: #E11622; transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+    background: rgb(var(--c-primary)); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
   }
   .navlink:hover::after, .navlink[data-active="true"]::after { transform: scaleX(1); }
 }
+
+/* ---- Luxury theme finishing (only under data-theme="luxury") ----------------
+   Serif headings, squarer buttons and cards, gold hairlines, warm hero. */
+html[data-theme="luxury"] { --font-display: var(--font-serif), Georgia, "Times New Roman", serif; }
+html[data-theme="luxury"] :is(h1, h2, h3, h4, .font-display) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums; /* prices: even-height digits, not old-style */
+}
+
+/* Pill buttons become slim rectangles; the main gold buttons get small caps-style text. */
+html[data-theme="luxury"] :is(a, button, summary).rounded-full[class*="px-"] { border-radius: 4px; }
+html[data-theme="luxury"] :is(.btn-primary, a[class~="bg-brand-primary"], button[class~="bg-brand-primary"]) {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  background-image: linear-gradient(135deg, rgb(255 255 255 / .14), transparent 60%);
+}
+html[data-theme="luxury"] :is(.card, .rounded-2xl, .rounded-\[20px\], .rounded-\[18px\], .rounded-\[22px\]) { border-radius: 10px; }
+
+/* The header is tight: its gold button keeps caps but smaller and tighter. */
+html[data-theme="luxury"] .site-header [class~="bg-brand-primary"] { font-size: 11.5px; letter-spacing: .08em; }
+
+/* Section labels get a short gold rule in front. */
+html[data-theme="luxury"] :is(.eyebrow, .eyebrow-light) { display: inline-flex; align-items: center; gap: .75rem; letter-spacing: .22em; }
+html[data-theme="luxury"] :is(.eyebrow, .eyebrow-light)::before { content: ""; width: 28px; height: 1px; background: rgb(var(--c-accent)); }
+
+/* Gold hairline on top of the site header. */
+html[data-theme="luxury"] .site-header { border-top: 2px solid rgb(var(--c-accent)); }
+
+/* Hero: warm black instead of navy, champagne kicker and glow. */
+html[data-theme="luxury"] .hero-bg { background: radial-gradient(130% 120% at 74% 20%, #3a2c17 0%, #17130e 48%, #0a0908 100%); }
+html[data-theme="luxury"] .hero-kicker { color: rgb(var(--c-sky)) !important; }
+html[data-theme="luxury"] .hero-lead { color: rgb(var(--c-sky) / .9); }
+html[data-theme="luxury"] .hero-glow { background: radial-gradient(circle, rgb(var(--c-accent) / .28), transparent 66%) !important; }
+
+/* Cool grey photo wells become warm ivory. */
+html[data-theme="luxury"] :is(.from-\[\#EEF2F8\], .from-\[\#F4F6F9\], .from-\[\#F6F8FB\], .from-\[\#F7F8FB\]) { --tw-gradient-from: #FBF8F2 var(--tw-gradient-from-position); }
+html[data-theme="luxury"] :is(.to-\[\#E2E9F3\], .to-\[\#E7EDF5\], .to-\[\#E3EAF3\], .to-\[\#E9EDF4\]) { --tw-gradient-to: #EEE6D8 var(--tw-gradient-to-position); }

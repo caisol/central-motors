@@ -14,7 +14,7 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 className="font-display text-[28px] font-extrabold tracking-tight text-suzuki-dark sm:text-[34px]">{title}</h1>
+        <h1 className="font-display text-[28px] font-extrabold tracking-tight text-brand-dark sm:text-[34px]">{title}</h1>
         {subtitle && <p className="mt-1 text-[15px] text-ink-muted">{subtitle}</p>}
       </div>
       {children && <div className="flex items-center gap-3">{children}</div>}
@@ -24,10 +24,10 @@ export function PageHeader({
 
 /* ---- Stat card ------------------------------------------------------------ */
 const TONE = {
-  red: { chip: "bg-suzuki-red/10 text-suzuki-red", card: "" },
+  red: { chip: "bg-brand-primary/10 text-brand-primary", card: "" },
   amber: { chip: "bg-amber-100 text-amber-600", card: "" },
   green: { chip: "bg-green-100 text-green-700", card: "" },
-  blue: { chip: "bg-suzuki-blue/10 text-suzuki-blue", card: "" },
+  blue: { chip: "bg-brand-blue/10 text-brand-blue", card: "" },
 } as const;
 
 export function StatCard({
@@ -48,7 +48,7 @@ export function StatCard({
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm font-semibold text-ink-muted">{label}</p>
-          <p className="mt-1 font-display text-3xl font-extrabold text-suzuki-dark">{value}</p>
+          <p className="mt-1 font-display text-3xl font-extrabold text-brand-dark">{value}</p>
           {sub && <p className="mt-1 text-xs text-ink-faint">{sub}</p>}
         </div>
         {icon && <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl", TONE[tone].chip)}>{icon}</span>}
@@ -59,11 +59,11 @@ export function StatCard({
 
 /* ---- Status pill ---------------------------------------------------------- */
 const PILL = {
-  red: "bg-suzuki-red/10 text-suzuki-red",
+  red: "bg-brand-primary/10 text-brand-primary",
   amber: "bg-amber-100 text-amber-700",
   green: "bg-green-100 text-green-700",
   slate: "bg-slate-100 text-slate-600",
-  blue: "bg-suzuki-blue/10 text-suzuki-blue",
+  blue: "bg-brand-blue/10 text-brand-blue",
 } as const;
 
 export function StatusPill({ tone, children }: { tone: keyof typeof PILL; children: React.ReactNode }) {
@@ -74,9 +74,9 @@ export function StatusPill({ tone, children }: { tone: keyof typeof PILL; childr
 
 /* ---- Buttons -------------------------------------------------------------- */
 const BTN = {
-  primary: "bg-suzuki-red text-white shadow-cta hover:bg-suzuki-red-dk",
-  secondary: "border border-line bg-white text-suzuki-dark hover:border-suzuki-blue hover:text-suzuki-blue",
-  danger: "bg-suzuki-red text-white hover:bg-suzuki-red-dk",
+  primary: "bg-brand-primary text-white shadow-cta hover:bg-brand-primary-dk",
+  secondary: "border border-line bg-white text-brand-dark hover:border-brand-blue hover:text-brand-blue",
+  danger: "bg-brand-primary text-white hover:bg-brand-primary-dk",
   ghost: "text-ink-soft hover:bg-paper",
 } as const;
 

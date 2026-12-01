@@ -1,24 +1,26 @@
 /**
  * Renders the REAL lead-email template to HTML files so you can open them in a
- * browser and verify light/dark mode + mobile width before any SMTP send.
+ * browser and check light/dark mode and mobile width. Sends nothing.
  *
- *   node --experimental-strip-types scripts/preview-email.mjs
+ *   node --experimental-strip-types scripts/preview-email.mjs [outDir]
  *
- * Writes preview/contact.html and preview/inquiry.html.
+ * Writes <outDir>/contact.html, inquiry.html and appointment.html
+ * (default outDir: ./preview, which you can delete afterwards).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { renderLeadEmail } from "../src/lib/email.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = join(root, "preview");
+const outDir = process.argv[2] ? resolve(process.argv[2]) : join(root, "preview");
 mkdirSync(outDir, { recursive: true });
 
+// Fictional sample data only: example.com addresses, 555-01xx phone numbers.
 const SAMPLES = {
-  contact: { firstName: "Ahmed", lastName: "Khan", email: "ahmed.khan@example.com", phone: "0300-1234567", method: "WhatsApp", intent: "Buy a vehicle", message: "Salam, I'm interested in the Swift GLX. What's the on-road price and is it available this week?\n\nAlso do you offer leasing?" },
-  inquiry: { product: "Fronx", name: "Sara Malik", phone: "0321-9876543", email: "sara.malik@example.com", cnic: "37405-1234567-8", address: "Bahria Town, Rawalpindi", message: "Please share the GLX 6AT two-tone availability and booking process." },
-  appointment: { name: "M Hammad", phone: "0300-1232132", email: "mhammad@vectortechsol.com", model: "Swift 2018", registration: "RIK-1234", date: "2026-07-02", serviceType: "General service", notes: "Car pulls slightly to the left and AC cooling is weak. Please check during the service." },
+  contact: { firstName: "Jordan", lastName: "Sample", email: "jordan.sample@example.com", phone: "(212) 555-0191", method: "Phone", intent: "Buy a vehicle", message: "Hi, I'm interested in the BMW X3. Is one available for a test drive this week?\n\nDo you also offer leasing?" },
+  inquiry: { product: "BMW X5", name: "Taylor Placeholder", phone: "(212) 555-0192", email: "taylor.placeholder@example.com", address: "123 Placeholder Ave, [City], [ST] 00000", message: "Please share availability and pricing for the X5 xDrive40i." },
+  appointment: { name: "Casey Example", phone: "(212) 555-0193", email: "casey.example@example.com", model: "2019 BMW X3", registration: "ABC-1234", date: "2026-07-02", serviceType: "Scheduled maintenance", notes: "Oil service due and the tire pressure light is on. Please check during the visit." },
 };
 
 for (const [kind, data] of Object.entries(SAMPLES)) {
@@ -26,4 +28,4 @@ for (const [kind, data] of Object.entries(SAMPLES)) {
   writeFileSync(join(outDir, `${kind}.html`), html);
   console.log(`✓ ${kind}.html  —  subject: ${subject}`);
 }
-console.log(`\nOpen the files in ./preview to verify rendering.`);
+console.log(`\nOpen the files in ${outDir} to check the rendering.`);

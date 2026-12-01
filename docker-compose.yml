@@ -1,0 +1,42 @@
+# Local development services. Nothing here is reachable from outside this machine.
+#
+#   db       PostgreSQL 16  -> 127.0.0.1:5433  (DATABASE_URL / DIRECT_URL in .env)
+#   mailpit  Email catcher  -> SMTP 127.0.0.1:1026, web inbox http://127.0.0.1:8026
+#            Mailpit never delivers mail. Every message the app "sends" stays in
+#            the Mailpit inbox, so local testing cannot email a real person.
+#
+# Start:  docker compose up -d
+# Stop:   docker compose down        (add -v to wipe the database)
+
+name: central-motors
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: central
+      POSTGRES_PASSWORD: central_local_dev
+      POSTGRES_DB: central_motors
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U central -d central_motors"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "127.0.0.1:1026:1025"
+      - "127.0.0.1:8026:8025"
+
+volumes:
+  db-data:

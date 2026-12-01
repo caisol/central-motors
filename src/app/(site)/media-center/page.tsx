@@ -5,14 +5,14 @@ import { albums } from "@/data";
 
 export const metadata: Metadata = {
   title: "Media Center",
-  description: "Moments from our Suzuki showroom, workshop, campaigns and customer events in Rawalpindi and Islamabad.",
+  description: "Photos from our showroom, service center and customer events. Album titles and captions are placeholders.",
   alternates: { canonical: "/media-center" },
 };
 
 export default function MediaCenterPage() {
   return (
     <>
-      <PageHero eyebrow="Gallery" title="Media Center" subtitle="Moments from our showroom, workshop, campaigns and customer events. Tap an album to view." />
+      <PageHero eyebrow="Gallery" title="Media Center" subtitle="Moments from our showroom, service center and customer events. Tap an album to view." />
       <section className="container-site py-10 pb-20">
         <MediaGallery albums={albums} />
       </section>

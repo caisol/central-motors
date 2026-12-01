@@ -14,7 +14,7 @@ type Blackout = { id: string; date: string; reason: string | null };
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 const timeCls =
-  "h-10 rounded-lg border border-line bg-white px-2.5 text-[13.5px] font-semibold text-ink focus:border-suzuki-blue focus:outline-none disabled:bg-paper disabled:text-ink-faint";
+  "h-10 rounded-lg border border-line bg-white px-2.5 text-[13.5px] font-semibold text-ink focus:border-brand-blue focus:outline-none disabled:bg-paper disabled:text-ink-faint";
 
 /** Mirrors the server's slot generation so the admin sees exactly what customers will get. */
 function previewSlots(d: Day, slotMinutes: number, gapMinutes = 0): string[] {
@@ -88,7 +88,7 @@ export default function ScheduleClient({
       </PageHeader>
 
       {message && (
-        <div className={cn("mb-5 rounded-xl px-4 py-3 text-sm font-semibold", message.kind === "ok" ? "bg-green-100 text-green-700" : "bg-suzuki-red/10 text-suzuki-red")}>
+        <div className={cn("mb-5 rounded-xl px-4 py-3 text-sm font-semibold", message.kind === "ok" ? "bg-green-100 text-green-700" : "bg-brand-primary/10 text-brand-primary")}>
           {message.text}
         </div>
       )}
@@ -97,7 +97,7 @@ export default function ScheduleClient({
         <div className="space-y-6">
           {/* weekly hours */}
           <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
-            <h2 className="font-display text-lg font-bold text-suzuki-dark">Weekly hours</h2>
+            <h2 className="font-display text-lg font-bold text-brand-dark">Weekly hours</h2>
             <p className="mt-1 text-[13px] text-ink-muted">Slots are offered between opening and closing, skipping the break.</p>
             <div className="mt-4 space-y-2.5">
               {schedule.map((d) => (
@@ -107,7 +107,7 @@ export default function ScheduleClient({
                       type="checkbox"
                       checked={d.isOpen}
                       onChange={(e) => setDay(d.weekday, { isOpen: e.target.checked })}
-                      className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red"
+                      className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary"
                     />
                     <span className={cn("text-sm font-bold", d.isOpen ? "text-ink" : "text-ink-faint")}>{WEEKDAYS[d.weekday]}</span>
                   </label>
@@ -128,8 +128,8 @@ export default function ScheduleClient({
                       {(() => {
                         const slots = previewSlots(d, config.slotMinutes, config.gapMinutes);
                         return slots.length
-                          ? <>Customers will see <span className="font-bold text-suzuki-blue">{slots.length} slot{slots.length > 1 ? "s" : ""}</span>: {slots.join(" · ")}</>
-                          : <span className="font-semibold text-suzuki-red">No slots fit these hours, check the times and slot duration.</span>;
+                          ? <>Customers will see <span className="font-bold text-brand-blue">{slots.length} slot{slots.length > 1 ? "s" : ""}</span>: {slots.join(" · ")}</>
+                          : <span className="font-semibold text-brand-primary">No slots fit these hours, check the times and slot duration.</span>;
                       })()}
                     </div>
                   )}
@@ -140,7 +140,7 @@ export default function ScheduleClient({
 
           {/* slot rules */}
           <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
-            <h2 className="font-display text-lg font-bold text-suzuki-dark">Slot rules</h2>
+            <h2 className="font-display text-lg font-bold text-brand-dark">Slot rules</h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="flabel">Slot duration (minutes)</span>
@@ -155,7 +155,7 @@ export default function ScheduleClient({
               <label className="block">
                 <span className="flabel">Bookings per slot (capacity)</span>
                 <input type="number" min={1} max={50} value={config.capacity} onChange={(e) => setConfig((c) => ({ ...c, capacity: Number(e.target.value) }))} className="field" />
-                <span className="mt-1 block text-[12px] text-ink-faint">How many cars the workshop can take in the same slot.</span>
+                <span className="mt-1 block text-[12px] text-ink-faint">How many vehicles the service department can take in the same slot.</span>
               </label>
               <label className="block">
                 <span className="flabel">Booking window (days ahead)</span>
@@ -175,12 +175,12 @@ export default function ScheduleClient({
 
         {/* holidays */}
         <section className="h-fit rounded-2xl border border-line bg-white p-6 shadow-card">
-          <h2 className="font-display text-lg font-bold text-suzuki-dark">Holidays / closed dates</h2>
-          <p className="mt-1 text-[13px] text-ink-muted">Block specific dates (Eid, public holidays). Customers see them as closed.</p>
+          <h2 className="font-display text-lg font-bold text-brand-dark">Holidays / closed dates</h2>
+          <p className="mt-1 text-[13px] text-ink-muted">Block specific dates (holidays, e.g. Thanksgiving). Customers see them as closed.</p>
 
           <form onSubmit={addBlackout} className="mt-4 space-y-2.5">
             <input type="date" required value={newBlackout.date} onChange={(e) => setNewBlackout((b) => ({ ...b, date: e.target.value }))} className="field" />
-            <input value={newBlackout.reason} onChange={(e) => setNewBlackout((b) => ({ ...b, reason: e.target.value }))} placeholder="Reason (optional, e.g. Eid holiday)" className="field" />
+            <input value={newBlackout.reason} onChange={(e) => setNewBlackout((b) => ({ ...b, reason: e.target.value }))} placeholder="Reason (optional, e.g. Thanksgiving)" className="field" />
             <Button type="submit" variant="secondary" loading={pending} className="w-full">
               <PlusIcon className="h-4 w-4" /> Add closed date
             </Button>
@@ -192,7 +192,7 @@ export default function ScheduleClient({
               <div key={b.id} className="flex items-center justify-between rounded-xl border border-line bg-paper/60 px-4 py-3">
                 <div>
                   <div className="text-sm font-bold text-ink">
-                    {new Date(`${b.date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+                    {new Date(`${b.date}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
                   </div>
                   {b.reason && <div className="text-[12.5px] text-ink-muted">{b.reason}</div>}
                 </div>
@@ -200,7 +200,7 @@ export default function ScheduleClient({
                   onClick={() => start(async () => { const r = await removeBlackoutAction(b.id); if (r.ok) router.refresh(); })}
                   disabled={pending}
                   aria-label="Remove closed date"
-                  className="grid h-8 w-8 place-items-center rounded-lg text-ink-faint transition hover:bg-suzuki-red/10 hover:text-suzuki-red"
+                  className="grid h-8 w-8 place-items-center rounded-lg text-ink-faint transition hover:bg-brand-primary/10 hover:text-brand-primary"
                 >
                   <TrashIcon className="h-4 w-4" />
                 </button>

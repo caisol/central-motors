@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { cn, formatPKR } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import FeatureIcon from "./FeatureIcon";
 import type { SpecColumn, SpecGroup, SpecValue } from "@/data/types";
 
@@ -102,16 +102,16 @@ export default function VariantComparison({
     const included = rows.filter((r) => r.values[0] === true).map((r) => r.label);
     return (
       <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-suzuki-dark px-6 py-5 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-brand-dark px-6 py-5 text-white">
           <div>
             <div className="font-display text-[18px] font-extrabold">{col.name}</div>
-            {col.price != null && <div className="mt-0.5 text-[13.5px] font-semibold text-[#B7C6E2]">{formatPKR(col.price)}</div>}
+            {col.price != null && <div className="mt-0.5 text-[13.5px] font-semibold text-ondark">{formatPrice(col.price)}</div>}
           </div>
           <div className="flex items-center gap-2">
             {col.discontinued ? (
               <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide">Discontinued</span>
             ) : (
-              <span className="rounded-full bg-suzuki-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide shadow-cta">
+              <span className="rounded-full bg-brand-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide shadow-cta">
                 {included.length} features as standard
               </span>
             )}
@@ -127,7 +127,7 @@ export default function VariantComparison({
         <ul className="grid grid-cols-1 gap-x-8 gap-y-3 px-6 py-5 sm:grid-cols-2 lg:grid-cols-3">
           {included.map((f) => (
             <li key={f} className="flex items-center gap-2.5 text-[13.5px] font-medium text-ink-soft">
-              <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg bg-suzuki-dark/[.05] text-suzuki-dark">
+              <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg bg-brand-dark/[.05] text-brand-dark">
                 <FeatureIcon label={f} className="h-4 w-4" />
               </span>
               {f}
@@ -157,7 +157,7 @@ export default function VariantComparison({
               onClick={() => setView(k)}
               className={cn(
                 "rounded-full px-4 py-2 text-[13px] font-bold transition",
-                view === k ? "bg-suzuki-dark text-white shadow-card" : "text-ink-muted hover:text-ink",
+                view === k ? "bg-brand-dark text-white shadow-card" : "text-ink-muted hover:text-ink",
               )}
             >
               {label}
@@ -172,7 +172,7 @@ export default function VariantComparison({
               role="switch"
               aria-checked={diffOnly}
               onClick={() => setDiffOnly((v) => !v)}
-              className={cn("relative h-6 w-11 rounded-full transition-colors", diffOnly ? "bg-suzuki-red" : "bg-ink/15")}
+              className={cn("relative h-6 w-11 rounded-full transition-colors", diffOnly ? "bg-brand-primary" : "bg-ink/15")}
             >
               <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", diffOnly ? "left-[22px]" : "left-0.5")} />
             </button>
@@ -190,29 +190,29 @@ export default function VariantComparison({
                 key={col.name}
                 className={cn(
                   "relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-card transition-all hover:-translate-y-1 hover:shadow-lift",
-                  top ? "border-suzuki-dark/30" : "border-line",
+                  top ? "border-brand-dark/30" : "border-line",
                   col.discontinued && "opacity-60",
                 )}
               >
                 {/* header */}
-                <div className={cn("px-5 pb-4 pt-5", top && "bg-suzuki-dark text-white")}>
+                <div className={cn("px-5 pb-4 pt-5", top && "bg-brand-dark text-white")}>
                   <div className="flex items-start justify-between gap-2">
                     <div className={cn("font-display text-[17px] font-extrabold leading-tight", top ? "text-white" : "text-ink")}>{col.name}</div>
                     {top && !col.discontinued && (
-                      <span className="flex-shrink-0 whitespace-nowrap rounded-full bg-suzuki-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-cta">Top of the range</span>
+                      <span className="flex-shrink-0 whitespace-nowrap rounded-full bg-brand-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-cta">Top of the range</span>
                     )}
                     {col.discontinued && (
-                      <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide", top ? "bg-white/15 text-white" : "bg-suzuki-red/10 text-suzuki-red")}>
+                      <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide", top ? "bg-white/15 text-white" : "bg-brand-primary/10 text-brand-primary")}>
                         Discontinued
                       </span>
                     )}
                   </div>
                   {col.price != null && (
                     <div className="mt-1.5">
-                      <span className={cn("font-display text-[20px] font-extrabold", top ? "text-white" : "text-suzuki-dark")}>{formatPKR(col.price)}</span>
+                      <span className={cn("font-display text-[20px] font-extrabold", top ? "text-white" : "text-brand-dark")}>{formatPrice(col.price)}</span>
                       {delta != null && delta > 0 && (
-                        <div className={cn("mt-0.5 text-[12px] font-semibold", top ? "text-[#B7C6E2]" : "text-ink-muted")}>
-                          +{formatPKR(delta)} over {prevName}
+                        <div className={cn("mt-0.5 text-[12px] font-semibold", top ? "text-ondark" : "text-ink-muted")}>
+                          +{formatPrice(delta)} over {prevName}
                         </div>
                       )}
                     </div>
@@ -238,7 +238,7 @@ export default function VariantComparison({
                       <ul className="space-y-2.5">
                         {included.map((f) => (
                           <li key={f} className="flex items-center gap-2.5 text-[13px] font-medium text-ink-soft">
-                            <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg bg-suzuki-dark/[.05] text-suzuki-dark">
+                            <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg bg-brand-dark/[.05] text-brand-dark">
                               <FeatureIcon label={f} className="h-4 w-4" />
                             </span>
                             {f}
@@ -255,9 +255,9 @@ export default function VariantComparison({
                         <ul className="space-y-2.5">
                           {adds.map((f) => (
                             <li key={f} className="flex items-center gap-2.5 text-[13px] font-medium text-ink">
-                              <span className="relative grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg bg-suzuki-red/[.08] text-suzuki-red">
+                              <span className="relative grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg bg-brand-primary/[.08] text-brand-primary">
                                 <FeatureIcon label={f} className="h-4 w-4" />
-                                <span className="absolute -right-1 -top-1 grid h-3.5 w-3.5 place-items-center rounded-full bg-suzuki-red text-white">
+                                <span className="absolute -right-1 -top-1 grid h-3.5 w-3.5 place-items-center rounded-full bg-brand-primary text-white">
                                   <svg viewBox="0 0 20 20" fill="none" className="h-2 w-2"><path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
                                 </span>
                               </span>
@@ -284,8 +284,8 @@ export default function VariantComparison({
           <div className="grid gap-3 sm:grid-cols-2">
             {(
               [
-                ["Variant A", duelA, setDuelA],
-                ["Variant B", duelB, setDuelB],
+                ["Trim A", duelA, setDuelA],
+                ["Trim B", duelB, setDuelB],
               ] as const
             ).map(([label, sel, set]) => (
               <div key={label} className="rounded-2xl border border-line bg-paper/60 p-3.5">
@@ -298,7 +298,7 @@ export default function VariantComparison({
                       onClick={() => set(i)}
                       className={cn(
                         "rounded-full border px-3 py-1.5 text-[12.5px] font-bold transition",
-                        i === sel ? "border-transparent bg-suzuki-dark text-white" : "border-line bg-white text-ink-soft hover:border-ink/25",
+                        i === sel ? "border-transparent bg-brand-dark text-white" : "border-line bg-white text-ink-soft hover:border-ink/25",
                       )}
                     >
                       {c.name}
@@ -310,16 +310,16 @@ export default function VariantComparison({
           </div>
 
           {duelA === duelB ? (
-            <p className="mt-5 rounded-xl border border-line bg-paper px-5 py-4 text-[14px] text-ink-muted">Pick two different variants to compare them.</p>
+            <p className="mt-5 rounded-xl border border-line bg-paper px-5 py-4 text-[14px] text-ink-muted">Pick two different trims to compare them.</p>
           ) : (
             <>
               {/* verdict */}
-              <div className="mt-4 rounded-2xl bg-suzuki-dark px-6 py-5 text-white">
+              <div className="mt-4 rounded-2xl bg-brand-dark px-6 py-5 text-white">
                 <p className="text-[14.5px] leading-relaxed">
                   {duel.priceGap != null && duel.priceGap !== 0 ? (
                     <>
                       <span className="font-display font-extrabold">{duel.priceGap > 0 ? duel.b.name : duel.a.name}</span> costs{" "}
-                      <span className="font-display font-extrabold text-[#FFB4B9]">+{formatPKR(Math.abs(duel.priceGap))}</span> more
+                      <span className="font-display font-extrabold text-brand-sky">+{formatPrice(Math.abs(duel.priceGap))}</span> more
                       {duel.diffs.length ? (
                         <> and the differences below show exactly what that buys.</>
                       ) : (
@@ -357,7 +357,7 @@ export default function VariantComparison({
                       <div key={r.label} className={cn("grid grid-cols-[1fr_auto_1fr] items-center border-t border-[#EEF1F5] px-4 py-3.5 sm:px-6", i % 2 === 1 && "bg-[#FAFBFC]")}>
                         <div className="text-[13px]">{cell(va)}</div>
                         <div className="flex max-w-[150px] flex-col items-center gap-1 px-3 text-center text-[12.5px] font-bold leading-snug text-ink sm:max-w-none">
-                          <span className="grid h-7 w-7 place-items-center rounded-lg bg-suzuki-dark/[.05] text-suzuki-dark">
+                          <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-dark/[.05] text-brand-dark">
                             <FeatureIcon label={r.label} className="h-4 w-4" />
                           </span>
                           {r.label}
@@ -380,18 +380,18 @@ export default function VariantComparison({
       {/* ── full table view ─────────────────────────────────── */}
       {view === "table" && (
         <>
-        <p className="mb-2.5 text-[12.5px] text-ink-muted lg:hidden">Swipe sideways to see every variant →</p>
+        <p className="mb-2.5 text-[12.5px] text-ink-muted lg:hidden">Swipe sideways to see every trim →</p>
         <div className="overflow-x-auto rounded-2xl border border-line shadow-card">
           <div className="min-w-[680px]">
-            <div className="grid items-end bg-suzuki-dark text-white" style={{ gridTemplateColumns: `minmax(170px,1.2fr) repeat(${columns.length}, ${colW})` }}>
-              <div className="sticky left-0 z-[2] bg-suzuki-dark px-5 py-4 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white/70">Features</div>
+            <div className="grid items-end bg-brand-dark text-white" style={{ gridTemplateColumns: `minmax(170px,1.2fr) repeat(${columns.length}, ${colW})` }}>
+              <div className="sticky left-0 z-[2] bg-brand-dark px-5 py-4 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white/70">Features</div>
               {columns.map((c) => (
                 <div key={c.name} className={cn("px-3 py-4 text-center", c.discontinued && "opacity-50")}>
                   <div className="font-display text-[14.5px] font-extrabold leading-tight">{c.name}</div>
                   {c.discontinued ? (
                     <div className="mt-1 inline-block rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">Discontinued</div>
                   ) : (
-                    c.price != null && <div className="mt-1 text-[12.5px] font-semibold text-[#B7C6E2]">{formatPKR(c.price)}</div>
+                    c.price != null && <div className="mt-1 text-[12.5px] font-semibold text-ondark">{formatPrice(c.price)}</div>
                   )}
                 </div>
               ))}
@@ -399,7 +399,7 @@ export default function VariantComparison({
 
             {visibleGroups.map((g) => (
               <div key={g.title}>
-                <div className="border-t border-line bg-paper px-5 py-2.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-suzuki-blue">{g.title}</div>
+                <div className="border-t border-line bg-paper px-5 py-2.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-brand-blue">{g.title}</div>
                 {g.rows.map((r, ri) => (
                   <div
                     key={r.label}

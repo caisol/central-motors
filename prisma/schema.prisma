@@ -1,8 +1,9 @@
-// Suzuki Central Motors — database schema (Neon Postgres).
+// Dealer template — database schema (PostgreSQL).
 // Public site reads through src/data facade; admin panel writes here.
 //
-//   DATABASE_URL = Neon POOLED connection (…-pooler… host) — app runtime.
-//   DIRECT_URL   = Neon DIRECT connection (no -pooler)      — prisma migrate.
+// Locally both URLs point at the docker compose Postgres on 127.0.0.1:5433.
+//   DATABASE_URL = app runtime connection (a pooled URL in hosted setups).
+//   DIRECT_URL   = direct connection used by prisma migrate.
 
 generator client {
   provider = "prisma-client-js"
@@ -37,6 +38,7 @@ enum Role {
   SUPER_ADMIN
   ADMIN
   EDITOR
+  VIEWER // read-only demo account: sees every admin page, cannot change anything
 }
 
 /// Single-use, expiring tokens for the admin password-reset flow.
@@ -72,12 +74,12 @@ model Product {
   name        String
   categoryId  String
   category    Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  tag         String? // "Hatchback", "SUV", "Van"
+  tag         String? // "Sedan", "SUV", "Coupe"
   description String?
   startPrice  Int            @default(0) // denormalised = min(variant price)
   status      ProductStatus  @default(IN_STOCK)
   brochureUrl String?
-  specs       Json? // flexible per-car data: variant comparison matrix + colour options (managed in admin)
+  specs       Json? // flexible per-car data: trim comparison matrix + color options (managed in admin)
   featured    Boolean        @default(false)
   published   Boolean        @default(true)
   order       Int            @default(0)
@@ -204,7 +206,7 @@ model ScheduleDay {
   isOpen     Boolean  @default(true)
   startTime  String   @default("09:00")
   endTime    String   @default("17:00")
-  breakStart String? // e.g. "13:00" (no slots inside the break)
+  breakStart String? // e.g. "12:00" (no slots inside the break; optional)
   breakEnd   String?
   updatedAt  DateTime @updatedAt
 }
@@ -212,13 +214,13 @@ model ScheduleDay {
 model BlackoutDate {
   id        String   @id @default(cuid())
   date      DateTime @unique @db.Date
-  reason    String? // "Eid holiday"
+  reason    String? // "Thanksgiving"
   createdAt DateTime @default(now())
 }
 
 model Appointment {
   id            String            @id @default(cuid())
-  code          String            @unique // customer-facing reference, e.g. SCM-4F7K2A
+  code          String            @unique // customer-facing reference, e.g. BK-4F7K2A
   name          String
   phone         String
   email         String?

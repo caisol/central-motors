@@ -4,7 +4,9 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Spinner } from "@/components/admin/ui";
 
-export default function LoginForm() {
+type DemoLogin = { email: string; password: string; contact: string };
+
+export default function LoginForm({ demo }: { demo?: DemoLogin }) {
   const router = useRouter();
   const params = useSearchParams();
   const from = params.get("from") || "/admin";
@@ -16,15 +18,27 @@ export default function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  async function onSubmit(e: React.FormEvent) {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    return signIn(email, password);
+  }
+
+  /** One click: fill in the read-only demo account and sign in. */
+  function signInDemo() {
+    if (!demo) return;
+    setEmail(demo.email);
+    setPassword(demo.password);
+    return signIn(demo.email, demo.password);
+  }
+
+  async function signIn(em: string, pw: string) {
     setError(null);
     setLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, remember }),
+        body: JSON.stringify({ email: em, password: pw, remember }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -41,9 +55,41 @@ export default function LoginForm() {
   }
 
   return (
+    <>
+    {demo && (
+      <div className="mb-6 rounded-2xl border border-brand-accent/30 bg-brand-accent/[.06] p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <div className="text-[13.5px] font-extrabold text-brand-dark">Preview the admin panel</div>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-soft">
+              Use the demo account to look around. It is <strong>read-only</strong>: you can open every page, but saving,
+              deleting and uploading are switched off, so the demo stays the same for every visitor.
+            </p>
+          </div>
+        </div>
+        <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-[12.5px] text-ink">
+          <dt className="text-ink-muted">Email</dt>
+          <dd className="select-all">{demo.email}</dd>
+          <dt className="text-ink-muted">Password</dt>
+          <dd className="select-all">{demo.password}</dd>
+        </dl>
+        <button
+          type="button"
+          onClick={signInDemo}
+          disabled={loading}
+          className="mt-3.5 w-full rounded-[10px] border border-brand-dark/15 bg-white px-4 py-2.5 text-[13.5px] font-bold text-brand-dark transition hover:border-brand-dark/40 disabled:opacity-60"
+        >
+          Sign in as demo (read-only)
+        </button>
+        <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">
+          Want a full demo with editing turned on? Contact us at{" "}
+          <a href={`mailto:${demo.contact}`} className="font-semibold text-brand-blue underline-offset-2 hover:underline">{demo.contact}</a>.
+        </p>
+      </div>
+    )}
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">
+        <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">
           {error}
         </div>
       )}
@@ -59,7 +105,7 @@ export default function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@scm.com.pk"
+            placeholder="admin@example.com"
             className="field pl-11"
           />
         </div>
@@ -96,11 +142,11 @@ export default function LoginForm() {
             type="checkbox"
             checked={remember}
             onChange={(e) => setRemember(e.target.checked)}
-            className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red"
+            className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary"
           />
           Remember me
         </label>
-        <a href="/admin/forgot-password" className="text-sm font-semibold text-suzuki-blue hover:text-suzuki-dark">
+        <a href="/admin/forgot-password" className="text-sm font-semibold text-brand-blue hover:text-brand-dark">
           Forgot password?
         </a>
       </div>
@@ -108,12 +154,13 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-suzuki-red py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-brand-primary py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-brand-primary-dk disabled:opacity-60"
       >
         {loading && <Spinner />}
         {loading ? "Signing in…" : "Sign in"}
       </button>
     </form>
+    </>
   );
 }
 

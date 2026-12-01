@@ -8,7 +8,7 @@ function Btn({ editor, active, onClick, label }: { editor: Editor; active: boole
     <button
       type="button"
       onClick={onClick}
-      className={`rounded px-2.5 py-1 text-sm font-semibold transition ${active ? "bg-suzuki-dark text-white" : "text-ink-soft hover:bg-paper"}`}
+      className={`rounded px-2.5 py-1 text-sm font-semibold transition ${active ? "bg-brand-dark text-white" : "text-ink-soft hover:bg-paper"}`}
     >
       {label}
     </button>
@@ -23,7 +23,7 @@ export default function RichTextEditor({ value, onChange }: { value: string; onC
     editorProps: {
       attributes: {
         class:
-          "min-h-[220px] rounded-b-[10px] border border-t-0 border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none [&_h2]:mt-3 [&_h2]:text-xl [&_h2]:font-bold [&_h3]:mt-2 [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_a]:text-suzuki-blue [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-3 [&_blockquote]:text-ink-muted",
+          "min-h-[220px] rounded-b-[10px] border border-t-0 border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink outline-none [&_h2]:mt-3 [&_h2]:text-xl [&_h2]:font-bold [&_h3]:mt-2 [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_a]:text-brand-blue [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-3 [&_blockquote]:text-ink-muted",
       },
     },
     onUpdate: ({ editor }) => onChange(editor.getHTML()),

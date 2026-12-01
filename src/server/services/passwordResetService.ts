@@ -1,7 +1,7 @@
 import "server-only";
 import { randomBytes, createHash } from "crypto";
 import { db } from "@/lib/db";
-import { getEmailConfig } from "./settingsService";
+import { getEmailConfig, isEmailConfigured } from "./settingsService";
 import { sendMail } from "./mailer";
 import { hashPassword } from "./authService";
 import { ServiceError } from "./categoryService";
@@ -35,7 +35,7 @@ export async function requestPasswordReset(
   const link = `${base}/admin/reset-password?token=${raw}`;
 
   const cfg = await getEmailConfig();
-  if (!cfg.user || !cfg.pass) {
+  if (!isEmailConfigured(cfg)) {
     console.error("[reset] SMTP not configured, cannot email reset link.");
     return { found: true, emailed: false };
   }
@@ -62,7 +62,7 @@ export async function resetPassword(rawToken: string, newPassword: string): Prom
 }
 
 function resetEmail(name: string, link: string, fromName: string): { subject: string; html: string; text: string } {
-  const subject = "Reset your Suzuki Central Motors admin password";
+  const subject = `Reset your ${fromName} admin password`;
   const text =
     `Hello ${name},\n\n` +
     `We received a request to reset your admin password. Open the link below to choose a new one (valid for 1 hour):\n\n` +
@@ -70,16 +70,16 @@ function resetEmail(name: string, link: string, fromName: string): { subject: st
     `If you didn't request this, you can safely ignore this email, your password won't change.\n\n— ${fromName}`;
   const html = `<!DOCTYPE html><html><body style="margin:0;background:#eef1f7;padding:24px 12px;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:520px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(6,36,92,.12);">
-      <tr><td style="background:linear-gradient(135deg,#06245C,#0d3a86);padding:24px 30px;">
-        <div style="font:800 18px/1.1 sans-serif;color:#fff;">Suzuki Central Motors</div>
-        <div style="margin-top:3px;font:600 11px/1.3 sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9db8e6;">Dealer Management Portal</div>
+    <table role="presentation" width="100%" style="max-width:520px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(17,24,39,.12);">
+      <tr><td style="background:#111827;padding:24px 30px;">
+        <div style="font:800 18px/1.1 sans-serif;color:#fff;">${esc(fromName)}</div>
+        <div style="margin-top:3px;font:600 11px/1.3 sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF;">Dealer Management Portal</div>
       </td></tr>
       <tr><td style="padding:30px;">
         <h1 style="margin:0 0 8px;font:800 20px/1.2 sans-serif;color:#0f1a30;">Reset your password</h1>
         <p style="margin:0 0 20px;font:400 15px/1.6 sans-serif;color:#5e6e8c;">Hello ${esc(name)}, we received a request to reset your admin password. Click below to choose a new one. This link is valid for <strong>1 hour</strong>.</p>
-        <a href="${esc(link)}" style="display:inline-block;background:#E11622;color:#fff;font:700 14px sans-serif;text-decoration:none;padding:13px 26px;border-radius:10px;">Reset password</a>
-        <p style="margin:22px 0 0;font:400 13px/1.6 sans-serif;color:#8090ad;">If the button doesn't work, copy this link into your browser:<br><a href="${esc(link)}" style="color:#1E55A8;word-break:break-all;">${esc(link)}</a></p>
+        <a href="${esc(link)}" style="display:inline-block;background:#1D4ED8;color:#fff;font:700 14px sans-serif;text-decoration:none;padding:13px 26px;border-radius:10px;">Reset password</a>
+        <p style="margin:22px 0 0;font:400 13px/1.6 sans-serif;color:#8090ad;">If the button doesn't work, copy this link into your browser:<br><a href="${esc(link)}" style="color:#1D4ED8;word-break:break-all;">${esc(link)}</a></p>
         <p style="margin:18px 0 0;font:400 13px/1.6 sans-serif;color:#8090ad;">Didn't request this? You can safely ignore this email, your password won't change.</p>
       </td></tr>
       <tr><td style="padding:16px 30px;background:#f6f8fc;border-top:1px solid #eef1f6;font:400 12px/1.6 sans-serif;color:#8090ad;">${esc(fromName)} · Automated message</td></tr>

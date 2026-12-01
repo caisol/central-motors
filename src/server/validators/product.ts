@@ -5,7 +5,7 @@ export const variantSchema = z.object({
   price: z.coerce.number().int().min(0, "Price must be 0 or more."),
 });
 
-/** Flexible per-car comparison matrix + colour options (Product.specs JSON). */
+/** Flexible per-car comparison matrix + color options (Product.specs JSON). */
 const specValueSchema = z.union([z.boolean(), z.string().trim().max(80), z.null()]);
 export const productSpecsSchema = z
   .object({
@@ -44,12 +44,6 @@ export const productSpecsSchema = z
         phrases: z.array(z.string().trim().min(1).max(80)).max(20).default([]),
       })
       .optional(),
-    tax: z
-      .object({
-        filer: z.coerce.number().int().min(1, "Enter the filer tax amount."),
-        nonFiler: z.coerce.number().int().min(1, "Enter the non-filer tax amount."),
-      })
-      .optional(),
     highlight: z
       .object({
         enabled: z.boolean(),
@@ -59,8 +53,8 @@ export const productSpecsSchema = z
     colors: z
       .array(
         z.object({
-          name: z.string().trim().min(1, "Colour name is required.").max(60),
-          hex: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Colour must be a hex value like #1A2B3C."),
+          name: z.string().trim().min(1, "Color name is required.").max(60),
+          hex: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Color must be a hex value like #1A2B3C."),
           roofHex: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
           images: z
             .array(z.string().refine((v) => v.startsWith("/") || /^https?:\/\//.test(v), "Must be an image URL or path."))

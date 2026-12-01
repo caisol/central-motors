@@ -1,47 +1,52 @@
 import type { Metadata } from "next";
 import ServiceDetail from "@/components/site/ServiceDetail";
 import { bodyShopServices } from "@/data";
+import { getSettings } from "@/data/db";
 
 export const metadata: Metadata = {
-  title: "Paint & Body Shop",
+  title: "Collision Center",
   description:
-    "Our Suzuki paint & body shop in Rawalpindi, serving Islamabad, collision repair, denting, colour-matched painting, frame straightening and insurance claims, restoring your car to factory condition.",
-  keywords: ["Suzuki paint shop Rawalpindi", "Suzuki body shop Islamabad", "Suzuki collision repair", "car denting painting Rawalpindi"],
+    "Collision repair for BMW, Mercedes-Benz, Audi and Lexus: accident repair, paintless dent repair, color-matched paint, frame straightening and insurance claims assistance.",
+  keywords: ["collision center", "auto body shop", "paintless dent repair", "luxury car collision repair", "insurance claims"],
   alternates: { canonical: "/after-sales/paint-body-shop" },
 };
 
+export const dynamic = "force-dynamic";
+
 const SECTIONS = [
-  { heading: "Colour-matched paint booth", body: "A dust-free, baked spray booth with computerised paint matching for a flawless, factory-perfect finish." },
-  { heading: "Genuine panels & parts", body: "Original Suzuki panels and components that fit precisely and protect your car's safety and resale value." },
-  { heading: "Restored to factory standard", body: "Structural work on precision jigs, so your vehicle leaves looking, and driving, exactly like it did new." },
+  { heading: "Color-matched refinishing", body: "Computerized color matching and a downdraft paint booth for a finish that matches the rest of the vehicle." },
+  { heading: "OEM parts & procedures", body: "Genuine OEM panels and manufacturer repair procedures protect safety systems and resale value." },
+  { heading: "Insurance claims help", body: "We work with your insurance company, document the damage and keep you updated through the repair." },
 ];
 
 const STATS = [
-  { num: "42+", label: "Years of body repairs" },
-  { num: "OEM", label: "Genuine Suzuki panels" },
-  { num: "100%", label: "Colour-matched paint" },
-  { num: "1:1", label: "Factory-standard finish" },
+  { num: "[XX]+", label: "Years of collision repair" },
+  { num: "OEM", label: "Genuine panels and parts" },
+  { num: "4", label: "Brands repaired" },
+  { num: "[XX]", label: "Repair bays" },
 ];
 
-export default function PaintBodyShopPage() {
+export default async function CollisionCenterPage() {
+  const settings = await getSettings();
   return (
     <ServiceDetail
-      eyebrow="After-Sales · Body Shop"
-      title="Paint & Body Shop"
-      intro="From a car-park scuff to major collision damage, our body shop restores your Suzuki to its original condition, appearance and safety alike. We handle the repair and the insurance paperwork, so getting back on the road is simple."
+      eyebrow="Service · Collision Center"
+      title="Collision Center"
+      intro="From a parking-lot scuff to major collision damage, our collision center restores your vehicle's appearance and safety. We coordinate with your insurer, so getting back on the road is simple."
       icon="bodyshop"
-      image="/images/aftersales/body-shop.jpg"
-      imageAlt="Car panel being spray-painted in our body shop booth"
+      image="/images/site/body-shop.jpg"
+      imageAlt="Vehicle panel being refinished in the collision center"
       tone="red"
-      chips={["Open 7 days · incl. Sundays", "Colour-matched paint", "Genuine panels", "Insurance claims", "Factory finish"]}
+      badge="OEM repair procedures"
+      chips={["Repair estimates", "Color-matched paint", "OEM panels", "Insurance claims help", "Loaner vehicles"]}
       book={{ href: "/online-inquiry", label: "Get a repair estimate" }}
-      callPhone="0315-8709624"
+      callPhone={settings.warrantyPhone}
       stats={STATS}
-      servicesHeading="Our complete body & paint services"
-      servicesIntro="A wide range of body and paint work to keep your Suzuki looking pristine, carried out with genuine parts and a factory-matched finish."
+      servicesHeading="Collision & paint services"
+      servicesIntro="Body and paint work for BMW, Mercedes-Benz, Audi and Lexus vehicles, completed with OEM parts and a factory-matched finish."
       services={bodyShopServices}
       sections={SECTIONS}
-      closing="Whether it's a minor touch-up or a full restoration, we take pride in returning your Suzuki looking, and feeling, brand new."
+      closing="Whether it's a minor touch-up or a major repair, we return your vehicle looking and driving the way it should."
     />
   );
 }

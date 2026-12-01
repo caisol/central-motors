@@ -1,18 +1,28 @@
 /**
- * Seeds the database from the Phase-1 static content (`src/data/*`) plus the first
- * super-admin (from env). Idempotent — safe to re-run (`npx prisma db seed`).
+ * Demo-template seed: US multi-brand luxury dealer (BMW, Mercedes-Benz, Audi, Lexus)
+ * with PLACEHOLDER identity data. Source content lives in src/data/*.
+ *
+ *   npm run db:seed          upsert content; keeps admin-edited team/jobs/schedule/SMTP rows
+ *   npm run db:reset-seed    wipe ALL demo content + leads + bookings first, then seed fresh
+ *                            (keeps user accounts). Use it after pointing DATABASE_URL at a
+ *                            new database to see the full demo at once.
+ *
+ * Email safety: SMTP rows default to the local Mailpit catcher (127.0.0.1:1026), which never
+ * delivers mail. No SMTP password is ever seeded.
  */
 import { PrismaClient, Role, TeamGroup, ProductStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
-import { products } from "../src/data/products";
-import { productSpecs } from "../src/data/specs";
+import { products, productSpecs } from "../src/data/products";
 import { categories } from "../src/data/catalog";
 import { team } from "../src/data/team";
 import { news } from "../src/data/news";
+import { jobs } from "../src/data/jobs";
 import { settings } from "../src/data/settings";
+import { DEMO } from "../src/lib/demo";
 
 const db = new PrismaClient();
+const RESET = process.argv.includes("--reset") || process.env.SEED_RESET === "1";
 
 const GROUP: Record<string, TeamGroup> = {
   "Top Management": "TOP_MANAGEMENT",
@@ -20,51 +30,63 @@ const GROUP: Record<string, TeamGroup> = {
   Managers: "MANAGERS",
 };
 
-type SeedUser = { email: string; name: string; passwordHash: string; role: Role; isActive: boolean };
-
-/** Optional live-DB snapshot of credential rows (prisma/seed-data.ts — gitignored).
- *  Present on the maintainer's machine so a reseed restores the exact users and
- *  SMTP secret; absent on fresh clones / CI, where the seed bootstraps an env admin.
- *  The computed specifier keeps `tsc`/`next build` green when the file is missing. */
-async function loadSnapshot(): Promise<{ users: SeedUser[]; smtpPassEnc: string | null }> {
-  try {
-    const mod = await import("./" + "seed-data");
-    return { users: mod.seedUsers ?? [], smtpPassEnc: mod.seedSmtpPassEnc ?? null };
-  } catch {
-    return { users: [], smtpPassEnc: null };
-  }
+/** Delete demo content, leads and bookings. User accounts are kept. Order: children first. */
+async function reset() {
+  const counts = await db.$transaction([
+    db.productImage.deleteMany(),
+    db.variant.deleteMany(),
+    db.feature.deleteMany(),
+    db.product.deleteMany(),
+    db.category.deleteMany(),
+    db.newsPost.deleteMany(),
+    db.teamMember.deleteMany(),
+    db.job.deleteMany(),
+    db.submission.deleteMany(),
+    db.appointment.deleteMany(),
+    db.blackoutDate.deleteMany(),
+    db.scheduleDay.deleteMany(),
+    db.setting.deleteMany(),
+    db.auditLog.deleteMany(),
+  ]);
+  const total = counts.reduce((n, c) => n + c.count, 0);
+  console.log(`✓ reset: removed ${total} rows (users kept)`);
 }
 
 async function main() {
-  /* ---- Users -------------------------------------------------------------- */
-  // Prefer the live-DB snapshot (exact hashes); otherwise bootstrap an env super-admin.
-  const snapshot = await loadSnapshot();
-  if (snapshot.users.length) {
-    for (const u of snapshot.users) {
-      await db.user.upsert({
-        where: { email: u.email },
-        update: { name: u.name, passwordHash: u.passwordHash, role: u.role, isActive: u.isActive },
-        create: { email: u.email, name: u.name, passwordHash: u.passwordHash, role: u.role, isActive: u.isActive },
-      });
-    }
-    console.log(`✓ users: ${snapshot.users.length} (snapshot, incl. password hashes)`);
-  } else {
-    const email = (process.env.ADMIN_EMAIL || "info@centralmotors.com.pk").toLowerCase();
-    const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD || "ChangeMe123!", 12);
-    await db.user.upsert({
-      where: { email },
-      update: { role: Role.SUPER_ADMIN, isActive: true },
-      create: { email, name: "Suzuki", passwordHash, role: Role.SUPER_ADMIN },
-    });
-    console.log(`✓ super-admin: ${email} (env bootstrap — no snapshot present)`);
-  }
-  const adminEmail = (process.env.ADMIN_EMAIL || "info@centralmotors.com.pk").toLowerCase();
-  const admin =
-    (await db.user.findUnique({ where: { email: adminEmail } })) ??
-    (await db.user.findFirst({ where: { role: "SUPER_ADMIN" }, orderBy: { email: "asc" } }));
-  if (!admin) throw new Error("No super-admin user was seeded.");
+  if (RESET) await reset();
 
-  /* ---- Categories --------------------------------------------------------- */
+  /* ---- Super-admin --------------------------------------------------------- */
+  const adminEmail = (process.env.ADMIN_EMAIL || "admin@example.com").toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword) throw new Error("Set ADMIN_PASSWORD in .env before seeding (no default password is used).");
+  const existing = await db.user.findUnique({ where: { email: adminEmail } });
+  const admin = existing
+    ? await db.user.update({ where: { email: adminEmail }, data: { role: Role.SUPER_ADMIN, isActive: true } })
+    : await db.user.create({
+        data: {
+          email: adminEmail,
+          name: "Site Admin",
+          passwordHash: await bcrypt.hash(adminPassword, 12),
+          role: Role.SUPER_ADMIN,
+        },
+      });
+  console.log(`✓ super-admin: ${adminEmail}${existing ? " (existing, password unchanged)" : " (created)"}`);
+
+  /* ---- Read-only demo account (VIEWER: opens every admin page, cannot save) --
+   * Its login is shown on the login page on purpose. The password is reset on
+   * every seed so it always matches what the page shows. */
+  if (DEMO.enabled) {
+    const demoData = {
+      name: "Demo Visitor",
+      passwordHash: await bcrypt.hash(DEMO.password, 12),
+      role: Role.VIEWER,
+      isActive: true,
+    };
+    await db.user.upsert({ where: { email: DEMO.email }, update: demoData, create: { email: DEMO.email, ...demoData } });
+    console.log(`✓ demo login: ${DEMO.email} (read-only)`);
+  }
+
+  /* ---- Categories (one per brand) ----------------------------------------- */
   for (const [i, c] of categories.entries()) {
     await db.category.upsert({
       where: { slug: c.slug },
@@ -72,26 +94,26 @@ async function main() {
       create: { slug: c.slug, name: c.name, blurb: c.blurb, order: i },
     });
   }
-  console.log(`✓ categories: ${categories.length}`);
+  console.log(`✓ categories: ${categories.map((c) => c.name).join(", ")}`);
 
-  /* ---- Products (+ variants, features, images) ---------------------------- */
+  /* ---- Products (+ trims, features, images, specs) ------------------------ */
   for (const p of products) {
     const category = await db.category.findUnique({ where: { slug: p.category } });
     if (!category) throw new Error(`Missing category for product ${p.slug}: ${p.category}`);
 
-    // Comparison matrix, colours, tax and announcement (flexible JSON, see src/data/specs.ts).
     const specs = productSpecs[p.slug];
     const fields = {
       name: p.name,
       categoryId: category.id,
-      // DB has Fronx tagged "XUV"; mirror the live DB (src/data still says "SUV").
-      tag: p.slug === "fronx" ? "XUV" : p.tag,
+      tag: p.tag,
       description: p.desc,
       startPrice: p.startPrice,
       featured: p.featured,
       order: p.order,
-      status: ProductStatus.IN_STOCK,
+      status: p.status === "COMING_SOON" ? ProductStatus.COMING_SOON : ProductStatus.IN_STOCK,
       brochureUrl: p.brochure ?? null,
+      published: true,
+      deletedAt: null,
       ...(specs ? { specs } : {}),
     };
     const product = await db.product.upsert({
@@ -112,26 +134,22 @@ async function main() {
       data: p.features.map((label, order) => ({ productId: product.id, label, order })),
     });
     const images = p.images ?? [];
-    const blur = p.blur ?? [];
     if (images.length) {
       await db.productImage.createMany({
         data: images.map((url, order) => ({
           productId: product.id,
           url,
-          blurData: blur[order] ?? null,
-          alt: `${p.name} — image ${order + 1}`,
+          alt: `${p.name}, photo ${order + 1}`,
           order,
         })),
       });
     }
   }
-  console.log(`✓ products: ${products.length}`);
+  const byBrand = categories.map((c) => `${c.name} ${products.filter((p) => p.category === c.slug).length}`).join(", ");
+  console.log(`✓ products: ${products.length} (${byBrand})`);
 
-  /* ---- Team (created once, admin-managed afterwards) ----------------------- */
-  // The admin panel owns this table now; only seed it into an empty database
-  // so a reseed never wipes the client's edits.
-  const teamCount = await db.teamMember.count();
-  if (teamCount === 0) {
+  /* ---- Team (seeded into an empty table; admin-managed afterwards) -------- */
+  if ((await db.teamMember.count()) === 0) {
     await db.teamMember.createMany({
       data: team.map((m, order) => ({
         name: m.name,
@@ -141,29 +159,51 @@ async function main() {
         order,
       })),
     });
-    console.log(`✓ team: ${team.length} (seeded fresh)`);
+    console.log(`✓ team: ${team.length} placeholder members`);
   } else {
-    console.log(`✓ team: ${teamCount} existing (kept, admin-managed)`);
+    console.log(`✓ team: ${await db.teamMember.count()} existing (kept, admin-managed)`);
   }
 
-  /* ---- Careers (admin-managed; not seeded) -------------------------------- */
-  // The live DB has no seeded jobs — Careers are added via the admin panel, so a
-  // fresh restart mirrors the DB and starts with an empty Careers list.
-  console.log(`✓ jobs: ${await db.job.count()} existing (admin-managed, not seeded)`);
+  /* ---- Careers (upserted by slug; an admin-edited row is never overwritten) - */
+  // A row still counts as "untouched demo" while its description has the old "[Add ..." placeholder
+  // or its location is still "[City], [ST]". Only those rows are refreshed; missing slugs are created.
+  let jobsCreated = 0;
+  let jobsUpdated = 0;
+  let jobsKept = 0;
+  for (let order = 0; order < jobs.length; order++) {
+    const j = jobs[order];
+    const existing = await db.job.findUnique({ where: { slug: j.slug }, select: { description: true, location: true } });
+    if (!existing) {
+      await db.job.create({ data: { ...j, order, published: true } });
+      jobsCreated++;
+    } else if (existing.description.includes("[Add ") || existing.location === "[City], [ST]") {
+      await db.job.update({
+        where: { slug: j.slug },
+        data: { title: j.title, location: j.location, type: j.type, description: j.description, order },
+      });
+      jobsUpdated++;
+    } else {
+      jobsKept++;
+    }
+  }
+  console.log(`✓ jobs: ${jobsCreated} created, ${jobsUpdated} placeholder rows updated, ${jobsKept} kept (admin-edited)`);
 
-  /* ---- News --------------------------------------------------------------- */
+  /* ---- News ---------------------------------------------------------------- */
   for (const n of news) {
-    const publishedAt = new Date(n.date);
-    await db.newsPost.upsert({
-      where: { slug: n.slug },
-      update: { title: n.title, excerpt: n.excerpt, body: n.body, imageUrl: n.image ?? null, published: true, publishedAt, authorId: admin.id },
-      create: { slug: n.slug, title: n.title, excerpt: n.excerpt, body: n.body, imageUrl: n.image ?? null, published: true, publishedAt, authorId: admin.id },
-    });
+    const data = {
+      title: n.title,
+      excerpt: n.excerpt,
+      body: n.body,
+      imageUrl: n.image ?? null,
+      published: true,
+      publishedAt: new Date(`${n.date}T12:00:00Z`),
+      authorId: admin.id,
+    };
+    await db.newsPost.upsert({ where: { slug: n.slug }, update: data, create: { slug: n.slug, ...data } });
   }
   console.log(`✓ news: ${news.length}`);
 
-  /* ---- Settings ------------------------------------------------------------ */
-  // Site identity: kept in sync with src/data/settings.ts on every reseed.
+  /* ---- Site identity (synced from src/data/settings.ts on every seed) ----- */
   const siteRows: Record<string, string> = {
     siteName: settings.siteName,
     tagline: settings.tagline,
@@ -185,63 +225,63 @@ async function main() {
     await db.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
   }
 
-  // Email / SMTP: created only when missing so a reseed NEVER overwrites the
-  // config (or encrypted password) the client manages in Admin → Settings.
+  /* ---- Email / SMTP (created only when missing; never overwrites admin edits) */
+  const smtpPort = process.env.SMTP_PORT || "1026";
   const smtpDefaults: Record<string, string> = {
     smtpProvider: "custom",
-    smtpHost: process.env.SMTP_HOST || "mail.centralmotors.com.pk",
-    smtpPort: process.env.SMTP_PORT || "465",
-    smtpSecure: "true",
-    smtpUser: process.env.SMTP_USER || "info@centralmotors.com.pk",
+    smtpHost: process.env.SMTP_HOST || "127.0.0.1",
+    smtpPort,
+    smtpSecure: smtpPort === "465" ? "true" : "false",
+    smtpUser: process.env.SMTP_USER || "dev",
     fromName: settings.siteName,
-    fromEmail: process.env.SMTP_USER || "info@centralmotors.com.pk",
-    notifyTo: process.env.MAIL_TO || "info@centralmotors.com.pk",
-    // smtpPassEnc is intentionally never seeded — set it via Admin → Settings.
+    fromEmail: "no-reply@example.com",
+    notifyTo: process.env.MAIL_TO || "leads@example.com",
+    // smtpPassEnc is never seeded. Set a real password only in Admin → Settings.
   };
   for (const [key, value] of Object.entries(smtpDefaults)) {
     await db.setting.upsert({ where: { key }, update: {}, create: { key, value } });
   }
-  // Encrypted SMTP password from the snapshot (if present) so mail works after a restart.
-  if (snapshot.smtpPassEnc) {
-    await db.setting.upsert({
-      where: { key: "smtpPassEnc" },
-      update: { value: snapshot.smtpPassEnc },
-      create: { key: "smtpPassEnc", value: snapshot.smtpPassEnc },
-    });
-  }
-  console.log(`✓ settings: ${Object.keys(siteRows).length} site (synced) + ${Object.keys(smtpDefaults).length} smtp${snapshot.smtpPassEnc ? " + smtpPassEnc (snapshot)" : ""}`);
+  console.log(`✓ settings: ${Object.keys(siteRows).length} site (synced) + ${Object.keys(smtpDefaults).length} SMTP (kept if present)`);
 
-  /* ---- Workshop schedule (created once, admin-managed afterwards) ---------- */
-  // Mirrors the live DB: open Mon–Sat, closed Sunday, 09:00–17:00 with a 13:00–14:00 break.
+  /* ---- Appearance (created only when missing; Admin → Settings → Appearance) */
+  const appearanceDefaults: Record<string, string> = { siteTheme: settings.theme, themeSwitcher: settings.themeSwitcher ? "1" : "0" };
+  for (const [key, value] of Object.entries(appearanceDefaults)) {
+    await db.setting.upsert({ where: { key }, update: {}, create: { key, value } });
+  }
+  console.log(`✓ appearance: default theme "${settings.theme}", theme button ${settings.themeSwitcher ? "on" : "off"} (kept if present)`);
+
+  /* ---- Service schedule (created once; admin-managed afterwards) ---------- */
+  // Typical US service department: Mon–Fri 7:00 AM–6:00 PM, Sat 8:00 AM–4:00 PM, Sunday closed.
   for (let weekday = 0; weekday < 7; weekday++) {
+    const sat = weekday === 6;
     await db.scheduleDay.upsert({
       where: { weekday },
-      update: {}, // never clobber what the admin configured
+      update: {},
       create: {
         weekday,
-        isOpen: weekday !== 0, // Sunday closed (matches DB)
-        startTime: "09:00",
-        endTime: "17:00",
-        breakStart: "13:00",
-        breakEnd: "14:00",
+        isOpen: weekday !== 0,
+        startTime: sat ? "08:00" : "07:00",
+        endTime: sat ? "16:00" : "18:00",
+        breakStart: null,
+        breakEnd: null,
       },
     });
   }
   const bookingDefaults: Record<string, string> = {
     bookingSlotMinutes: "60",
     bookingSlotGapMinutes: "0",
-    bookingCapacity: "2",
+    bookingCapacity: "3",
     bookingWindowDays: "30",
     bookingMinNoticeHours: "2",
   };
   for (const [key, value] of Object.entries(bookingDefaults)) {
     await db.setting.upsert({ where: { key }, update: {}, create: { key, value } });
   }
-  console.log("✓ workshop schedule: Mon–Sat open, Sunday closed + booking rules (kept if present)");
+  console.log("✓ service schedule: Mon–Fri 7–6, Sat 8–4, Sun closed (kept if present)");
 }
 
 main()
-  .then(() => console.log("Seed complete."))
+  .then(() => console.log(`Seed complete${RESET ? " (after reset)" : ""}.`))
   .catch((e) => {
     console.error(e);
     process.exit(1);

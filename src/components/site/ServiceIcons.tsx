@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 /* Clean, professional line icons (24×24, currentColor stroke), one per service.
-   Stroke-based so they stay crisp on the gradient tiles and inherit text colour. */
+   Stroke-based so they stay crisp on the gradient tiles and inherit text color. */
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -115,7 +115,7 @@ export function RoadsideIcon(props: IconProps) {
   );
 }
 
-/** 7S workshop, a garage / service building with a roller door. */
+/** Service center, a garage / service building with a roller door. */
 export function WorkshopIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
@@ -149,6 +149,38 @@ export function QualityIcon(props: IconProps) {
   );
 }
 
+/** Tire center, a tire with tread blocks. */
+export function TireIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="12" r="8.8" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="12" cy="12" r="1.2" />
+      <path d="M12 3.2v2.4 M12 18.4v2.4 M3.2 12h2.4 M18.4 12h2.4 M5.8 5.8l1.7 1.7 M16.5 16.5l1.7 1.7 M18.2 5.8l-1.7 1.7 M7.5 16.5l-1.7 1.7" />
+    </svg>
+  );
+}
+
+/** Express service, a stopwatch. */
+export function ExpressIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="13.5" r="7.5" />
+      <path d="M12 9.5v4l2.6 1.6 M10 2.8h4 M12 2.8V6 M18.4 6.6l1.4-1.4" />
+    </svg>
+  );
+}
+
+/** Detailing, sparkles. */
+export function DetailingIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6L10 3.5Z" />
+      <path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
+    </svg>
+  );
+}
+
 export const SERVICE_ICONS: Record<string, (p: IconProps) => JSX.Element> = {
   exchange: ExchangeIcon,
   certified: CertifiedCarIcon,
@@ -162,6 +194,9 @@ export const SERVICE_ICONS: Record<string, (p: IconProps) => JSX.Element> = {
   workshop: WorkshopIcon,
   diagnostics: DiagnosticsIcon,
   quality: QualityIcon,
+  tire: TireIcon,
+  express: ExpressIcon,
+  detailing: DetailingIcon,
 };
 
 /** Small check used in highlight bullets. */

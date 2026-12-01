@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
 import type { Role } from "@prisma/client";
+import type { ActionResult } from "@/lib/action-result";
+import { READ_ONLY_MESSAGE } from "@/lib/demo";
 
 export const SESSION_COOKIE = "cm_session";
 const ALG = "HS256";
@@ -41,6 +43,20 @@ export async function getSession(): Promise<SessionUser | null> {
   return verifySessionToken(cookies().get(SESSION_COOKIE)?.value);
 }
 
+/**
+ * Read-only demo (VIEWER role). Every Server Action checks this right after its auth call
+ * and returns `readOnlyResult()` instead of writing, so the form shows a normal error
+ * message and nothing is saved:
+ *   const session = await requireRole(...);
+ *   if (isReadOnly(session)) return readOnlyResult();
+ */
+export function isReadOnly(s: SessionUser): boolean {
+  return s.role === "VIEWER";
+}
+export function readOnlyResult(): ActionResult {
+  return { ok: false, error: READ_ONLY_MESSAGE };
+}
+
 /** Throws via redirect to login if there is no valid session. */
 export async function requireSession(): Promise<SessionUser> {
   const s = await getSession();
@@ -48,9 +64,13 @@ export async function requireSession(): Promise<SessionUser> {
   return s;
 }
 
-/** Like requireSession, but also enforces one of the given roles. */
+/**
+ * Like requireSession, but also enforces one of the given roles.
+ * VIEWER passes (read-only demo); actions must then call isReadOnly() before writing.
+ */
 export async function requireRole(...roles: Role[]): Promise<SessionUser> {
   const s = await requireSession();
+  if (s.role === "VIEWER") return s; // pages open; every action then returns readOnlyResult()
   if (!roles.includes(s.role)) redirect("/admin?error=forbidden");
   return s;
 }

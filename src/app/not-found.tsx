@@ -14,8 +14,8 @@ export default function NotFound() {
     <main className="flex min-h-screen flex-col bg-paper">
       <header className="border-b border-line bg-white">
         <div className="container-site flex h-[72px] items-center">
-          <Link href="/" aria-label="Suzuki Central Motors home" className="flex items-center">
-            <Image src="/brand/suzuki-wordmark.png" alt="Suzuki Central Motors" width={1912} height={556} priority className="h-10 w-auto" />
+          <Link href="/" aria-label="[Dealership Name] home" className="flex items-center">
+            <Image src="/brand/logo.svg" alt="[Dealership Name]" width={360} height={64} unoptimized priority className="h-10 w-auto" />
           </Link>
         </div>
       </header>
@@ -23,7 +23,7 @@ export default function NotFound() {
       <section className="flex flex-1 items-center justify-center px-5 py-20">
         <div className="mx-auto max-w-[640px] text-center">
           <div className="font-display text-[120px] font-black leading-none text-line sm:text-[160px]">404</div>
-          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-suzuki-dark sm:text-4xl">
+          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-brand-dark sm:text-4xl">
             Page not found
           </h1>
           <p className="mx-auto mt-3 max-w-[440px] text-[15px] leading-relaxed text-ink-muted">
@@ -32,19 +32,19 @@ export default function NotFound() {
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href="/"
-              className="rounded-full bg-suzuki-red px-6 py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk"
+              className="rounded-full bg-brand-primary px-6 py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-brand-primary-dk"
             >
               Back to home
             </Link>
             <Link
               href="/products"
-              className="rounded-full border border-line bg-white px-6 py-3.5 text-sm font-bold text-suzuki-dark transition hover:border-suzuki-blue hover:text-suzuki-blue"
+              className="rounded-full border border-line bg-white px-6 py-3.5 text-sm font-bold text-brand-dark transition hover:border-brand-blue hover:text-brand-blue"
             >
-              Browse Suzuki models
+              Browse models
             </Link>
             <Link
               href="/contact"
-              className="rounded-full border border-line bg-white px-6 py-3.5 text-sm font-bold text-suzuki-dark transition hover:border-suzuki-blue hover:text-suzuki-blue"
+              className="rounded-full border border-line bg-white px-6 py-3.5 text-sm font-bold text-brand-dark transition hover:border-brand-blue hover:text-brand-blue"
             >
               Contact us
             </Link>

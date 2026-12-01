@@ -1,6 +1,6 @@
 import { listJobs } from "@/server/services/jobService";
 import { getSession } from "@/server/auth";
-import { can } from "@/server/rbac";
+import { can, canPreview } from "@/server/rbac";
 import CareersClient from "./CareersClient";
 
 export default async function AdminCareersPage() {
@@ -16,8 +16,8 @@ export default async function AdminCareersPage() {
         description: j.description,
         published: j.published,
       }))}
-      canEdit={session ? can(session.role, "content.edit") : false}
-      canDelete={session ? can(session.role, "content.delete") : false}
+      canEdit={session ? canPreview(session.role, "content.edit") : false}
+      canDelete={session ? canPreview(session.role, "content.delete") : false}
     />
   );
 }

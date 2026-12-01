@@ -1,0 +1,2944 @@
+[
+  {
+    "slug": "bmw-x3",
+    "name": "BMW X3",
+    "modelYear": 2026,
+    "category": "bmw",
+    "tag": "Compact SUV",
+    "status": "IN_STOCK",
+    "description": "The X3 is BMW's best-selling US model and a roomy five-seat crossover that stays sporty to drive. A turbo four is standard and a straight-six M50 sits at the top.",
+    "trims": [
+      {
+        "name": "X3 30 xDrive",
+        "msrpUSD": 51300
+      },
+      {
+        "name": "X3 M50 xDrive",
+        "msrpUSD": 66500
+      }
+    ],
+    "features": [
+      "Curved dual-screen display",
+      "Standard xDrive AWD",
+      "Mild-hybrid turbo power",
+      "Driver-assist suite",
+      "Panoramic roof option",
+      "Wireless phone charging option"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L TwinPower Turbo inline-4 48V mild hybrid",
+        "3.0L TwinPower Turbo inline-6 48V mild hybrid"
+      ],
+      "horsepower": [
+        255,
+        393
+      ],
+      "torqueLbFt": [
+        295,
+        428
+      ],
+      "zeroTo60Sec": [
+        6,
+        4.4
+      ],
+      "drivetrain": [
+        "AWD (xDrive)",
+        "AWD (xDrive)"
+      ],
+      "transmission": [
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic"
+      ],
+      "mpgCityHwyComb": [
+        null,
+        "25/30/27"
+      ],
+      "mpgeComb": [
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": 31.5
+    },
+    "colors": [
+      {
+        "name": "Alpine White",
+        "hex": "#F2F2F0"
+      },
+      {
+        "name": "Black Sapphire Metallic",
+        "hex": "#0D1117"
+      },
+      {
+        "name": "Mineral White Metallic",
+        "hex": "#D6D9DB"
+      },
+      {
+        "name": "Brooklyn Grey Metallic",
+        "hex": "#8A8E93"
+      },
+      {
+        "name": "Portimao Blue Metallic",
+        "hex": "#1F4E9C"
+      },
+      {
+        "name": "Carbon Black Metallic",
+        "hex": "#1C1D21"
+      }
+    ],
+    "images": [
+      "/images/products/bmw-x3/01.jpg",
+      "/images/products/bmw-x3/02.jpg"
+    ],
+    "featured": true,
+    "sources": [
+      "https://www.kbb.com/bmw/x3/2026/",
+      "https://www.edmunds.com/bmw/x3/2026/m50-xdrive/features-specs",
+      "https://www.cars.com/research/bmw-x3-2026/",
+      "https://www.carscoops.com/2026/01/bmw-2025-ev-sales-drop-record-us-sales/",
+      "https://newsroom.bmwgroup.com/americas/bmw-of-north-america-reports-full-year-2025-us-sales-results"
+    ],
+    "notes": "MSRP derived: Cars.com/KBB list $52,650 and $67,850 including $1,350 destination; minus 1,350 = 51,300/66,500 (matches iSeeCars). Edmunds/Cars.com variants show $50,900/$65,900 (conflict). 30 xDrive combined mpg 29 per search summary, city/hwy not found (null). M50 mpg from Edmunds 25/30 plus 27 comb. Cargo 31.5 = behind rear seat (TrueCar/Edmunds). Colors approximate, not verified against BMW US paint list."
+  },
+  {
+    "slug": "bmw-x5",
+    "name": "BMW X5",
+    "modelYear": 2026,
+    "category": "bmw",
+    "tag": "Midsize SUV",
+    "status": "IN_STOCK",
+    "description": "The X5 is the long-running midsize SUV that mixes family room with strong engines, from a six-cylinder to a V8 and a plug-in hybrid. 2026 is the last year of this generation.",
+    "trims": [
+      {
+        "name": "X5 sDrive40i",
+        "msrpUSD": 68300
+      },
+      {
+        "name": "X5 xDrive40i",
+        "msrpUSD": 70600
+      },
+      {
+        "name": "X5 xDrive50e",
+        "msrpUSD": 76000
+      },
+      {
+        "name": "X5 M60i xDrive",
+        "msrpUSD": 93600
+      }
+    ],
+    "features": [
+      "Rear-drive or AWD choices",
+      "Plug-in hybrid with electric driving",
+      "V8 M Performance option",
+      "Curved display",
+      "Air suspension option",
+      "Three-zone climate"
+    ],
+    "specs": {
+      "engine": [
+        "3.0L TwinPower Turbo inline-6 48V mild hybrid",
+        "3.0L TwinPower Turbo inline-6 48V mild hybrid",
+        "3.0L inline-6 turbo plug-in hybrid",
+        "4.4L TwinPower Turbo V8 48V mild hybrid"
+      ],
+      "horsepower": [
+        375,
+        375,
+        483,
+        523
+      ],
+      "torqueLbFt": [
+        null,
+        null,
+        516,
+        553
+      ],
+      "zeroTo60Sec": [
+        5.3,
+        5.2,
+        4.6,
+        4.2
+      ],
+      "drivetrain": [
+        "RWD",
+        "AWD (xDrive)",
+        "AWD (xDrive)",
+        "AWD (xDrive)"
+      ],
+      "transmission": [
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic"
+      ],
+      "mpgCityHwyComb": [
+        "23/27/25",
+        "23/27/25",
+        null,
+        "17/22/19"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Alpine White",
+        "hex": "#F2F2F0"
+      },
+      {
+        "name": "Black Sapphire Metallic",
+        "hex": "#0D1117"
+      },
+      {
+        "name": "Mineral White Metallic",
+        "hex": "#D6D9DB"
+      },
+      {
+        "name": "Brooklyn Grey Metallic",
+        "hex": "#8A8E93"
+      },
+      {
+        "name": "Portimao Blue Metallic",
+        "hex": "#1F4E9C"
+      },
+      {
+        "name": "Carbon Black Metallic",
+        "hex": "#1C1D21"
+      }
+    ],
+    "images": [
+      "/images/products/bmw-x5/01.jpg",
+      "/images/products/bmw-x5/02.jpg"
+    ],
+    "featured": true,
+    "sources": [
+      "https://www.kbb.com/bmw/x5/2026/",
+      "https://www.truecar.com/overview/bmw/x5/2026/",
+      "https://www.carscoops.com/2026/01/bmw-2025-ev-sales-drop-record-us-sales/",
+      "https://newsroom.bmwgroup.com/americas/bmw-of-north-america-reports-full-year-2025-us-sales-results"
+    ],
+    "notes": "sDrive40i $68,300 from BMW listing (excl. destination). Others derived: Cars.com prices incl. $1,450 destination minus 1,450 (xDrive40i 72,050, xDrive50e 77,450, M60i 95,050); 50e $76,000 matches CarBuzz. 40i torque, X5 cargo, 50e city/hwy and EPA electric range (sources say 38 or 40) not confirmed. 50e comb 22 mpg gas-only per Cars.com."
+  },
+  {
+    "slug": "bmw-4-series",
+    "name": "BMW 4 Series",
+    "modelYear": 2026,
+    "category": "bmw",
+    "tag": "Coupe, Convertible & Gran Coupe",
+    "status": "IN_STOCK",
+    "description": "The 4 Series is BMW's sporty two-door line, also sold as a convertible and a four-door Gran Coupe. It pairs a refined turbo four with a strong straight-six M440i.",
+    "trims": [
+      {
+        "name": "430i Coupe",
+        "msrpUSD": null
+      },
+      {
+        "name": "430i xDrive Coupe",
+        "msrpUSD": null
+      },
+      {
+        "name": "M440i xDrive Coupe",
+        "msrpUSD": null
+      }
+    ],
+    "features": [
+      "Coupe, convertible and Gran Coupe bodies",
+      "Mild-hybrid turbo power",
+      "Optional xDrive AWD",
+      "Curved display",
+      "Sport-tuned chassis",
+      "Large kidney grille"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L TwinPower Turbo inline-4 48V mild hybrid",
+        "2.0L TwinPower Turbo inline-4 48V mild hybrid",
+        "3.0L TwinPower Turbo inline-6 48V mild hybrid"
+      ],
+      "horsepower": [
+        255,
+        255,
+        386
+      ],
+      "torqueLbFt": [
+        295,
+        295,
+        null
+      ],
+      "zeroTo60Sec": [
+        5.5,
+        5.4,
+        4.2
+      ],
+      "drivetrain": [
+        "RWD",
+        "AWD (xDrive)",
+        "AWD (xDrive)"
+      ],
+      "transmission": [
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic"
+      ],
+      "mpgCityHwyComb": [
+        "25/34/28",
+        "24/33/27",
+        null
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null
+      ],
+      "seats": 4,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Alpine White",
+        "hex": "#F2F2F0"
+      },
+      {
+        "name": "Black Sapphire Metallic",
+        "hex": "#0D1117"
+      },
+      {
+        "name": "Mineral White Metallic",
+        "hex": "#D6D9DB"
+      },
+      {
+        "name": "Brooklyn Grey Metallic",
+        "hex": "#8A8E93"
+      },
+      {
+        "name": "Portimao Blue Metallic",
+        "hex": "#1F4E9C"
+      },
+      {
+        "name": "Carbon Black Metallic",
+        "hex": "#1C1D21"
+      }
+    ],
+    "images": [
+      "/images/products/bmw-4-series/01.jpg",
+      "/images/products/bmw-4-series/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.kbb.com/bmw/4-series/2026/specs/",
+      "https://www.bmwusa.com/vehicles/4-series/coupe/core-models.html",
+      "https://www.carscoops.com/2026/01/bmw-2025-ev-sales-drop-record-us-sales/",
+      "https://newsroom.bmwgroup.com/americas/bmw-of-north-america-reports-full-year-2025-us-sales-results"
+    ],
+    "notes": "MSRPs null: sources conflict and destination basis unclear. Candidates: KBB 430i Coupe $52,675, 430i xDrive $54,675, M440i xDrive $68,225 (likely incl. destination); TrueCar 430i $51,200. BMW USA page showed $53,300/$55,300/$69,100 but for MY2027. M440i torque conflicts (369 vs 398). Cargo not found. Sales figure 39,379 covers all 4 Series bodies; i4 is counted separately. Seats listed 4 for coupe (Gran Coupe seats 5)."
+  },
+  {
+    "slug": "bmw-3-series",
+    "name": "BMW 3 Series",
+    "modelYear": 2026,
+    "category": "bmw",
+    "tag": "Compact Sport Sedan",
+    "status": "IN_STOCK",
+    "description": "The 3 Series is the benchmark sport sedan, tuned for sharp handling and everyday comfort. Choose a frugal four-cylinder or the strong M340i inline-six.",
+    "trims": [
+      {
+        "name": "330i",
+        "msrpUSD": 48000
+      },
+      {
+        "name": "330i xDrive",
+        "msrpUSD": 50000
+      },
+      {
+        "name": "M340i xDrive",
+        "msrpUSD": 64300
+      }
+    ],
+    "features": [
+      "Rear or all-wheel drive",
+      "Mild-hybrid turbo engines",
+      "Curved display",
+      "Wireless smartphone integration",
+      "Sport seats",
+      "Driver-assist features"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L TwinPower Turbo inline-4 48V mild hybrid",
+        "2.0L TwinPower Turbo inline-4 48V mild hybrid",
+        "3.0L TwinPower Turbo inline-6 48V mild hybrid"
+      ],
+      "horsepower": [
+        255,
+        255,
+        386
+      ],
+      "torqueLbFt": [
+        295,
+        295,
+        398
+      ],
+      "zeroTo60Sec": [
+        5.6,
+        5.4,
+        4.1
+      ],
+      "drivetrain": [
+        "RWD",
+        "AWD (xDrive)",
+        "AWD (xDrive)"
+      ],
+      "transmission": [
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic"
+      ],
+      "mpgCityHwyComb": [
+        "28/35/31",
+        "26/34/29",
+        null
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": 16.9
+    },
+    "colors": [
+      {
+        "name": "Alpine White",
+        "hex": "#F2F2F0"
+      },
+      {
+        "name": "Black Sapphire Metallic",
+        "hex": "#0D1117"
+      },
+      {
+        "name": "Mineral White Metallic",
+        "hex": "#D6D9DB"
+      },
+      {
+        "name": "Brooklyn Grey Metallic",
+        "hex": "#8A8E93"
+      },
+      {
+        "name": "Portimao Blue Metallic",
+        "hex": "#1F4E9C"
+      },
+      {
+        "name": "Carbon Black Metallic",
+        "hex": "#1C1D21"
+      }
+    ],
+    "images": [
+      "/images/products/bmw-3-series/01.jpg",
+      "/images/products/bmw-3-series/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.kbb.com/bmw/3-series/2026/specs",
+      "https://cars.com/articles/how-much-is-the-2026-bmw-3-series-519952/",
+      "https://www.carscoops.com/2026/01/bmw-2025-ev-sales-drop-record-us-sales/",
+      "https://newsroom.bmwgroup.com/americas/bmw-of-north-america-reports-full-year-2025-us-sales-results"
+    ],
+    "notes": "MSRP derived: Cars.com/KBB list 49,350 / 51,350 / 65,650 incl. $1,350 destination; minus 1,350. (KBB variant of $48,675 conflicts.) M340i xDrive mpg not found. Cargo 16.9 from TrueCar."
+  },
+  {
+    "slug": "bmw-x7",
+    "name": "BMW X7",
+    "modelYear": 2026,
+    "category": "bmw",
+    "tag": "Full-size SUV",
+    "status": "IN_STOCK",
+    "description": "The X7 is BMW's biggest SUV, with three rows and a lavish interior. It comes with a refined inline-six or a powerful V8.",
+    "trims": [
+      {
+        "name": "X7 xDrive40i",
+        "msrpUSD": null
+      },
+      {
+        "name": "X7 M60i xDrive",
+        "msrpUSD": null
+      }
+    ],
+    "features": [
+      "Three-row seating",
+      "Standard xDrive AWD",
+      "Air suspension",
+      "Panoramic sunroof",
+      "Large infotainment screens",
+      "Luxury interior trims"
+    ],
+    "specs": {
+      "engine": [
+        "3.0L TwinPower Turbo inline-6 48V mild hybrid",
+        "4.4L TwinPower Turbo V8 48V mild hybrid"
+      ],
+      "horsepower": [
+        375,
+        523
+      ],
+      "torqueLbFt": [
+        398,
+        553
+      ],
+      "zeroTo60Sec": [
+        5.6,
+        4.5
+      ],
+      "drivetrain": [
+        "AWD (xDrive)",
+        "AWD (xDrive)"
+      ],
+      "transmission": [
+        "8-speed Steptronic automatic",
+        "8-speed Steptronic automatic"
+      ],
+      "mpgCityHwyComb": [
+        "21/25/23",
+        "16/21/18"
+      ],
+      "mpgeComb": [
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null
+      ],
+      "seats": 7,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Alpine White",
+        "hex": "#F2F2F0"
+      },
+      {
+        "name": "Black Sapphire Metallic",
+        "hex": "#0D1117"
+      },
+      {
+        "name": "Mineral White Metallic",
+        "hex": "#D6D9DB"
+      },
+      {
+        "name": "Brooklyn Grey Metallic",
+        "hex": "#8A8E93"
+      },
+      {
+        "name": "Portimao Blue Metallic",
+        "hex": "#1F4E9C"
+      },
+      {
+        "name": "Carbon Black Metallic",
+        "hex": "#1C1D21"
+      }
+    ],
+    "images": [
+      "/images/products/bmw-x7/01.jpg",
+      "/images/products/bmw-x7/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.kbb.com/bmw/x7/2026/",
+      "https://www.edmunds.com/bmw/x7/2026/trims",
+      "https://www.carscoops.com/2026/01/bmw-2025-ev-sales-drop-record-us-sales/",
+      "https://newsroom.bmwgroup.com/americas/bmw-of-north-america-reports-full-year-2025-us-sales-results"
+    ],
+    "notes": "MSRPs null: Edmunds $86,700 / Cars.com M60i $113,900 / KBB $89,050 conflict, destination basis unknown. Cargo conflicts (90.4 total vs 12.8 third-row), left null. Seats 7 standard (6-seat option not verified). 40i mpg conflicts (22 comb at Edmunds)."
+  },
+  {
+    "slug": "bmw-x1",
+    "name": "BMW X1",
+    "modelYear": 2026,
+    "category": "bmw",
+    "tag": "Subcompact SUV",
+    "status": "IN_STOCK",
+    "description": "The X1 is BMW's entry crossover, compact outside yet practical inside. A quick M35i sits above the standard model.",
+    "trims": [
+      {
+        "name": "X1 xDrive28i",
+        "msrpUSD": null
+      },
+      {
+        "name": "X1 M35i xDrive",
+        "msrpUSD": null
+      }
+    ],
+    "features": [
+      "Standard xDrive AWD",
+      "Curved display",
+      "Turbo four-cylinder power",
+      "Wireless phone integration",
+      "Digital key",
+      "Driver-assist features"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L TwinPower Turbo inline-4 48V mild hybrid",
+        "2.0L TwinPower Turbo inline-4 M Performance"
+      ],
+      "horsepower": [
+        241,
+        312
+      ],
+      "torqueLbFt": [
+        295,
+        295
+      ],
+      "zeroTo60Sec": [
+        6.2,
+        5.2
+      ],
+      "drivetrain": [
+        "AWD (xDrive)",
+        "AWD (xDrive)"
+      ],
+      "transmission": [
+        "7-speed Steptronic dual-clutch",
+        "7-speed Steptronic dual-clutch"
+      ],
+      "mpgCityHwyComb": [
+        "25/34/28",
+        "24/32/27"
+      ],
+      "mpgeComb": [
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": 25.7
+    },
+    "colors": [
+      {
+        "name": "Alpine White",
+        "hex": "#F2F2F0"
+      },
+      {
+        "name": "Black Sapphire Metallic",
+        "hex": "#0D1117"
+      },
+      {
+        "name": "Mineral White Metallic",
+        "hex": "#D6D9DB"
+      },
+      {
+        "name": "Brooklyn Grey Metallic",
+        "hex": "#8A8E93"
+      },
+      {
+        "name": "Portimao Blue Metallic",
+        "hex": "#1F4E9C"
+      },
+      {
+        "name": "Carbon Black Metallic",
+        "hex": "#1C1D21"
+      }
+    ],
+    "images": [
+      "/images/products/bmw-x1/01.jpg",
+      "/images/products/bmw-x1/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.kbb.com/bmw/x1/2026/specs",
+      "https://www.edmunds.com/bmw/x1/2026/m35i/features-specs",
+      "https://www.carscoops.com/2026/01/bmw-2025-ev-sales-drop-record-us-sales/",
+      "https://newsroom.bmwgroup.com/americas/bmw-of-north-america-reports-full-year-2025-us-sales-results"
+    ],
+    "notes": "MSRPs null: sources conflict (KBB $43,975/$53,075; Cars.com $43,200/$52,400; Edmunds M35i $51,900); destination basis unknown. Transmission type (7-speed dual-clutch) not confirmed from a fetched source. Cargo 25.7 from TrueCar, unconfirmed whether behind rear seat. Horsepower M35i 312 per BMW (KBB shows 313)."
+  },
+  {
+    "slug": "bmw-i4",
+    "name": "BMW i4",
+    "modelYear": 2026,
+    "category": "bmw",
+    "tag": "Electric Gran Coupe",
+    "status": "IN_STOCK",
+    "description": "The i4 is a four-door electric Gran Coupe with a sleek hatchback layout. Pick single-motor, dual-motor AWD, or the fast M60.",
+    "trims": [
+      {
+        "name": "i4 eDrive40",
+        "msrpUSD": 57900
+      },
+      {
+        "name": "i4 xDrive40",
+        "msrpUSD": 62300
+      },
+      {
+        "name": "i4 M60",
+        "msrpUSD": 70700
+      }
+    ],
+    "features": [
+      "All-electric drive",
+      "Hatchback cargo access",
+      "Curved display",
+      "Fast DC charging",
+      "Single or dual motors",
+      "M60 performance trim"
+    ],
+    "specs": {
+      "engine": [
+        "Single electric motor",
+        "Dual electric motors",
+        "Dual electric motors"
+      ],
+      "horsepower": [
+        335,
+        396,
+        510
+      ],
+      "torqueLbFt": [
+        null,
+        null,
+        null
+      ],
+      "zeroTo60Sec": [
+        5.5,
+        4.9,
+        3.6
+      ],
+      "drivetrain": [
+        "RWD",
+        "AWD (xDrive)",
+        "AWD (xDrive)"
+      ],
+      "transmission": [
+        "Single-speed automatic",
+        "Single-speed automatic",
+        "Single-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        null,
+        null,
+        null
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        333,
+        null,
+        278
+      ],
+      "seats": 5,
+      "cargoCuFt": 16.6
+    },
+    "colors": [
+      {
+        "name": "Alpine White",
+        "hex": "#F2F2F0"
+      },
+      {
+        "name": "Black Sapphire Metallic",
+        "hex": "#0D1117"
+      },
+      {
+        "name": "Mineral White Metallic",
+        "hex": "#D6D9DB"
+      },
+      {
+        "name": "Brooklyn Grey Metallic",
+        "hex": "#8A8E93"
+      },
+      {
+        "name": "Portimao Blue Metallic",
+        "hex": "#1F4E9C"
+      },
+      {
+        "name": "Carbon Black Metallic",
+        "hex": "#1C1D21"
+      }
+    ],
+    "images": [
+      "/images/products/bmw-i4/01.jpg",
+      "/images/products/bmw-i4/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.press.bmwgroup.com/usa/article/detail/T0453773EN_US/2026-bmw-i4-update-measures",
+      "https://www.bmwusa.com/future-vehicles/i4-all-electric-vehicle.html",
+      "https://www.cars.com/articles/how-much-is-the-2026-bmw-i4-518226",
+      "https://www.carscoops.com/2026/01/bmw-2025-ev-sales-drop-record-us-sales/",
+      "https://newsroom.bmwgroup.com/americas/bmw-of-north-america-reports-full-year-2025-us-sales-results"
+    ],
+    "notes": "MSRP from BMW USA/Carscoops excl. destination (Cars.com/KBB add $1,175 destination). Range values are BMW preliminary estimates (eDrive40 333 mi on 18in wheels; M60 278 mi on 19in), not EPA-confirmed; xDrive40 range, MPGe and torque not found. 'Gran Coupe' i4 sales 20,114 in 2025 (not in the 4 Series figure)."
+  },
+  {
+    "slug": "mercedes-benz-glc",
+    "name": "Mercedes-Benz GLC",
+    "modelYear": 2026,
+    "category": "mercedes-benz",
+    "tag": "Compact SUV",
+    "status": "IN_STOCK",
+    "description": "The best-selling Mercedes in the US is a five-seat compact SUV with a mild-hybrid turbo four, a plug-in hybrid option and a hot AMG version. It pairs a tech-heavy cabin with an easy daily-driver feel.",
+    "trims": [
+      {
+        "name": "GLC 300",
+        "msrpUSD": 52400
+      },
+      {
+        "name": "GLC 300 4MATIC",
+        "msrpUSD": 54400
+      },
+      {
+        "name": "GLC 350e 4MATIC",
+        "msrpUSD": 62700
+      },
+      {
+        "name": "AMG GLC 53 4MATIC+",
+        "msrpUSD": 69900
+      }
+    ],
+    "features": [
+      "Mild-hybrid turbo four",
+      "Plug-in hybrid option",
+      "Standard-size touchscreen cabin",
+      "Available all-wheel drive",
+      "AMG performance trim",
+      "Driver-assist suite",
+      "Premium audio options"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L turbo I4 mild hybrid",
+        "2.0L turbo I4 mild hybrid",
+        "2.0L turbo I4 plug-in hybrid",
+        null
+      ],
+      "horsepower": [
+        255,
+        255,
+        313,
+        443
+      ],
+      "torqueLbFt": [
+        295,
+        295,
+        406,
+        443
+      ],
+      "zeroTo60Sec": [
+        5.9,
+        6,
+        6.3,
+        4
+      ],
+      "drivetrain": [
+        "RWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "9-speed automatic",
+        "9-speed automatic",
+        "9-speed automatic",
+        "9-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "24/32/27",
+        "23/31/26",
+        null,
+        null
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        54,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Polar White",
+        "hex": "#F3F3F1"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#0B0B0D"
+      },
+      {
+        "name": "Selenite Grey",
+        "hex": "#6E7073"
+      },
+      {
+        "name": "Mountain Grey",
+        "hex": "#5A5D61"
+      },
+      {
+        "name": "Patagonia Red",
+        "hex": "#8E1B22"
+      }
+    ],
+    "images": [
+      "/images/products/mercedes-benz-glc/01.jpg",
+      "/images/products/mercedes-benz-glc/02.jpg"
+    ],
+    "featured": true,
+    "sources": [
+      "https://www.mbusa.com/en/vehicles/class/glc/suv",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2026&make=Mercedes-Benz",
+      "https://www.businesswire.com/news/home/20260112093760/en/Mercedes-Benz-USA-Reports-2025-Year-Over-Year-Retail-Sales-Growth"
+    ],
+    "notes": "Sales rank: Mercedes-Benz USA published no model-level 2025 units (retail 303,200 passenger cars; GLC +20%, GLE +14%, G-Class +26%, CLE +53% per MBUSA release). Rank/units quoted (GLC 71,941; GLE 71,326; C-Class 30,570; GLS 21,804; CLE 15,413) come from a low-quality secondary aggregator citing Automotive News and are UNVERIFIED. MY on mbusa page not stated in text; fueleconomy.gov data is MY2026, treated as 2026. 350e EPA all-electric range 54 mi from a KBB-based search snippet (secondary). 350e and AMG 53 mpg not found; AMG 53 engine not confirmed; cargo not confirmed (a 56.3 cu ft max figure seen only in a secondary snippet)."
+  },
+  {
+    "slug": "mercedes-benz-gle",
+    "name": "Mercedes-Benz GLE",
+    "modelYear": 2027,
+    "category": "mercedes-benz",
+    "tag": "Midsize SUV",
+    "status": "IN_STOCK",
+    "description": "A roomy Alabama-built five-seat SUV that sits between the GLC and GLS. Engines run from a turbo four to a V8, with a plug-in hybrid in the middle.",
+    "trims": [
+      {
+        "name": "GLE 350 4MATIC",
+        "msrpUSD": 68400
+      },
+      {
+        "name": "GLE 450 4MATIC",
+        "msrpUSD": 74800
+      },
+      {
+        "name": "GLE 500e 4MATIC",
+        "msrpUSD": 81000
+      },
+      {
+        "name": "GLE 580 4MATIC",
+        "msrpUSD": 96300
+      }
+    ],
+    "features": [
+      "Built in Alabama",
+      "Mild-hybrid engines",
+      "Plug-in hybrid option",
+      "V8 flagship",
+      "Standard all-wheel drive",
+      "Large dual-screen dash",
+      "Air suspension options"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L turbo I4 mild hybrid",
+        "3.0L turbo I6 mild hybrid",
+        "Plug-in hybrid (engine not confirmed)",
+        "4.0L twin-turbo V8 mild hybrid"
+      ],
+      "horsepower": [
+        255,
+        375,
+        429,
+        530
+      ],
+      "torqueLbFt": [
+        295,
+        413,
+        502,
+        553
+      ],
+      "zeroTo60Sec": [
+        6.8,
+        5,
+        5.5,
+        4.2
+      ],
+      "drivetrain": [
+        "AWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "9-speed automatic",
+        "9-speed automatic",
+        "9-speed automatic",
+        "9-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "19/26/22",
+        "19/25/21",
+        null,
+        "15/21/18"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Polar White",
+        "hex": "#F3F3F1"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#0B0B0D"
+      },
+      {
+        "name": "Selenite Grey",
+        "hex": "#6E7073"
+      },
+      {
+        "name": "Mountain Grey",
+        "hex": "#5A5D61"
+      },
+      {
+        "name": "Patagonia Red",
+        "hex": "#8E1B22"
+      }
+    ],
+    "images": [
+      "/images/products/mercedes-benz-gle/01.jpg"
+    ],
+    "featured": true,
+    "sources": [
+      "https://www.mbusa.com/en/vehicles/class/gle/suv",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2026&make=Mercedes-Benz",
+      "https://www.businesswire.com/news/home/20260112093760/en/Mercedes-Benz-USA-Reports-2025-Year-Over-Year-Retail-Sales-Growth"
+    ],
+    "notes": "Sales rank: Mercedes-Benz USA published no model-level 2025 units (retail 303,200 passenger cars; GLC +20%, GLE +14%, G-Class +26%, CLE +53% per MBUSA release). Rank/units quoted (GLC 71,941; GLE 71,326; C-Class 30,570; GLS 21,804; CLE 15,413) come from a low-quality secondary aggregator citing Automotive News and are UNVERIFIED. modelYear 2027 INFERRED from image/compare URLs on the mbusa page (not stated in text). mpg values are fueleconomy.gov MY2026 (no 2027 data). 500e mpg/range, engine and cargo not confirmed. hp/torque/0-60 are Mercedes-listed (combined for 500e)."
+  },
+  {
+    "slug": "mercedes-benz-c-class",
+    "name": "Mercedes-Benz C-Class",
+    "modelYear": 2026,
+    "category": "mercedes-benz",
+    "tag": "Luxury Sedan",
+    "status": "IN_STOCK",
+    "description": "The entry-level sedan in the Mercedes range, with a turbo four and the option of all-wheel drive. AMG versions add serious speed on top.",
+    "trims": [
+      {
+        "name": "C 300",
+        "msrpUSD": 49650
+      },
+      {
+        "name": "C 300 4MATIC",
+        "msrpUSD": 51650
+      },
+      {
+        "name": "AMG C 43",
+        "msrpUSD": 64150
+      },
+      {
+        "name": "AMG C 63 S E PERFORMANCE",
+        "msrpUSD": 88000
+      }
+    ],
+    "features": [
+      "Turbo mild-hybrid four",
+      "Rear or all-wheel drive",
+      "Compact luxury sedan",
+      "AMG performance trims",
+      "Digital cockpit",
+      "Ambient lighting",
+      "Driver-assist suite"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L turbo I4 mild hybrid",
+        "2.0L turbo I4 mild hybrid",
+        "2.0L turbo I4 mild hybrid",
+        null
+      ],
+      "horsepower": [
+        255,
+        255,
+        416,
+        671
+      ],
+      "torqueLbFt": [
+        295,
+        295,
+        369,
+        752
+      ],
+      "zeroTo60Sec": [
+        6,
+        6,
+        4.3,
+        3.3
+      ],
+      "drivetrain": [
+        "RWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "9-speed automatic",
+        "9-speed automatic",
+        "9-speed automatic",
+        null
+      ],
+      "mpgCityHwyComb": [
+        "25/35/29",
+        "24/33/27",
+        "19/27/22",
+        null
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": 12
+    },
+    "colors": [
+      {
+        "name": "Polar White",
+        "hex": "#F3F3F1"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#0B0B0D"
+      },
+      {
+        "name": "Selenite Grey",
+        "hex": "#6E7073"
+      },
+      {
+        "name": "Mountain Grey",
+        "hex": "#5A5D61"
+      },
+      {
+        "name": "Patagonia Red",
+        "hex": "#8E1B22"
+      }
+    ],
+    "images": [
+      "/images/products/mercedes-benz-c-class/01.jpg",
+      "/images/products/mercedes-benz-c-class/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.mbusa.com/en/vehicles/class/c-class/sedan",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2026&make=Mercedes-Benz"
+    ],
+    "notes": "Sales rank: Mercedes-Benz USA published no model-level 2025 units (retail 303,200 passenger cars; GLC +20%, GLE +14%, G-Class +26%, CLE +53% per MBUSA release). Rank/units quoted (GLC 71,941; GLE 71,326; C-Class 30,570; GLS 21,804; CLE 15,413) come from a low-quality secondary aggregator citing Automotive News and are UNVERIFIED. C 63 S E PERFORMANCE mpg, engine, transmission not confirmed. cargoCuFt 12 is EPA luggage volume from fueleconomy.gov (sedan trunk). MY2026 shown on mbusa page."
+  },
+  {
+    "slug": "mercedes-benz-gls",
+    "name": "Mercedes-Benz GLS",
+    "modelYear": 2027,
+    "category": "mercedes-benz",
+    "tag": "Full-size SUV",
+    "status": "IN_STOCK",
+    "description": "The largest Mercedes SUV, built in Alabama, with three rows and a long list of comfort features. It is offered with a turbo six or a V8, with AMG and Maybach above.",
+    "trims": [
+      {
+        "name": "GLS 450 4MATIC",
+        "msrpUSD": 93950
+      },
+      {
+        "name": "GLS 580 4MATIC",
+        "msrpUSD": 120950
+      }
+    ],
+    "features": [
+      "Three-row seating",
+      "Built in Alabama",
+      "Standard all-wheel drive",
+      "Mild-hybrid six or V8",
+      "Air suspension",
+      "Large screens",
+      "Luxury-focused cabin"
+    ],
+    "specs": {
+      "engine": [
+        "3.0L turbo I6 mild hybrid",
+        "4.0L twin-turbo V8 mild hybrid"
+      ],
+      "horsepower": [
+        375,
+        530
+      ],
+      "torqueLbFt": [
+        413,
+        553
+      ],
+      "zeroTo60Sec": [
+        5.4,
+        4.6
+      ],
+      "drivetrain": [
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "9-speed automatic",
+        "9-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "19/24/21",
+        "14/20/16"
+      ],
+      "mpgeComb": [
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null
+      ],
+      "seats": 7,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Polar White",
+        "hex": "#F3F3F1"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#0B0B0D"
+      },
+      {
+        "name": "Selenite Grey",
+        "hex": "#6E7073"
+      },
+      {
+        "name": "Mountain Grey",
+        "hex": "#5A5D61"
+      },
+      {
+        "name": "Patagonia Red",
+        "hex": "#8E1B22"
+      }
+    ],
+    "images": [
+      "/images/products/mercedes-benz-gls/01.jpg",
+      "/images/products/mercedes-benz-gls/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.mbusa.com/en/vehicles/class/gls/suv",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2026&make=Mercedes-Benz",
+      "https://www.businesswire.com/news/home/20260112093760/en/Mercedes-Benz-USA-Reports-2025-Year-Over-Year-Retail-Sales-Growth"
+    ],
+    "notes": "Sales rank: Mercedes-Benz USA published no model-level 2025 units (retail 303,200 passenger cars; GLC +20%, GLE +14%, G-Class +26%, CLE +53% per MBUSA release). Rank/units quoted (GLC 71,941; GLE 71,326; C-Class 30,570; GLS 21,804; CLE 15,413) come from a low-quality secondary aggregator citing Automotive News and are UNVERIFIED. modelYear 2027 INFERRED from mbusa URLs. Only 2 trims have a listed price; AMG GLS 63 'price coming soon' (omitted). mpg from fueleconomy.gov MY2026. Seat count is the standard 7 configuration, not individually cited. Cargo not confirmed."
+  },
+  {
+    "slug": "mercedes-benz-cla-electric",
+    "name": "Mercedes-Benz CLA with EQ Technology",
+    "modelYear": 2026,
+    "category": "mercedes-benz",
+    "tag": "Electric Sedan",
+    "status": "IN_STOCK",
+    "description": "A compact electric four-door coupe-style sedan that opened US orders in early 2026. It offers long range in rear-drive form and a quicker dual-motor version.",
+    "trims": [
+      {
+        "name": "CLA 250+ with EQ Technology",
+        "msrpUSD": 47250
+      },
+      {
+        "name": "CLA 350 4MATIC with EQ Technology",
+        "msrpUSD": 51050
+      }
+    ],
+    "features": [
+      "All-electric",
+      "Up to 374 mi range (RWD)",
+      "Dual-motor AWD option",
+      "Coupe-style sedan",
+      "Fast-charging capable",
+      "Large digital display",
+      "Driver-assist suite"
+    ],
+    "specs": {
+      "engine": [
+        "Single electric motor",
+        "Dual electric motors"
+      ],
+      "horsepower": [
+        268,
+        349
+      ],
+      "torqueLbFt": [
+        247,
+        null
+      ],
+      "zeroTo60Sec": [
+        6.6,
+        4.8
+      ],
+      "drivetrain": [
+        "RWD",
+        "AWD"
+      ],
+      "transmission": [
+        "Single-speed",
+        "Single-speed"
+      ],
+      "mpgCityHwyComb": [
+        null,
+        null
+      ],
+      "mpgeComb": [
+        126,
+        118
+      ],
+      "epaRangeMiles": [
+        374,
+        312
+      ],
+      "seats": 5,
+      "cargoCuFt": 12
+    },
+    "colors": [
+      {
+        "name": "Polar White",
+        "hex": "#F3F3F1"
+      },
+      {
+        "name": "Black",
+        "hex": "#0B0B0D"
+      },
+      {
+        "name": "Mountain Grey",
+        "hex": "#5A5D61"
+      },
+      {
+        "name": "Spectral Blue",
+        "hex": "#2C4E7A"
+      },
+      {
+        "name": "Patagonia Red",
+        "hex": "#8E1B22"
+      }
+    ],
+    "images": [
+      "/images/products/mercedes-benz-cla-electric/01.jpg",
+      "/images/products/mercedes-benz-cla-electric/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2026&make=Mercedes-Benz",
+      "https://www.carscoops.com/2025/11/mercedes-cla-ev-costs-c-class-money/",
+      "https://www.carscoops.com/2026/01/mercedes-ev-sales-drop-bmw-gap-widens/"
+    ],
+    "notes": "SWAP SLOT: no top-5 model is an EV, so an EV was added, but Mercedes published no 2025 US EV model sales; 'best-selling EV' is UNCONFIRMED. CLA chosen as the current volume EV (CLA lifted Q4 EV sales per Carscoops, no units); EQE SUV/G 580 are alternatives. Prices (CarGurus/KBB secondary, may or may not include destination), torque of 350 4MATIC, 0-60 (Consumer Reports via search) are secondary. EPA range/mpge from fueleconomy.gov (250+ has 317 mi and 374 mi listings; 374 used, matching 126 MPGe). Cargo 12 = EPA luggage volume."
+  },
+  {
+    "slug": "mercedes-benz-e-class",
+    "name": "Mercedes-Benz E-Class",
+    "modelYear": 2027,
+    "category": "mercedes-benz",
+    "tag": "Midsize Luxury Sedan",
+    "status": "IN_STOCK",
+    "description": "The E-Class is Mercedes-Benz's midsize luxury sedan, with mild-hybrid turbo engines and a tech-heavy cabin. Rear-wheel drive or 4MATIC all-wheel drive.",
+    "trims": [
+      {
+        "name": "E 350 Sedan",
+        "msrpUSD": 65200
+      },
+      {
+        "name": "E 350 4MATIC Sedan",
+        "msrpUSD": 67700
+      },
+      {
+        "name": "E 450 4MATIC Sedan",
+        "msrpUSD": 73700
+      }
+    ],
+    "features": [
+      "Standard panorama roof",
+      "Standard AMG styling",
+      "Two standard screens with 3rd-gen MBUX",
+      "Standard DISTRONIC adaptive cruise control",
+      "Blind Spot Assist with Exit Warning",
+      "Digital Vehicle Key for iPhone or Android",
+      "Available Superscreen passenger display"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L turbo I4 mild hybrid",
+        "2.0L turbo I4 mild hybrid",
+        "3.0L turbo I6 mild hybrid"
+      ],
+      "horsepower": [
+        255,
+        255,
+        375
+      ],
+      "torqueLbFt": [
+        295,
+        295,
+        369
+      ],
+      "zeroTo60Sec": [
+        6.1,
+        6.1,
+        4.4
+      ],
+      "drivetrain": [
+        "RWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "9-speed automatic",
+        "9-speed automatic",
+        "9-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "25/33/28",
+        "24/33/27",
+        "22/31/25"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": 12.7
+    },
+    "colors": [
+      {
+        "name": "Polar White",
+        "hex": "#F4F4F1"
+      },
+      {
+        "name": "Obsidian Black metallic",
+        "hex": "#141518"
+      },
+      {
+        "name": "Graphite Grey metallic",
+        "hex": "#4A4D52"
+      },
+      {
+        "name": "Cirrus Silver metallic",
+        "hex": "#B8BBBF"
+      },
+      {
+        "name": "Nautical Blue metallic",
+        "hex": "#1F2D47"
+      },
+      {
+        "name": "MANUFAKTUR Alpine Grey",
+        "hex": "#9DA1A1"
+      }
+    ],
+    "images": [
+      "/images/products/mercedes-benz-e-class/01.jpg",
+      "/images/products/mercedes-benz-e-class/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.mbusa.com/en/vehicles/class/e-class/sedan",
+      "https://www.mbusa.com/en/vehicles/model/e-class/sedan/e350w",
+      "https://www.mbusa.com/en/vehicles/model/e-class/sedan/e350w4",
+      "https://www.mbusa.com/en/vehicles/model/e-class/sedan/e450w4",
+      "https://www.fueleconomy.gov/feg/noframes/50495.shtml",
+      "https://www.fueleconomy.gov/feg/noframes/50497.shtml",
+      "https://www.fueleconomy.gov/feg/noframes/50496.shtml"
+    ],
+    "notes": "2027 model year (mbusa.com). MSRPs, hp, torque, 0-60, 9G-TRONIC 9-speed, 12.7 cu ft trunk, 5 seats and paint names are from mbusa.com page data; mbusa states starting prices exclude destination and delivery. EPA mpg from fueleconomy.gov 2027 listings. AMG E 53 HYBRID ($91,100) left out: no 2027 EPA rating published yet. Hex values are approximate swatches, not official codes. Photos are European-market cars (E 200 d, E 300 badge) of the same W214 generation; US trims look the same apart from badges."
+  },
+  {
+    "slug": "audi-q5",
+    "name": "Audi Q5",
+    "modelYear": 2027,
+    "category": "audi",
+    "tag": "Compact SUV",
+    "status": "IN_STOCK",
+    "description": "Audi's top seller in the US is a five-seat compact SUV with standard quattro all-wheel drive. A sleeker Sportback body and a six-cylinder SQ5 sit above the base model.",
+    "trims": [
+      {
+        "name": "Q5 2.0T quattro",
+        "msrpUSD": 53300
+      },
+      {
+        "name": "Q5 Sportback 2.0T quattro",
+        "msrpUSD": 55600
+      },
+      {
+        "name": "SQ5",
+        "msrpUSD": 65900
+      }
+    ],
+    "features": [
+      "Standard quattro AWD",
+      "Turbo four",
+      "Sportback body option",
+      "Six-cylinder SQ5",
+      "Digital cockpit",
+      "Driver-assist packages",
+      "Mild-hybrid system"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L turbo I4",
+        "2.0L turbo I4",
+        "3.0L turbo V6"
+      ],
+      "horsepower": [
+        268,
+        null,
+        362
+      ],
+      "torqueLbFt": [
+        295,
+        null,
+        null
+      ],
+      "zeroTo60Sec": [
+        null,
+        null,
+        null
+      ],
+      "drivetrain": [
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "7-speed dual-clutch",
+        "7-speed dual-clutch",
+        "7-speed dual-clutch"
+      ],
+      "mpgCityHwyComb": [
+        "22/29/25",
+        "22/29/25",
+        "21/28/23"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Glacier White",
+        "hex": "#F2F3F2"
+      },
+      {
+        "name": "Mythos Black",
+        "hex": "#0A0A0C"
+      },
+      {
+        "name": "Navarra Blue",
+        "hex": "#1F3A5F"
+      },
+      {
+        "name": "Daytona Gray",
+        "hex": "#55585C"
+      },
+      {
+        "name": "Tango Red",
+        "hex": "#9A1620"
+      }
+    ],
+    "images": [
+      "/images/products/audi-q5/01.jpg"
+    ],
+    "featured": true,
+    "sources": [
+      "https://www.audiusa.com/en/models/q5/q5-sportback/2027/overview/",
+      "https://www.best-selling-cars.com/usa/2025-full-year-usa-audi-sales-by-car-and-suv-model/",
+      "https://www.cars.com/research/audi-q5-2027/specs/"
+    ],
+    "notes": "Sales rank 2025 US (Audi of America via best-selling-cars.com, Jan 2026): Q5 46,215; Q3 23,581; Q7 18,381; Q6 e-tron 17,207 (+274 Sportback); A5 16,886; Q8 10,881. MY2027 prices from Audi US via search snippets (base $53,300, Sportback $55,600, SQ5 $65,900; secondary relay). hp/torque from 2026 listing; Sportback hp/torque, SQ5 torque, 0-60, cargo not confirmed. Trim names Premium/Premium Plus/Prestige prices for 2027 not found."
+  },
+  {
+    "slug": "audi-q3",
+    "name": "Audi Q3",
+    "modelYear": 2027,
+    "category": "audi",
+    "tag": "Subcompact SUV",
+    "status": "IN_STOCK",
+    "description": "The smallest Audi SUV in the US lineup, with a turbo four and all-wheel drive. It gives luxury styling and tech in a compact, city-friendly size.",
+    "trims": [
+      {
+        "name": "Q3 S line quattro",
+        "msrpUSD": 44400
+      }
+    ],
+    "features": [
+      "Standard quattro AWD",
+      "Turbo four",
+      "Compact footprint",
+      "Virtual cockpit",
+      "New 2027 convenience package",
+      "Adaptive rear assist",
+      "Direct tire monitoring"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L turbo I4"
+      ],
+      "horsepower": [
+        255
+      ],
+      "torqueLbFt": [
+        273
+      ],
+      "zeroTo60Sec": [
+        5.5
+      ],
+      "drivetrain": [
+        "AWD"
+      ],
+      "transmission": [
+        "7-speed dual-clutch"
+      ],
+      "mpgCityHwyComb": [
+        "22/28/24"
+      ],
+      "mpgeComb": [
+        null
+      ],
+      "epaRangeMiles": [
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Glacier White",
+        "hex": "#F2F3F2"
+      },
+      {
+        "name": "Mythos Black",
+        "hex": "#0A0A0C"
+      },
+      {
+        "name": "Navarra Blue",
+        "hex": "#1F3A5F"
+      },
+      {
+        "name": "Daytona Gray",
+        "hex": "#55585C"
+      },
+      {
+        "name": "Tango Red",
+        "hex": "#9A1620"
+      }
+    ],
+    "images": [
+      "/images/products/audi-q3/01.jpg",
+      "/images/products/audi-q3/02.jpg"
+    ],
+    "featured": true,
+    "sources": [
+      "https://www.audiusa.com/en/models/q3/q3/2027/overview/",
+      "https://audiclubna.org/audi-makes-its-2027-lineup-smarter-and-easier-to-buy/",
+      "https://www.best-selling-cars.com/usa/2025-full-year-usa-audi-sales-by-car-and-suv-model/"
+    ],
+    "notes": "Sales rank 2025 US (Audi of America via best-selling-cars.com, Jan 2026): Q5 46,215; Q3 23,581; Q7 18,381; Q6 e-tron 17,207 (+274 Sportback); A5 16,886; Q8 10,881. Only one 2027 trim price found (S line quattro $44,400); Premium Plus/Prestige not found. Cargo not confirmed for 2027 (2026: ~50 cu ft to second row per Cars.com)."
+  },
+  {
+    "slug": "audi-q7",
+    "name": "Audi Q7",
+    "modelYear": 2027,
+    "category": "audi",
+    "tag": "Midsize SUV",
+    "status": "IN_STOCK",
+    "description": "A three-row family SUV that gets a big power boost for 2027. The SQ7 adds a twin-turbo V8 for much higher performance.",
+    "trims": [
+      {
+        "name": "Q7 Premium",
+        "msrpUSD": 70900
+      },
+      {
+        "name": "Q7 Premium Plus",
+        "msrpUSD": 75300
+      },
+      {
+        "name": "Q7 Prestige",
+        "msrpUSD": 84900
+      },
+      {
+        "name": "SQ7",
+        "msrpUSD": 98700
+      }
+    ],
+    "features": [
+      "Three-row seating",
+      "Standard quattro AWD",
+      "429-hp V6",
+      "Optional second-row captain's chairs",
+      "V8 SQ7",
+      "Air suspension options",
+      "Large touchscreens"
+    ],
+    "specs": {
+      "engine": [
+        "2.9L turbo V6",
+        "2.9L turbo V6",
+        "2.9L turbo V6",
+        "4.0L twin-turbo V8"
+      ],
+      "horsepower": [
+        429,
+        429,
+        429,
+        591
+      ],
+      "torqueLbFt": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "zeroTo60Sec": [
+        4.8,
+        4.8,
+        4.8,
+        3.7
+      ],
+      "drivetrain": [
+        "AWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "8-speed automatic",
+        "8-speed automatic",
+        "8-speed automatic",
+        "8-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "16/23/19",
+        "16/23/19",
+        "16/23/19",
+        "15/20/17"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "seats": 7,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Glacier White",
+        "hex": "#F2F3F2"
+      },
+      {
+        "name": "Mythos Black",
+        "hex": "#0A0A0C"
+      },
+      {
+        "name": "Navarra Blue",
+        "hex": "#1F3A5F"
+      },
+      {
+        "name": "Daytona Gray",
+        "hex": "#55585C"
+      },
+      {
+        "name": "Tango Red",
+        "hex": "#9A1620"
+      }
+    ],
+    "images": [
+      "/images/products/audi-q7/01.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://audiclubna.org/the-2027-q7-and-sq7-get-faster-smarter-and-more-capable-for-a-modest-price-increase/",
+      "https://www.autoguide.com/auto/manufacturers/audi/audi-gives-the-2027-q7-a-big-price-hike-to-go-with-big-horsepower-gain-44635738",
+      "https://www.best-selling-cars.com/usa/2025-full-year-usa-audi-sales-by-car-and-suv-model/"
+    ],
+    "notes": "Sales rank 2025 US (Audi of America via best-selling-cars.com, Jan 2026): Q5 46,215; Q3 23,581; Q7 18,381; Q6 e-tron 17,207 (+274 Sportback); A5 16,886; Q8 10,881. Premium $70,900 and SQ7 $98,700 from the Audi release relay; Premium Plus $75,300 / Prestige $84,900 derived from AutoGuide's destination-inclusive prices ($76,595/$86,195) minus $1,295, matching Edmunds/AutoFinder. Torque, cargo not confirmed. Seats 7 = standard three-row layout, not individually cited."
+  },
+  {
+    "slug": "audi-q6-e-tron",
+    "name": "Audi Q6 e-tron",
+    "modelYear": 2027,
+    "category": "audi",
+    "tag": "Electric SUV",
+    "status": "IN_STOCK",
+    "description": "Audi's newest mainstream electric SUV, now with standard quattro all-wheel drive on every trim. It offers over 300 miles of range and a sportier SQ6 above it.",
+    "trims": [
+      {
+        "name": "Q6 e-tron quattro Premium",
+        "msrpUSD": 64500
+      },
+      {
+        "name": "Q6 e-tron quattro Premium Plus",
+        "msrpUSD": 69500
+      },
+      {
+        "name": "Q6 e-tron quattro Prestige",
+        "msrpUSD": 73700
+      },
+      {
+        "name": "SQ6 e-tron Premium Plus",
+        "msrpUSD": 73200
+      }
+    ],
+    "features": [
+      "All-electric",
+      "Standard quattro AWD",
+      "Up to 325 mi range",
+      "Fast DC charging",
+      "Sportback body option",
+      "Digital dash",
+      "SQ6 performance version"
+    ],
+    "specs": {
+      "engine": [
+        "Dual electric motors",
+        "Dual electric motors",
+        "Dual electric motors",
+        "Dual electric motors"
+      ],
+      "horsepower": [
+        456,
+        456,
+        456,
+        509
+      ],
+      "torqueLbFt": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "zeroTo60Sec": [
+        4.9,
+        4.9,
+        4.9,
+        4.1
+      ],
+      "drivetrain": [
+        "AWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "Single-speed",
+        "Single-speed",
+        "Single-speed",
+        "Single-speed"
+      ],
+      "mpgCityHwyComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mpgeComb": [
+        104,
+        null,
+        null,
+        92
+      ],
+      "epaRangeMiles": [
+        325,
+        null,
+        null,
+        285
+      ],
+      "seats": 5,
+      "cargoCuFt": 60.2
+    },
+    "colors": [
+      {
+        "name": "Glacier White",
+        "hex": "#F2F3F2"
+      },
+      {
+        "name": "Mythos Black",
+        "hex": "#0A0A0C"
+      },
+      {
+        "name": "Navarra Blue",
+        "hex": "#1F3A5F"
+      },
+      {
+        "name": "Daytona Gray",
+        "hex": "#55585C"
+      },
+      {
+        "name": "Tango Red",
+        "hex": "#9A1620"
+      }
+    ],
+    "images": [
+      "/images/products/audi-q6-e-tron/01.jpg",
+      "/images/products/audi-q6-e-tron/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://audiclubna.org/audi-makes-its-2027-lineup-smarter-and-easier-to-buy/",
+      "https://www.audiusa.com/en/models/q6-e-tron/q6-e-tron/2027/overview/",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2027&make=Audi",
+      "https://www.best-selling-cars.com/usa/2025-full-year-usa-audi-sales-by-car-and-suv-model/"
+    ],
+    "notes": "Sales rank 2025 US (Audi of America via best-selling-cars.com, Jan 2026): Q5 46,215; Q3 23,581; Q7 18,381; Q6 e-tron 17,207 (+274 Sportback); A5 16,886; Q8 10,881. Audi has EVs in its top 5 (Q6 e-tron), so no swap was needed. hp/0-60 are Audi-listed with launch control. EPA range/MPGe from fueleconomy.gov: 325 mi/104 MPGe on 19-in tires, 301 mi/96 MPGe on 20-in; trim-to-wheel mapping unconfirmed so only the first trim and SQ6 (285 mi/92 MPGe) are filled. Torque not confirmed. Cargo 60.2 is a max-cargo figure for Prestige from a KBB snippet (secondary)."
+  },
+  {
+    "slug": "audi-a5",
+    "name": "Audi A5",
+    "modelYear": 2027,
+    "category": "audi",
+    "tag": "Luxury Sedan",
+    "status": "IN_STOCK",
+    "description": "Audi's mid-size four-door replaced the A4 and comes with quattro all-wheel drive. A sportier S5 with a six-cylinder sits above it.",
+    "trims": [
+      {
+        "name": "A5 2.0 TFSI quattro",
+        "msrpUSD": 50400
+      },
+      {
+        "name": "S5 3.0 TFSI quattro",
+        "msrpUSD": 63600
+      }
+    ],
+    "features": [
+      "Standard quattro AWD",
+      "Turbo four",
+      "Six-cylinder S5",
+      "New 2027 option packages",
+      "Sport Plus package",
+      "Virtual cockpit",
+      "Driver-assist package"
+    ],
+    "specs": {
+      "engine": [
+        "2.0L turbo I4",
+        "3.0L turbo V6"
+      ],
+      "horsepower": [
+        268,
+        null
+      ],
+      "torqueLbFt": [
+        null,
+        null
+      ],
+      "zeroTo60Sec": [
+        5.6,
+        null
+      ],
+      "drivetrain": [
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "7-speed dual-clutch",
+        "7-speed dual-clutch"
+      ],
+      "mpgCityHwyComb": [
+        "22/32/26",
+        "20/30/23"
+      ],
+      "mpgeComb": [
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": 22.6
+    },
+    "colors": [
+      {
+        "name": "Glacier White",
+        "hex": "#F2F3F2"
+      },
+      {
+        "name": "Mythos Black",
+        "hex": "#0A0A0C"
+      },
+      {
+        "name": "Navarra Blue",
+        "hex": "#1F3A5F"
+      },
+      {
+        "name": "Daytona Gray",
+        "hex": "#55585C"
+      },
+      {
+        "name": "Tango Red",
+        "hex": "#9A1620"
+      }
+    ],
+    "images": [
+      "/images/products/audi-a5/01.jpg",
+      "/images/products/audi-a5/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://audiclubna.org/audi-makes-its-2027-lineup-smarter-and-easier-to-buy/",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2027&make=Audi",
+      "https://www.best-selling-cars.com/usa/2025-full-year-usa-audi-sales-by-car-and-suv-model/"
+    ],
+    "notes": "Sales rank 2025 US (Audi of America via best-selling-cars.com, Jan 2026): Q5 46,215; Q3 23,581; Q7 18,381; Q6 e-tron 17,207 (+274 Sportback); A5 16,886; Q8 10,881. Prices are Premium trim per the Audi release relay. A5 hp (268), 0-60 (5.6) and cargo (22.6) are 2026 figures from search snippets (secondary), assumed carried over but not confirmed for 2027. S5 hp/torque/0-60 not confirmed; A5 torque not confirmed. Audi sold a sedan+Sportback body under one A5 name."
+  },
+  {
+    "slug": "audi-q8",
+    "name": "Audi Q8",
+    "modelYear": 2027,
+    "category": "audi",
+    "tag": "Luxury Coupe SUV",
+    "status": "IN_STOCK",
+    "description": "The Q8 is Audi's coupe-styled two-row luxury SUV, powered by a mild-hybrid turbo V6 with quattro all-wheel drive. Three trims share the same powertrain.",
+    "trims": [
+      {
+        "name": "Q8 55 TFSI quattro Premium",
+        "msrpUSD": 76900
+      },
+      {
+        "name": "Q8 55 TFSI quattro Premium Plus",
+        "msrpUSD": 82100
+      },
+      {
+        "name": "Q8 55 TFSI quattro Prestige",
+        "msrpUSD": 87500
+      }
+    ],
+    "features": [
+      "Standard quattro all-wheel drive",
+      "48-volt mild-hybrid assist",
+      "Dual center touchscreens (10.1-inch upper)",
+      "Wireless Apple CarPlay and Android Auto",
+      "Built-in Wi-Fi hotspot",
+      "Available Bang & Olufsen audio (17 or 19 speakers)",
+      "Rear-wheel steering on Prestige"
+    ],
+    "specs": {
+      "engine": [
+        "3.0L turbo V6 mild hybrid",
+        "3.0L turbo V6 mild hybrid",
+        "3.0L turbo V6 mild hybrid"
+      ],
+      "horsepower": [
+        335,
+        335,
+        335
+      ],
+      "torqueLbFt": [
+        369,
+        369,
+        369
+      ],
+      "zeroTo60Sec": [
+        null,
+        null,
+        null
+      ],
+      "drivetrain": [
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "8-speed automatic",
+        "8-speed automatic",
+        "8-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "17/23/19",
+        "17/23/19",
+        "17/23/19"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": 31
+    },
+    "colors": [
+      {
+        "name": "Glacier White metallic",
+        "hex": "#F0F1EF"
+      },
+      {
+        "name": "Mythos Black metallic",
+        "hex": "#121315"
+      },
+      {
+        "name": "Daytona Gray pearl effect",
+        "hex": "#4C4F53"
+      },
+      {
+        "name": "Satellite Silver metallic",
+        "hex": "#B4B7B9"
+      },
+      {
+        "name": "Waitomo Blue metallic",
+        "hex": "#2C4868"
+      },
+      {
+        "name": "Sakhir Gold metallic",
+        "hex": "#A69070"
+      }
+    ],
+    "images": [
+      "/images/products/audi-q8/01.jpg",
+      "/images/products/audi-q8/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.caranddriver.com/audi/q8-2027",
+      "https://www.fueleconomy.gov/feg/noframes/50571.shtml",
+      "https://www.autoweb.com/audi/q8/2027"
+    ],
+    "notes": "2027 model year. audiusa.com blocked automated reads, so nothing was taken from it directly. Car and Driver lists trim prices including destination ($78,295 / $83,495 / $88,895); msrpUSD is those minus a $1,395 destination charge (derived; $76,900 base matches the start price Audi USA shows in search results). 0-60 left null: no official US figure could be read and C/D only gives an estimate (5.2 s). cargoCuFt 31 is C/D's rounded figure behind the rear seats. hp/torque/transmission from C/D; EPA mpg from fueleconomy.gov. Paint names from autoweb.com (not a preferred source; could not check against audiusa.com). Hex values are approximate swatches. Both photos are of the same German-market facelift Q8 with a readable plate."
+  },
+  {
+    "slug": "lexus-rx",
+    "name": "Lexus RX",
+    "modelYear": 2027,
+    "category": "lexus",
+    "tag": "Midsize SUV",
+    "status": "IN_STOCK",
+    "description": "The best-selling Lexus is a five-seat luxury SUV with a gas turbo four, hybrid and a sporty 500h option. It focuses on comfort and a quiet ride.",
+    "trims": [
+      {
+        "name": "RX 350 Premium FWD",
+        "msrpUSD": 53900
+      },
+      {
+        "name": "RX 350 F SPORT Handling AWD",
+        "msrpUSD": 60500
+      },
+      {
+        "name": "RX 350h Premium AWD",
+        "msrpUSD": 56200
+      },
+      {
+        "name": "RX 500h F SPORT Performance AWD",
+        "msrpUSD": 67400
+      }
+    ],
+    "features": [
+      "Turbo four or hybrid",
+      "Plug-in 450h+ also offered",
+      "F SPORT trims",
+      "DIRECT4 AWD on 500h",
+      "Power split-fold rear seat",
+      "Low-sill rear door",
+      "Driver-assist suite"
+    ],
+    "specs": {
+      "engine": [
+        "2.4L turbo I4",
+        "2.4L turbo I4",
+        "2.5L I4 hybrid",
+        "2.4L turbo I4 hybrid"
+      ],
+      "horsepower": [
+        275,
+        275,
+        246,
+        366
+      ],
+      "torqueLbFt": [
+        317,
+        317,
+        233,
+        406
+      ],
+      "zeroTo60Sec": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "drivetrain": [
+        "FWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "8-speed automatic",
+        "8-speed automatic",
+        "eCVT",
+        "6-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "22/29/25",
+        "21/28/24",
+        "37/34/36",
+        "27/28/27"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Eminent White Pearl",
+        "hex": "#F4F4F1"
+      },
+      {
+        "name": "Caviar",
+        "hex": "#0C0C0E"
+      },
+      {
+        "name": "Atomic Silver",
+        "hex": "#A7AAAD"
+      },
+      {
+        "name": "Nori Green Pearl",
+        "hex": "#2E3B34"
+      },
+      {
+        "name": "Infrared",
+        "hex": "#A5262C"
+      }
+    ],
+    "images": [
+      "/images/products/lexus-rx/01.jpg",
+      "/images/products/lexus-rx/02.jpg"
+    ],
+    "featured": true,
+    "sources": [
+      "https://pressroom.lexus.com/2027-lexus-rx-hits-the-streets-this-fall/",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2027&make=Lexus"
+    ],
+    "notes": "Sales rank 2025 US (Toyota Motor North America release via pressroom.lexus.com, Jan 2026): RX 113,256; NX 76,836; TX 57,346; ES 39,926; GX 37,180; RZ 6,400. Lexus total 370,260. Lexus prices include a $1,550 DPH fee; base MSRP shown = listed price minus $1,550 (derived). 0-60, cargo not confirmed (a 46.2 cu ft figure was seen only in a secondary snippet). Transmission for 350h inferred from EPA 'AV-S6' (CVT-type)."
+  },
+  {
+    "slug": "lexus-nx",
+    "name": "Lexus NX",
+    "modelYear": 2026,
+    "category": "lexus",
+    "tag": "Compact SUV",
+    "status": "IN_STOCK",
+    "description": "A compact luxury SUV offered with gas, hybrid and plug-in hybrid power. It is the second-best-selling Lexus in the US.",
+    "trims": [
+      {
+        "name": "NX 350h FWD",
+        "msrpUSD": 44175
+      },
+      {
+        "name": "NX 350h AWD Premium",
+        "msrpUSD": 47650
+      },
+      {
+        "name": "NX 450h+ AWD Premium",
+        "msrpUSD": 57810
+      },
+      {
+        "name": "NX 350 AWD",
+        "msrpUSD": 44825
+      }
+    ],
+    "features": [
+      "Hybrid or plug-in options",
+      "Standard-size infotainment screen",
+      "F SPORT Handling trim",
+      "Available AWD",
+      "Plug-in with 37 mi electric range",
+      "Driver-assist suite",
+      "Compact luxury"
+    ],
+    "specs": {
+      "engine": [
+        "2.5L I4 hybrid",
+        "2.5L I4 hybrid",
+        "Plug-in hybrid (engine not confirmed)",
+        "2.4L turbo I4"
+      ],
+      "horsepower": [
+        240,
+        240,
+        null,
+        275
+      ],
+      "torqueLbFt": [
+        null,
+        null,
+        null,
+        317
+      ],
+      "zeroTo60Sec": [
+        8.2,
+        7.2,
+        6,
+        6.6
+      ],
+      "drivetrain": [
+        "FWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "eCVT",
+        "eCVT",
+        null,
+        "8-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "42/38/40",
+        "41/37/39",
+        null,
+        "21/28/24"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        84,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        37,
+        null
+      ],
+      "seats": 5,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Eminent White Pearl",
+        "hex": "#F4F4F1"
+      },
+      {
+        "name": "Caviar",
+        "hex": "#0C0C0E"
+      },
+      {
+        "name": "Atomic Silver",
+        "hex": "#A7AAAD"
+      },
+      {
+        "name": "Nori Green Pearl",
+        "hex": "#2E3B34"
+      },
+      {
+        "name": "Infrared",
+        "hex": "#A5262C"
+      }
+    ],
+    "images": [
+      "/images/products/lexus-nx/01.jpg",
+      "/images/products/lexus-nx/02.jpg"
+    ],
+    "featured": true,
+    "sources": [
+      "https://pressroom.lexus.com/2026-lexus-nx-adds-grades-and-drivetrain/",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2026&make=Lexus"
+    ],
+    "notes": "Sales rank 2025 US (Toyota Motor North America release via pressroom.lexus.com, Jan 2026): RX 113,256; NX 76,836; TX 57,346; ES 39,926; GX 37,180; RZ 6,400. Lexus total 370,260. MY2027 NX is announced as hybrid/plug-in only but has NO US pricing yet (pricing 'to come'), so MY2026 is shown. Price = listed MSRP+DPH minus $1,395 (derived). 450h+ hp/torque/mpg, engine, cargo not confirmed; 84 'mpge' and 37 'range' are the EPA MPGe and electric-only miles. NX 350 (gas) availability for late 2026 not re-verified."
+  },
+  {
+    "slug": "lexus-tx",
+    "name": "Lexus TX",
+    "modelYear": 2027,
+    "category": "lexus",
+    "tag": "Three-Row SUV",
+    "status": "IN_STOCK",
+    "description": "Lexus' three-row family SUV doubled its sales in 2025. It comes as a turbo four or a 500h hybrid, and the plug-in version is gone for 2027.",
+    "trims": [
+      {
+        "name": "TX 350",
+        "msrpUSD": 57340
+      },
+      {
+        "name": "TX 350 Premium AWD",
+        "msrpUSD": 61740
+      },
+      {
+        "name": "TX 350 F SPORT Handling AWD",
+        "msrpUSD": 66610
+      },
+      {
+        "name": "TX 500h F SPORT Performance Premium AWD",
+        "msrpUSD": 70860
+      }
+    ],
+    "features": [
+      "Three rows",
+      "Captain's chairs or bench",
+      "Turbo four or hybrid",
+      "F SPORT trims",
+      "DIRECT4 AWD on 500h",
+      "20.2 cu ft behind 3rd row",
+      "Driver-assist suite"
+    ],
+    "specs": {
+      "engine": [
+        "2.4L turbo I4",
+        "2.4L turbo I4",
+        "2.4L turbo I4",
+        "2.4L turbo I4 hybrid"
+      ],
+      "horsepower": [
+        275,
+        275,
+        275,
+        366
+      ],
+      "torqueLbFt": [
+        317,
+        317,
+        317,
+        406
+      ],
+      "zeroTo60Sec": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "drivetrain": [
+        "FWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "8-speed automatic",
+        "8-speed automatic",
+        "8-speed automatic",
+        "6-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "21/27/23",
+        "20/26/23",
+        "20/26/23",
+        "27/28/27"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "seats": 7,
+      "cargoCuFt": 20.2
+    },
+    "colors": [
+      {
+        "name": "Eminent White Pearl",
+        "hex": "#F4F4F1"
+      },
+      {
+        "name": "Caviar",
+        "hex": "#0C0C0E"
+      },
+      {
+        "name": "Atomic Silver",
+        "hex": "#A7AAAD"
+      },
+      {
+        "name": "Nori Green Pearl",
+        "hex": "#2E3B34"
+      },
+      {
+        "name": "Infrared",
+        "hex": "#A5262C"
+      }
+    ],
+    "images": [
+      "/images/products/lexus-tx/01.jpg",
+      "/images/products/lexus-tx/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://pressroom.lexus.com/2027-lexus-tx-style-meets-family-utility-and-comfort/",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2027&make=Lexus"
+    ],
+    "notes": "Sales rank 2025 US (Toyota Motor North America release via pressroom.lexus.com, Jan 2026): RX 113,256; NX 76,836; TX 57,346; ES 39,926; GX 37,180; RZ 6,400. Lexus total 370,260. Price = listed MSRP+DPH minus $1,550 (derived). cargoCuFt 20.2 is behind the third row (57.4 with 3rd row folded, 97 with 2nd+3rd folded). Seats: 6 or 7 depending on config; 7 used, not cited. F SPORT Handling mpg assumed same as TX 350 AWD (same engine, not separately confirmed). 0-60 not confirmed."
+  },
+  {
+    "slug": "lexus-es",
+    "name": "Lexus ES",
+    "modelYear": 2027,
+    "category": "lexus",
+    "tag": "Luxury Sedan",
+    "status": "IN_STOCK",
+    "description": "The Lexus sedan is now in its eighth generation and is offered as a hybrid or as an all-electric ES 350e/500e. The hybrid is the efficiency leader and the EVs add up to 307 miles of range.",
+    "trims": [
+      {
+        "name": "ES 350h Premium FWD",
+        "msrpUSD": 49805
+      },
+      {
+        "name": "ES 350h Premium+ AWD",
+        "msrpUSD": 56005
+      },
+      {
+        "name": "ES 350e Premium",
+        "msrpUSD": 47610
+      },
+      {
+        "name": "ES 500e Premium AWD",
+        "msrpUSD": 50610
+      }
+    ],
+    "features": [
+      "Hybrid or electric",
+      "Eighth generation",
+      "Available AWD",
+      "DIRECT4 on 500e",
+      "Up to 307 mi EV range",
+      "Quiet cabin",
+      "Driver-assist suite"
+    ],
+    "specs": {
+      "engine": [
+        "2.5L I4 hybrid",
+        "2.5L I4 hybrid",
+        "Single electric motor",
+        "Dual electric motors"
+      ],
+      "horsepower": [
+        244,
+        244,
+        221,
+        338
+      ],
+      "torqueLbFt": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "zeroTo60Sec": [
+        null,
+        null,
+        7.4,
+        5.1
+      ],
+      "drivetrain": [
+        "FWD",
+        "AWD",
+        "FWD",
+        "AWD"
+      ],
+      "transmission": [
+        "eCVT",
+        "eCVT",
+        "Single-speed",
+        "Single-speed"
+      ],
+      "mpgCityHwyComb": [
+        "48/44/46",
+        "47/42/44",
+        null,
+        null
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        127,
+        114
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        307,
+        276
+      ],
+      "seats": 5,
+      "cargoCuFt": 13
+    },
+    "colors": [
+      {
+        "name": "Eminent White Pearl",
+        "hex": "#F4F4F1"
+      },
+      {
+        "name": "Caviar",
+        "hex": "#0C0C0E"
+      },
+      {
+        "name": "Atomic Silver",
+        "hex": "#A7AAAD"
+      },
+      {
+        "name": "Nori Green Pearl",
+        "hex": "#2E3B34"
+      },
+      {
+        "name": "Infrared",
+        "hex": "#A5262C"
+      }
+    ],
+    "images": [
+      "/images/products/lexus-es/01.jpg",
+      "/images/products/lexus-es/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://pressroom.lexus.com/2027-lexus-es-battery-electric-models-return-with-up-to-307-miles-of-epa-estimated-total-range/",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2027&make=Lexus"
+    ],
+    "notes": "Sales rank 2025 US (Toyota Motor North America release via pressroom.lexus.com, Jan 2026): RX 113,256; NX 76,836; TX 57,346; ES 39,926; GX 37,180; RZ 6,400. Lexus total 370,260. 2025 sales were of the prior generation; 2027 is the new lineup. Price = listed MSRP+DPH minus $1,395 (derived; 350h Premium $51,200 listed). ES 350h hp 244 from secondary source (not on release). Torque, 350h 0-60 not confirmed. cargoCuFt 13 is EPA luggage volume for the hybrid (EVs 14). Transmission for hybrid inferred from EPA 'AV-S6'. ES model-year 2027 pricing confirmed on press release."
+  },
+  {
+    "slug": "lexus-rz",
+    "name": "Lexus RZ",
+    "modelYear": 2026,
+    "category": "lexus",
+    "tag": "Electric SUV",
+    "status": "IN_STOCK",
+    "description": "The Lexus all-electric SUV, with front-drive, dual-motor AWD and a new 402-hp F SPORT version. It is the brand's best-selling EV.",
+    "trims": [
+      {
+        "name": "RZ 350e",
+        "msrpUSD": 46000
+      },
+      {
+        "name": "RZ 450e AWD",
+        "msrpUSD": 49500
+      },
+      {
+        "name": "RZ 450e Luxury AWD",
+        "msrpUSD": 57000
+      },
+      {
+        "name": "RZ 550e F SPORT AWD",
+        "msrpUSD": 57000
+      }
+    ],
+    "features": [
+      "All-electric",
+      "Up to 301 mi range",
+      "DIRECT4 AWD",
+      "F SPORT 550e",
+      "Optional 375-hp upgrade for 450e",
+      "Driver-assist suite",
+      "Fast DC charging"
+    ],
+    "specs": {
+      "engine": [
+        "Electric motor",
+        "Dual electric motors",
+        "Dual electric motors",
+        "Dual electric motors"
+      ],
+      "horsepower": [
+        221,
+        308,
+        308,
+        402
+      ],
+      "torqueLbFt": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "zeroTo60Sec": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "drivetrain": [
+        "FWD",
+        "AWD",
+        "AWD",
+        "AWD"
+      ],
+      "transmission": [
+        "Single-speed",
+        "Single-speed",
+        "Single-speed",
+        "Single-speed"
+      ],
+      "mpgCityHwyComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mpgeComb": [
+        126,
+        110,
+        null,
+        95
+      ],
+      "epaRangeMiles": [
+        301,
+        264,
+        null,
+        229
+      ],
+      "seats": 5,
+      "cargoCuFt": null
+    },
+    "colors": [
+      {
+        "name": "Eminent White Pearl",
+        "hex": "#F4F4F1"
+      },
+      {
+        "name": "Caviar",
+        "hex": "#0C0C0E"
+      },
+      {
+        "name": "Atomic Silver",
+        "hex": "#A7AAAD"
+      },
+      {
+        "name": "Nori Green Pearl",
+        "hex": "#2E3B34"
+      },
+      {
+        "name": "Infrared",
+        "hex": "#A5262C"
+      }
+    ],
+    "images": [
+      "/images/products/lexus-rz/01.jpg",
+      "/images/products/lexus-rz/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://pressroom.lexus.com/2026-lexus-rz-adds-more-power-and-performance-2/",
+      "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2026&make=Lexus",
+      "https://www.best-selling-cars.com/?p=13176"
+    ],
+    "notes": "Sales rank 2025 US (Toyota Motor North America release via pressroom.lexus.com, Jan 2026): RX 113,256; NX 76,836; TX 57,346; ES 39,926; GX 37,180; RZ 6,400. Lexus total 370,260. SWAP SLOT: no top-5 model is an EV, so the 5th (GX, 37,180) was replaced by the RZ, the best-selling Lexus EV (6,400 units, down 34%). Price = listed MSRP+DPH minus $1,395 (derived). RZ 450e Luxury EPA range/MPGe not confirmed (20-in wheel mapping). Torque, 0-60, cargo not confirmed. No MY2027 RZ on fueleconomy.gov or pressroom check done."
+  },
+  {
+    "slug": "lexus-gx",
+    "name": "Lexus GX",
+    "modelYear": 2027,
+    "category": "lexus",
+    "tag": "Midsize Luxury SUV",
+    "status": "IN_STOCK",
+    "description": "The GX 550 is a body-on-frame luxury SUV with a twin-turbo V6 and full-time four-wheel drive. Three-row grades seat seven; Overtrail grades are two-row and built for trails.",
+    "trims": [
+      {
+        "name": "GX 550 Premium",
+        "msrpUSD": 67535
+      },
+      {
+        "name": "GX 550 Overtrail",
+        "msrpUSD": 75180
+      },
+      {
+        "name": "GX 550 Luxury",
+        "msrpUSD": 80050
+      },
+      {
+        "name": "GX 550 Overtrail+",
+        "msrpUSD": 83460
+      }
+    ],
+    "features": [
+      "Full-time 4WD with Torsen locking center differential",
+      "Standard 14-inch touchscreen with Lexus Interface",
+      "Lexus Safety System+ 3.0 standard",
+      "Up to 9,096 lb towing (Overtrail)",
+      "SmartAccess 4-door and tailgate entry standard",
+      "Available 21-speaker Mark Levinson audio",
+      "Overtrail: 33-inch all-terrain tires and skid plate"
+    ],
+    "specs": {
+      "engine": [
+        "3.4L twin-turbo V6",
+        "3.4L twin-turbo V6",
+        "3.4L twin-turbo V6",
+        "3.4L twin-turbo V6"
+      ],
+      "horsepower": [
+        349,
+        349,
+        349,
+        349
+      ],
+      "torqueLbFt": [
+        479,
+        479,
+        479,
+        479
+      ],
+      "zeroTo60Sec": [
+        6.5,
+        6.5,
+        6.5,
+        6.5
+      ],
+      "drivetrain": [
+        "4WD",
+        "4WD",
+        "4WD",
+        "4WD"
+      ],
+      "transmission": [
+        "10-speed automatic",
+        "10-speed automatic",
+        "10-speed automatic",
+        "10-speed automatic"
+      ],
+      "mpgCityHwyComb": [
+        "15/21/17",
+        "15/21/17",
+        "15/21/17",
+        "15/21/17"
+      ],
+      "mpgeComb": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "epaRangeMiles": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "seats": 7,
+      "cargoCuFt": 10.3
+    },
+    "colors": [
+      {
+        "name": "Eminent White Pearl",
+        "hex": "#F2F2EE"
+      },
+      {
+        "name": "Atomic Silver",
+        "hex": "#A8ABAE"
+      },
+      {
+        "name": "Nebula Gray Pearl",
+        "hex": "#6D7074"
+      },
+      {
+        "name": "Incognito",
+        "hex": "#8E918F"
+      },
+      {
+        "name": "Nori Green Pearl",
+        "hex": "#4A5345"
+      },
+      {
+        "name": "Caviar",
+        "hex": "#151515"
+      }
+    ],
+    "images": [
+      "/images/products/lexus-gx/01.jpg",
+      "/images/products/lexus-gx/02.jpg"
+    ],
+    "featured": false,
+    "sources": [
+      "https://www.lexus.com/models/GX",
+      "https://pressroom.lexus.com/elevate-every-drive-the-2027-lexus-gx/",
+      "https://www.fueleconomy.gov/feg/noframes/50996.shtml",
+      "https://www.caranddriver.com/lexus/gx-2027"
+    ],
+    "notes": "2027 model year. Lexus publishes MSRP including the $1,550 delivery, processing and handling fee (Premium $69,085, Overtrail $76,730, Luxury $81,600, Overtrail+ $85,010); msrpUSD here is that figure minus $1,550 (derived). Seats: 7 on Premium/Luxury, 5 on Overtrail grades. cargoCuFt 10.3 is behind the 3rd row (7-seat grades); Overtrail grades have 45.6 cu ft behind the 2nd row (lexus.com). 0-60 6.5 s is the Lexus figure for all grades (C/D tested 6.2 s Premium, 6.3 s Overtrail+ on 2024 cars). One EPA rating (15/21/17) covers all grades. Hex values are approximate swatches. Photo 01 is a Japanese-market showroom Overtrail+ and photo 02 a 2025 US Premium+, same generation (VJA252)."
+  }
+]

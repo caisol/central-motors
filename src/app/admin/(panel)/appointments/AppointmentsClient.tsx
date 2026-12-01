@@ -52,7 +52,7 @@ const FILTERS: { value: string; label: string }[] = [
 ];
 
 function prettyDate(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 export default function AppointmentsClient({
@@ -129,7 +129,7 @@ export default function AppointmentsClient({
 
   return (
     <>
-      <PageHeader title="Appointments" subtitle="Workshop bookings, confirm a slot to lock it in">
+      <PageHeader title="Appointments" subtitle="Service bookings, confirm a slot to lock it in">
         <LinkButton href="/admin/appointments/calendar" variant="secondary">
           <CalendarIcon className="h-4 w-4" /> Calendar
         </LinkButton>
@@ -157,7 +157,7 @@ export default function AppointmentsClient({
               onClick={() => navigate({ status: f.value, page: 1 })}
               className={cn(
                 "rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition",
-                status === f.value ? "border-transparent bg-suzuki-dark text-white" : "border-line bg-white text-ink-soft hover:border-ink/25",
+                status === f.value ? "border-transparent bg-brand-dark text-white" : "border-line bg-white text-ink-soft hover:border-ink/25",
               )}
             >
               {f.label}
@@ -169,7 +169,7 @@ export default function AppointmentsClient({
             type="date"
             value={date}
             onChange={(e) => navigate({ date: e.target.value, page: 1 })}
-            className="h-11 rounded-[10px] border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-suzuki-accent"
+            className="h-11 rounded-[10px] border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-brand-accent"
           />
           <form
             onSubmit={(e) => {
@@ -179,7 +179,7 @@ export default function AppointmentsClient({
             className="relative w-full max-w-xs"
           >
             <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-faint" />
-            <input name="q" defaultValue={search} placeholder="Name, phone, code…" className="h-11 w-full rounded-[10px] border border-line bg-white pl-12 pr-4 text-sm outline-none focus:border-suzuki-accent" />
+            <input name="q" defaultValue={search} placeholder="Name, phone, code…" className="h-11 w-full rounded-[10px] border border-line bg-white pl-12 pr-4 text-sm outline-none focus:border-brand-accent" />
           </form>
         </div>
       </div>
@@ -204,7 +204,7 @@ export default function AppointmentsClient({
                 const meta = STATUS_META[r.status];
                 return (
                   <tr key={r.id} className="align-top hover:bg-paper/60">
-                    <td className="px-5 py-4 font-mono text-[13px] font-bold text-suzuki-dark">{r.code}</td>
+                    <td className="px-5 py-4 font-mono text-[13px] font-bold text-brand-dark">{r.code}</td>
                     <td className="px-5 py-4">
                       <div className="font-bold text-ink">{r.name}</div>
                       <div className="text-[12.5px] text-ink-muted">{r.phone}{r.email ? ` · ${r.email}` : ""}</div>
@@ -236,14 +236,14 @@ export default function AppointmentsClient({
                                 <button disabled={pending} onClick={() => run(r.id, () => confirmAction(r.id))} className={cn(btn, "bg-emerald-600 text-white hover:bg-emerald-700")}>
                                   Confirm
                                 </button>
-                                <button disabled={pending} onClick={() => onCancel(r)} className={cn(btn, "border border-line bg-white text-ink-soft hover:border-suzuki-red hover:text-suzuki-red")}>
+                                <button disabled={pending} onClick={() => onCancel(r)} className={cn(btn, "border border-line bg-white text-ink-soft hover:border-brand-primary hover:text-brand-primary")}>
                                   Cancel
                                 </button>
                               </>
                             )}
                             {r.status === "CANCEL_REQUESTED" && (
                               <>
-                                <button disabled={pending} onClick={() => onApproveCancel(r)} className={cn(btn, "bg-suzuki-red text-white hover:bg-suzuki-red-dk")}>
+                                <button disabled={pending} onClick={() => onApproveCancel(r)} className={cn(btn, "bg-brand-primary text-white hover:bg-brand-primary-dk")}>
                                   Approve cancel
                                 </button>
                                 <button disabled={pending} onClick={() => onDeclineCancel(r)} className={cn(btn, "border border-line bg-white text-ink-soft hover:border-emerald-600 hover:text-emerald-700")}>
@@ -253,13 +253,13 @@ export default function AppointmentsClient({
                             )}
                             {r.status === "CONFIRMED" && (
                               <>
-                                <button disabled={pending} onClick={() => run(r.id, () => completeAction(r.id))} className={cn(btn, "bg-suzuki-dark text-white hover:bg-[#04193f]")}>
+                                <button disabled={pending} onClick={() => run(r.id, () => completeAction(r.id))} className={cn(btn, "bg-brand-dark text-white hover:bg-[#04193f]")}>
                                   Complete
                                 </button>
                                 <button disabled={pending} onClick={() => run(r.id, () => noShowAction(r.id))} className={cn(btn, "border border-line bg-white text-ink-soft hover:border-amber-500 hover:text-amber-600")}>
                                   No-show
                                 </button>
-                                <button disabled={pending} onClick={() => onCancel(r)} className={cn(btn, "border border-line bg-white text-ink-soft hover:border-suzuki-red hover:text-suzuki-red")}>
+                                <button disabled={pending} onClick={() => onCancel(r)} className={cn(btn, "border border-line bg-white text-ink-soft hover:border-brand-primary hover:text-brand-primary")}>
                                   Cancel
                                 </button>
                               </>

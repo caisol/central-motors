@@ -45,30 +45,9 @@ const nextConfig = {
       { source: "/brand/:path*", headers: immutable },
     ];
   },
-
+  // Old route kept working: the parts page moved from /genuine-parts to /parts.
   async redirects() {
-    const toProducts = (from) => ({ source: from, destination: "/products", permanent: true });
-    const product = (from, slug) => ({ source: from, destination: `/product/${slug}`, permanent: true });
-    return [
-      // corporate / section pages
-      { source: "/auto-mobile", destination: "/products", permanent: true },
-      { source: "/vision-mission", destination: "/about", permanent: true },
-      { source: "/suzuki-geniune-parts", destination: "/genuine-parts", permanent: true },
-      { source: "/contact-us", destination: "/contact", permanent: true },
-      // surviving models (current lineup)
-      product("/swift", "swift"),
-      product("/cultus", "cultus"),
-      product("/wagon-r", "wagon-r"),
-      // removed categories → all models
-      toProducts("/heavy-bikes"),
-      toProducts("/motorcycles"),
-      toProducts("/products/heavy-bikes"),
-      toProducts("/products/motorcycles"),
-      // discontinued cars & all motorbikes → all models (no dead links)
-      ...["/vitara", "/ciaz", "/mehran", "/bolan", "/apv", "/jimny", "/mega-carry",
-        "/ravi-pickup", "/cargo-van-2", "/inazuma", "/inazuma-aegis", "/gsx-r-600",
-        "/gs-150se-gs150", "/gr-150", "/gd-110s", "/sprinter-eco"].map(toProducts),
-    ];
+    return [{ source: "/genuine-parts", destination: "/parts", permanent: true }];
   },
 };
 

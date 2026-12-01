@@ -64,7 +64,7 @@ export default function TeamClient({ rows, canEdit, canDelete }: { rows: Row[]; 
   }
 
   const arrowCls =
-    "grid h-6 w-7 place-items-center rounded-md border border-line bg-white text-ink-muted transition hover:border-suzuki-blue hover:text-suzuki-blue disabled:pointer-events-none disabled:opacity-30";
+    "grid h-6 w-7 place-items-center rounded-md border border-line bg-white text-ink-muted transition hover:border-brand-blue hover:text-brand-blue disabled:pointer-events-none disabled:opacity-30";
 
   return (
     <>
@@ -122,7 +122,7 @@ export default function TeamClient({ rows, canEdit, canDelete }: { rows: Row[]; 
                   <td className="px-5 py-3">
                     <div className="flex items-center justify-end gap-3">
                       {canEdit && (
-                        <button onClick={() => { setError(null); setEditing({ ...r }); }} className="text-suzuki-blue hover:text-suzuki-dark" aria-label="Edit">
+                        <button onClick={() => { setError(null); setEditing({ ...r }); }} className="text-brand-blue hover:text-brand-dark" aria-label="Edit">
                           <EditIcon className="h-5 w-5" />
                         </button>
                       )}
@@ -130,7 +130,7 @@ export default function TeamClient({ rows, canEdit, canDelete }: { rows: Row[]; 
                         <button
                           onClick={() => confirm(`Remove "${r.name}" from the Management page?`) && run(r.id, () => removeTeamMember(r.id))}
                           disabled={pending}
-                          className="text-suzuki-red hover:text-suzuki-red-dk disabled:opacity-50"
+                          className="text-brand-primary hover:text-brand-primary-dk disabled:opacity-50"
                           aria-label="Delete"
                         >
                           <TrashIcon className="h-5 w-5" />
@@ -154,7 +154,7 @@ export default function TeamClient({ rows, canEdit, canDelete }: { rows: Row[]; 
             className="max-h-[92vh] w-full max-w-[480px] overflow-y-auto rounded-t-3xl bg-white p-6 shadow-lift sm:rounded-2xl"
           >
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-suzuki-dark">{editing.id ? "Edit member" : "Add member"}</h2>
+              <h2 className="font-display text-lg font-bold text-brand-dark">{editing.id ? "Edit member" : "Add member"}</h2>
               <button type="button" onClick={() => setEditing(null)} aria-label="Close" className="text-ink-faint hover:text-ink">
                 <CloseIcon className="h-5 w-5" />
               </button>
@@ -163,7 +163,7 @@ export default function TeamClient({ rows, canEdit, canDelete }: { rows: Row[]; 
             <div className="space-y-4">
               <div>
                 <label className="flabel">Full name</label>
-                <input value={editing.name} onChange={(e) => setEditing((s) => s && { ...s, name: e.target.value })} className="field" placeholder="e.g. Ali Altaf" />
+                <input value={editing.name} onChange={(e) => setEditing((s) => s && { ...s, name: e.target.value })} className="field" placeholder="[Team Member Name]" />
               </div>
               <div>
                 <label className="flabel">Title / designation</label>
@@ -180,7 +180,7 @@ export default function TeamClient({ rows, canEdit, canDelete }: { rows: Row[]; 
                 </div>
                 <div>
                   <label className="flabel">Phone <span className="text-ink-faint">(optional)</span></label>
-                  <input value={editing.phone} onChange={(e) => setEditing((s) => s && { ...s, phone: e.target.value })} className="field" placeholder="03xx-xxxxxxx" />
+                  <input value={editing.phone} onChange={(e) => setEditing((s) => s && { ...s, phone: e.target.value })} className="field" placeholder="(212) 555-0100" />
                 </div>
               </div>
               <label className={cn("flex items-center gap-2 text-sm font-medium text-ink-soft")}>
@@ -188,13 +188,13 @@ export default function TeamClient({ rows, canEdit, canDelete }: { rows: Row[]; 
                   type="checkbox"
                   checked={editing.published}
                   onChange={(e) => setEditing((s) => s && { ...s, published: e.target.checked })}
-                  className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red"
+                  className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary"
                 />
                 Published (visible on the website)
               </label>
             </div>
 
-            {error && <p className="mt-4 rounded-xl bg-suzuki-red/[.06] px-4 py-3 text-[13px] font-semibold text-suzuki-red">{error}</p>}
+            {error && <p className="mt-4 rounded-xl bg-brand-primary/[.06] px-4 py-3 text-[13px] font-semibold text-brand-primary">{error}</p>}
 
             <div className="mt-5 flex gap-3">
               <Button type="submit" loading={pending}>{editing.id ? "Save changes" : "Add member"}</Button>

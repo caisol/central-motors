@@ -20,8 +20,17 @@ const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-/** Popular older Suzukis the workshop still services every day. */
-const LEGACY_MODELS = ["WagonR", "Mehran", "Bolan", "Ravi", "Baleno", "Liana", "Ciaz", "Vitara", "Jimny", "APV", "Khyber", "Margalla"];
+/** Older models the service department still sees every day (not in the current lineup). */
+const LEGACY_MODELS = [
+  "BMW 5 Series",
+  "BMW 7 Series",
+  "Mercedes-Benz C-Class",
+  "Mercedes-Benz E-Class",
+  "Audi A4",
+  "Audi Q5",
+  "Lexus ES",
+  "Lexus RX",
+];
 const OTHER = "__other__";
 
 function prettyDay(date: string): { top: string; big: string; month: string; monthFull: string } {
@@ -30,11 +39,17 @@ function prettyDay(date: string): { top: string; big: string; month: string; mon
 }
 
 function prettyFull(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+/** "14:30" → "2:30 PM". */
+function t12(hhmm: string): string {
+  const h = Number(hhmm.slice(0, 2));
+  return `${h % 12 || 12}:${hhmm.slice(3, 5)} ${h < 12 ? "AM" : "PM"}`;
 }
 
 const inputCls =
-  "h-12 w-full rounded-xl border border-line bg-paper px-4 text-[14.5px] font-medium text-ink placeholder:text-ink-faint focus:border-suzuki-red focus:bg-white focus:outline-none focus:ring-2 focus:ring-suzuki-red/15";
+  "h-12 w-full rounded-xl border border-line bg-paper px-4 text-[14.5px] font-medium text-ink placeholder:text-ink-faint focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/15";
 
 export default function BookingWizard({ models = [] }: { models?: string[] }) {
   const [days, setDays] = useState<Day[] | null>(null);
@@ -137,14 +152,14 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
         </p>
         <div className="mx-auto mt-6 max-w-[360px] rounded-2xl border border-line bg-paper p-5">
           <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-muted">Your reference</div>
-          <div className="mt-1 font-display text-[26px] font-black tracking-wide text-suzuki-dark">{booked.code}</div>
+          <div className="mt-1 font-display text-[26px] font-black tracking-wide text-brand-dark">{booked.code}</div>
           <div className="mt-2 text-[13.5px] font-semibold text-ink-soft">
-            {prettyFull(booked.date)} · {booked.startTime} – {booked.endTime}
+            {prettyFull(booked.date)} · {t12(booked.startTime)} – {t12(booked.endTime)}
           </div>
         </div>
         <p className="mt-4 text-[12.5px] text-ink-faint">
           Save this reference. Need a change? You can{" "}
-          <a href={`/manage-booking?code=${booked.code}`} className="font-bold text-suzuki-blue">cancel or reschedule online</a>.
+          <a href={`/manage-booking?code=${booked.code}`} className="font-bold text-brand-blue">cancel or reschedule online</a>.
         </p>
       </div>
     );
@@ -157,8 +172,8 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
       {/* progress */}
       <div className="flex border-b border-line bg-paper text-center text-[12px] font-bold uppercase tracking-wide">
         {["Pick a day", "Pick a time", "Your details"].map((label, i) => (
-          <div key={label} className={cn("flex-1 border-b-2 px-2 py-3", step >= i + 1 ? "border-suzuki-red text-suzuki-dark" : "border-transparent text-ink-faint")}>
-            <span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full text-[11px] font-black text-white" style={{ background: step >= i + 1 ? "#E11622" : "#C2CBD8" }}>{i + 1}</span>
+          <div key={label} className={cn("flex-1 border-b-2 px-2 py-3", step >= i + 1 ? "border-brand-primary text-brand-dark" : "border-transparent text-ink-faint")}>
+            <span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full text-[11px] font-black text-white" style={{ background: step >= i + 1 ? "rgb(var(--c-primary))" : "#C2CBD8" }}>{i + 1}</span>
             <span className="hidden sm:inline">{label}</span>
           </div>
         ))}
@@ -180,8 +195,8 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
                 return (
                   <Fragment key={d.date}>
                     {newMonth && (
-                      <div className="flex w-[34px] flex-shrink-0 items-center justify-center rounded-xl bg-suzuki-dark/[.05]">
-                        <span className="rotate-180 font-display text-[12px] font-black uppercase tracking-[0.2em] text-suzuki-dark/60 [writing-mode:vertical-rl]">
+                      <div className="flex w-[34px] flex-shrink-0 items-center justify-center rounded-xl bg-brand-dark/[.05]">
+                        <span className="rotate-180 font-display text-[12px] font-black uppercase tracking-[0.2em] text-brand-dark/60 [writing-mode:vertical-rl]">
                           {p.monthFull}
                         </span>
                       </div>
@@ -193,7 +208,7 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
                       title={!d.isOpen ? (d.reason === "closed" ? "Closed" : d.reason) : !d.hasSpace ? "Fully booked" : undefined}
                       className={cn(
                         "w-[72px] flex-shrink-0 rounded-xl border px-2 py-2.5 text-center transition",
-                        date === d.date ? "border-suzuki-red bg-suzuki-red text-white shadow-cta" : "border-line bg-white text-ink hover:border-suzuki-red/50",
+                        date === d.date ? "border-brand-primary bg-brand-primary text-white shadow-cta" : "border-line bg-white text-ink hover:border-brand-primary/50",
                         !enabled && "pointer-events-none opacity-40",
                       )}
                     >
@@ -228,11 +243,11 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
                     onClick={() => pickSlot(s)}
                     className={cn(
                       "rounded-xl border px-2 py-2.5 text-center transition",
-                      slot?.start === s.start ? "border-suzuki-red bg-suzuki-red text-white shadow-cta" : "border-line bg-white text-ink hover:border-suzuki-red/50",
+                      slot?.start === s.start ? "border-brand-primary bg-brand-primary text-white shadow-cta" : "border-line bg-white text-ink hover:border-brand-primary/50",
                       !s.available && "pointer-events-none opacity-40",
                     )}
                   >
-                    <div className="font-display text-[14.5px] font-extrabold">{s.start}</div>
+                    <div className="font-display text-[14.5px] font-extrabold">{t12(s.start)}</div>
                     <div className={cn("text-[10.5px] font-semibold", slot?.start === s.start ? "text-white/85" : "text-ink-muted")}>
                       {!s.available ? "Full" : s.remaining === 1 ? "1 spot left" : `${s.remaining} spots`}
                     </div>
@@ -251,15 +266,15 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Full name *</span>
-                <input ref={nameRef} required value={values.name} onChange={set("name")} placeholder="e.g. Ahmed Khan" autoComplete="name" className={inputCls} />
+                <input ref={nameRef} required value={values.name} onChange={set("name")} placeholder="Your full name" autoComplete="name" className={inputCls} />
               </label>
               <label className="block">
                 <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Mobile number *</span>
-                <input required type="tel" inputMode="tel" value={values.phone} onChange={set("phone")} placeholder="03xx xxxxxxx" autoComplete="tel" className={inputCls} />
+                <input required type="tel" inputMode="tel" value={values.phone} onChange={set("phone")} placeholder="(212) 555-0199" autoComplete="tel" className={inputCls} />
               </label>
               <label className="block">
                 <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Email <span className="normal-case text-ink-faint">(for confirmation)</span></span>
-                <input type="email" value={values.email} onChange={set("email")} placeholder="you@email.com" autoComplete="email" className={inputCls} />
+                <input type="email" value={values.email} onChange={set("email")} placeholder="you@example.com" autoComplete="email" className={inputCls} />
               </label>
               <label className="block">
                 <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Service type *</span>
@@ -280,7 +295,7 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
                       ))}
                     </optgroup>
                   )}
-                  <optgroup label="Other Suzuki models">
+                  <optgroup label="Other models we service">
                     {LEGACY_MODELS.filter((m) => !models.includes(m)).map((m) => (
                       <option key={m} value={m}>{m}</option>
                     ))}
@@ -291,18 +306,18 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
               {values.vehicle === OTHER ? (
                 <label className="block">
                   <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Which vehicle? *</span>
-                  <input required value={values.vehicleOther} onChange={set("vehicleOther")} placeholder="e.g. Swift 2018" className={inputCls} />
+                  <input required value={values.vehicleOther} onChange={set("vehicleOther")} placeholder="e.g. 2019 BMW X3" className={inputCls} />
                 </label>
               ) : (
                 <label className="block">
-                  <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Registration no.</span>
-                  <input value={values.registration} onChange={set("registration")} placeholder="e.g. RIK-1234" className={inputCls} />
+                  <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">License plate</span>
+                  <input value={values.registration} onChange={set("registration")} placeholder="e.g. ABC-1234" className={inputCls} />
                 </label>
               )}
               {values.vehicle === OTHER && (
                 <label className="block">
-                  <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Registration no.</span>
-                  <input value={values.registration} onChange={set("registration")} placeholder="e.g. RIK-1234" className={inputCls} />
+                  <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">License plate</span>
+                  <input value={values.registration} onChange={set("registration")} placeholder="e.g. ABC-1234" className={inputCls} />
                 </label>
               )}
               <label className="block sm:col-span-2">
@@ -311,13 +326,13 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
               </label>
             </div>
 
-            {error && <p className="mt-4 rounded-xl bg-suzuki-red/[.06] px-4 py-3 text-[13px] font-semibold text-suzuki-red">{error}</p>}
+            {error && <p className="mt-4 rounded-xl bg-brand-primary/[.06] px-4 py-3 text-[13px] font-semibold text-brand-primary">{error}</p>}
 
             <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="rounded-xl bg-paper px-4 py-2.5 text-center text-[13px] font-semibold text-ink-soft sm:text-left">
-                {prettyFull(date)} · <span className="font-display font-extrabold text-suzuki-dark">{slot.start} – {slot.end}</span>
+                {prettyFull(date)} · <span className="font-display font-extrabold text-brand-dark">{t12(slot.start)} – {t12(slot.end)}</span>
               </div>
-              <button type="submit" className="h-12 rounded-xl bg-suzuki-red px-7 text-[14.5px] font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk">
+              <button type="submit" className="h-12 rounded-xl bg-brand-primary px-7 text-[14.5px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk">
                 Review &amp; request slot
               </button>
             </div>
@@ -325,7 +340,7 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
           </form>
         )}
 
-        {error && !slot && <p className="mt-4 rounded-xl bg-suzuki-red/[.06] px-4 py-3 text-[13px] font-semibold text-suzuki-red">{error}</p>}
+        {error && !slot && <p className="mt-4 rounded-xl bg-brand-primary/[.06] px-4 py-3 text-[13px] font-semibold text-brand-primary">{error}</p>}
       </div>
 
       {/* ── review modal ─────────────────────────────────────── */}
@@ -343,11 +358,11 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
               <p className="mt-1 text-[13px] text-ink-muted">Please double-check everything before sending the request.</p>
 
               {/* slot summary */}
-              <div className="mt-5 flex items-center justify-between rounded-2xl bg-suzuki-dark px-5 py-4 text-white">
+              <div className="mt-5 flex items-center justify-between rounded-2xl bg-brand-dark px-5 py-4 text-white">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#9DB4D6]">Appointment</div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-ondark-muted">Appointment</div>
                   <div className="mt-0.5 font-display text-[16px] font-extrabold">{prettyFull(date)}</div>
-                  <div className="text-[13.5px] font-semibold text-[#C3D2EA]">{slot.start} – {slot.end}</div>
+                  <div className="text-[13.5px] font-semibold text-ondark">{t12(slot.start)} – {t12(slot.end)}</div>
                 </div>
                 <button
                   type="button"
@@ -377,14 +392,14 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
                   <button
                     type="button"
                     onClick={() => { setReview(false); requestAnimationFrame(() => { scrollTo(detailsRef.current); nameRef.current?.focus({ preventScroll: true }); }); }}
-                    className="text-[12.5px] font-bold text-suzuki-blue transition hover:text-suzuki-dark"
+                    className="text-[12.5px] font-bold text-brand-blue transition hover:text-brand-dark"
                   >
                     Edit details
                   </button>
                 </div>
               </div>
 
-              {error && <p className="mt-3 rounded-xl bg-suzuki-red/[.06] px-4 py-3 text-[13px] font-semibold text-suzuki-red">{error}</p>}
+              {error && <p className="mt-3 rounded-xl bg-brand-primary/[.06] px-4 py-3 text-[13px] font-semibold text-brand-primary">{error}</p>}
 
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                 <button
@@ -399,7 +414,7 @@ export default function BookingWizard({ models = [] }: { models?: string[] }) {
                   type="button"
                   disabled={status === "sending"}
                   onClick={confirmRequest}
-                  className="h-12 flex-1 rounded-xl bg-suzuki-red text-[14px] font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk disabled:opacity-60"
+                  className="h-12 flex-1 rounded-xl bg-brand-primary text-[14px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk disabled:opacity-60"
                 >
                   {status === "sending" ? "Sending…" : "Confirm request"}
                 </button>

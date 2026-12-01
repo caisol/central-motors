@@ -30,9 +30,17 @@ const KINDS = [
   { v: "appointment", l: "Appointment" },
 ];
 
-/** "wagon-r" → "Wagon R", "swift" → "Swift". */
+/** "bmw-x3" → "BMW X3", "mercedes-benz-c-class" → "Mercedes-Benz C-Class", "lexus-rx" → "Lexus RX". */
 function prettyModel(s: string): string {
-  return s.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/\b\w/g, (c) => c.toUpperCase());
+  return s
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .map((w) => (w.length <= 3 && !/^\d+$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
+    .join(" ")
+    .replace(/\bMercedes Benz\b/g, "Mercedes-Benz")
+    .replace(/\b([A-Z]) Class\b/g, "$1-Class");
 }
 function cap(s: string): string {
   return s ? s[0].toUpperCase() + s.slice(1) : s;
@@ -43,11 +51,17 @@ export default function InquiriesClient({
   initialHasMore,
   counts,
   canManage,
+  dealerName = "[Dealership Name]",
+  fromEmail = "",
 }: {
   initialItems: Item[];
   initialHasMore: boolean;
   counts: Record<SubmissionStatus, number>;
   canManage: boolean;
+  /** Dealership name from Settings (siteName); falls back to the template placeholder. */
+  dealerName?: string;
+  /** The configured "From email" (shown under the compose box). */
+  fromEmail?: string;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -156,12 +170,12 @@ export default function InquiriesClient({
     const model = item.productSlug ? prettyModel(item.productSlug) : "";
     setReplySubject(
       model
-        ? `Re: your inquiry about the Suzuki ${model}, Suzuki Central Motors`
-        : `Re: your ${item.kind}, Suzuki Central Motors`,
+        ? `Re: your inquiry about the ${model}, ${dealerName}`
+        : `Re: your ${item.kind}, ${dealerName}`,
     );
     const lines = [`Dear ${item.name},`, ""];
-    if (model) lines.push(`Thank you for your interest in the Suzuki ${model}.`, "");
-    lines.push("", "", "— Suzuki Central Motors");
+    if (model) lines.push(`Thank you for your interest in the ${model}.`, "");
+    lines.push("", "", `— ${dealerName}`);
     setReplyBody(lines.join("\n"));
     setSendMsg(null);
     setComposeOpen(true);
@@ -187,7 +201,7 @@ export default function InquiriesClient({
 
   const statCard = (s: SubmissionStatus, label: string, sub: string, tone: "red" | "amber" | "green") => (
     <button onClick={() => toggleStatus(s)} className="text-left">
-      <div className={`rounded-2xl transition ${status === s ? "ring-2 ring-suzuki-red ring-offset-2" : ""}`}>
+      <div className={`rounded-2xl transition ${status === s ? "ring-2 ring-brand-primary ring-offset-2" : ""}`}>
         <StatCard label={label} value={counts[s]} sub={sub} tone={tone} icon={<InquiriesIcon />} />
       </div>
     </button>
@@ -213,14 +227,14 @@ export default function InquiriesClient({
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search name, email or phone…"
-                className="h-10 w-full rounded-lg border border-line bg-paper pl-9 pr-3 text-sm outline-none focus:border-suzuki-accent focus:bg-white"
+                className="h-10 w-full rounded-lg border border-line bg-paper pl-9 pr-3 text-sm outline-none focus:border-brand-accent focus:bg-white"
               />
             </div>
             <div className="flex items-center gap-2">
               <select
                 value={kind}
                 onChange={(e) => setKind(e.target.value)}
-                className="h-9 flex-1 rounded-lg border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-suzuki-accent"
+                className="h-9 flex-1 rounded-lg border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-brand-accent"
               >
                 {KINDS.map((k) => (
                   <option key={k.v} value={k.v}>{k.l}</option>
@@ -243,9 +257,9 @@ export default function InquiriesClient({
                   <li key={it.id}>
                     <button
                       onClick={() => setSelId(it.id)}
-                      className={`flex w-full items-center gap-3 px-4 py-3.5 text-left transition ${selected?.id === it.id ? "bg-suzuki-blue/5" : "hover:bg-paper"}`}
+                      className={`flex w-full items-center gap-3 px-4 py-3.5 text-left transition ${selected?.id === it.id ? "bg-brand-blue/5" : "hover:bg-paper"}`}
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-suzuki-blue/10 text-sm font-bold text-suzuki-blue">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-sm font-bold text-brand-blue">
                         {initials(it.name)}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -254,7 +268,7 @@ export default function InquiriesClient({
                       </span>
                       <span className="flex flex-col items-end gap-1">
                         <span className="text-xs text-ink-faint">{formatDateShort(it.createdAt)}</span>
-                        {it.status === "NEW" && <span className="h-2 w-2 rounded-full bg-suzuki-red" />}
+                        {it.status === "NEW" && <span className="h-2 w-2 rounded-full bg-brand-primary" />}
                       </span>
                     </button>
                   </li>
@@ -277,12 +291,12 @@ export default function InquiriesClient({
               <div className="border-b border-line p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-suzuki-blue/10 text-base font-bold text-suzuki-blue">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue/10 text-base font-bold text-brand-blue">
                       {initials(selected.name)}
                     </span>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="font-display text-lg font-bold text-suzuki-dark">{selected.name}</h3>
+                        <h3 className="font-display text-lg font-bold text-brand-dark">{selected.name}</h3>
                         <StatusPill tone={TONE[selected.status]}>{LABEL[selected.status]}</StatusPill>
                       </div>
                       <p className="text-sm text-ink-muted">
@@ -300,7 +314,7 @@ export default function InquiriesClient({
                 {selected.productSlug && (
                   <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-paper px-3 py-2 text-sm">
                     <span className="text-ink-muted">Interested in</span>
-                    <span className="font-bold text-suzuki-dark">Suzuki {prettyModel(selected.productSlug)}</span>
+                    <span className="font-bold text-brand-dark">{prettyModel(selected.productSlug)}</span>
                   </div>
                 )}
               </div>
@@ -326,7 +340,7 @@ export default function InquiriesClient({
                         <option value="RESOLVED">Resolved</option>
                       </select>
                     </div>
-                    {feedback && <p className="text-sm font-medium text-suzuki-red">{feedback}</p>}
+                    {feedback && <p className="text-sm font-medium text-brand-primary">{feedback}</p>}
                     {selected.email ? (
                       <Button onClick={() => openCompose(selected)}>Reply by Email</Button>
                     ) : (
@@ -340,7 +354,7 @@ export default function InquiriesClient({
         </div>
       </div>
 
-      {/* Compose email, sends via the dealership SMTP (caisol), no desktop mail app needed. */}
+      {/* Compose email, sends via the dealership SMTP (Settings → Email), no desktop mail app needed. */}
       <SlideOver
         open={composeOpen}
         onClose={() => setComposeOpen(false)}
@@ -358,7 +372,7 @@ export default function InquiriesClient({
       >
         <div className="space-y-4">
           {sendMsg && (
-            <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">
+            <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">
               {sendMsg}
             </div>
           )}
@@ -375,7 +389,8 @@ export default function InquiriesClient({
             <textarea value={replyBody} onChange={(e) => setReplyBody(e.target.value)} rows={10} className="field resize-none" />
           </div>
           <p className="text-xs text-ink-faint">
-            Sent from contact@caisol.com. The customer&apos;s reply will arrive in that mailbox.
+            Sent from {fromEmail || "the From email in Settings → Email"}. The customer&apos;s reply will arrive in that mailbox.
+            Locally, all mail is caught by Mailpit (http://127.0.0.1:8026) and never delivered.
           </p>
         </div>
       </SlideOver>

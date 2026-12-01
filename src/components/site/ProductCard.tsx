@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Well from "./Well";
-import { cn, formatPKR } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import type { Product } from "@/data";
 
 /** Reusable product card used across home, products, category and related rails. */
@@ -43,12 +43,12 @@ export default function ProductCard({ product, showCategory = false }: { product
       href={`/product/${product.slug}`}
       className={cn(
         "card card-lift relative flex flex-col overflow-hidden hover:!shadow-lift",
-        spotlight && "shadow-lift ring-2 ring-suzuki-red/70 hover:ring-suzuki-red",
-        !spotlight && focused && "scale-[1.02] shadow-lift ring-2 ring-suzuki-blue/60",
+        spotlight && "shadow-lift ring-2 ring-brand-primary/70 hover:ring-brand-primary",
+        !spotlight && focused && "scale-[1.02] shadow-lift ring-2 ring-brand-blue/60",
       )}
     >
       {spotlight && (
-        <span className="absolute left-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full bg-suzuki-red px-3 py-1 text-[10.5px] font-black uppercase tracking-[0.1em] text-white shadow-cta">
+        <span className="absolute left-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full bg-brand-primary px-3 py-1 text-[10.5px] font-black uppercase tracking-[0.1em] text-white shadow-cta">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
@@ -75,9 +75,9 @@ export default function ProductCard({ product, showCategory = false }: { product
         <div className="mt-auto flex items-end justify-between pt-3.5">
           <div>
             <div className="text-[10.5px] text-ink-faint">Starting</div>
-            <div className="font-display text-[15px] font-bold text-suzuki-dark">{formatPKR(product.startPrice)}</div>
+            <div className="font-display text-[15px] font-bold text-brand-dark">{formatPrice(product.startPrice)}</div>
           </div>
-          <span className="text-[12.5px] font-bold text-suzuki-red">Details →</span>
+          <span className="text-[12.5px] font-bold text-brand-primary">Details →</span>
         </div>
       </div>
     </Link>

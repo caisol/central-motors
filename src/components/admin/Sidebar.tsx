@@ -42,7 +42,7 @@ export default function Sidebar({ role, open, onClose }: { role: Role; open: boo
       />
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-gradient-to-b from-suzuki-dark to-[#041634] text-white transition-transform lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-gradient-to-b from-brand-dark to-[#041634] text-white transition-transform lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -50,15 +50,16 @@ export default function Sidebar({ role, open, onClose }: { role: Role; open: boo
         <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-6">
           <div className="flex items-center gap-3">
             <Image
-              src="/brand/suzuki-mark.png"
-              alt="Suzuki Central Motors"
-              width={606}
-              height={606}
+              src="/brand/mark.svg"
+              alt="[Dealership Name]"
+              width={64}
+              height={64}
+              unoptimized
               priority
               className="h-9 w-auto drop-shadow-[0_3px_8px_rgba(0,0,0,.4)]"
             />
             <div>
-              <div className="font-display text-[14px] font-extrabold leading-tight">Central Motors</div>
+              <div className="font-display text-[14px] font-extrabold leading-tight">[Dealership Name]</div>
               <div className="mt-0.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#8FA7CC]">Admin Panel</div>
             </div>
           </div>
@@ -79,7 +80,7 @@ export default function Sidebar({ role, open, onClose }: { role: Role; open: boo
                 onClick={onClose}
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-4 py-3 text-[15px] font-semibold transition",
-                  active ? "bg-suzuki-red text-white shadow-cta" : "text-white/75 hover:bg-white/10 hover:text-white",
+                  active ? "bg-brand-primary text-white shadow-cta" : "text-white/75 hover:bg-white/10 hover:text-white",
                 )}
               >
                 <Icon className="h-5 w-5 shrink-0" />
@@ -94,8 +95,8 @@ export default function Sidebar({ role, open, onClose }: { role: Role; open: boo
           <div className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3">
             <StoreIcon className="h-6 w-6 text-white/80" />
             <div className="leading-tight">
-              <p className="text-[13px] font-bold">Suzuki Central Motors</p>
-              <p className="text-[11px] text-white/60">Authorised Dealership</p>
+              <p className="text-[13px] font-bold">[Dealership Name]</p>
+              <p className="text-[11px] text-white/60">BMW · Mercedes-Benz · Audi · Lexus</p>
             </div>
           </div>
         </div>

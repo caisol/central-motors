@@ -4,7 +4,7 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const db = new PrismaClient();
-const QA_EMAIL = "qa-compose@scm.com.pk";
+const QA_EMAIL = "qa-compose@example.com";
 let inquiryId = "";
 
 test.beforeAll(async () => {
@@ -17,10 +17,10 @@ test.beforeAll(async () => {
     data: {
       kind: "inquiry",
       name: "Compose Test",
-      email: "mhammad@vectortechsol.com",
-      phone: "0300",
+      email: "compose-test@example.com", // example.com never delivers; locally SMTP is Mailpit
+      phone: "(212) 555-0190",
       message: "testing compose",
-      productSlug: "fronx",
+      productSlug: "bmw-x3",
       status: "NEW",
       payload: {},
     },
@@ -34,7 +34,7 @@ test.afterAll(async () => {
   await db.$disconnect();
 });
 
-test("compose dialog opens and sends via SMTP", async ({ page }) => {
+test("compose dialog opens and sends via SMTP (local Mailpit)", async ({ page }) => {
   await page.goto("/admin/login");
   await page.fill("#email", QA_EMAIL);
   await page.fill("#password", "Qa@12345");
@@ -49,7 +49,7 @@ test("compose dialog opens and sends via SMTP", async ({ page }) => {
 
   // compose dialog opens, subject prefilled with the model
   await expect(page.getByRole("heading", { name: "Send Email to Customer" })).toBeVisible();
-  await expect(page.locator('input[value*="Fronx"]')).toBeVisible();
+  await expect(page.locator('input[value*="BMW X3"]')).toBeVisible();
 
   await page.getByRole("button", { name: "Send Email" }).click();
 

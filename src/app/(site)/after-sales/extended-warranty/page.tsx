@@ -5,53 +5,56 @@ import IconCard from "@/components/site/IconCard";
 import Reveal from "@/components/site/Reveal";
 import { warrantyRows } from "@/data";
 import { telHref, cn } from "@/lib/utils";
+import { getSettings } from "@/data/db";
 
 export const metadata: Metadata = {
-  title: "Extended Warranty",
+  title: "Extended Protection Plans",
   description:
-    "Extend your Suzuki's cover beyond the standard 3 years / 60,000 km. Plans tailored to your usage, serviced and honoured at our authorised 7S workshop serving Rawalpindi and Islamabad.",
-  keywords: ["Suzuki extended warranty Pakistan", "Suzuki warranty Rawalpindi", "Suzuki warranty Islamabad"],
+    "Optional vehicle protection plans that extend coverage beyond the manufacturer's warranty for BMW, Mercedes-Benz, Audi and Lexus vehicles, honored at our service center.",
+  keywords: ["extended warranty", "vehicle service contract", "extended protection plan", "luxury car warranty"],
   alternates: { canonical: "/after-sales/extended-warranty" },
 };
 
-const WARRANTY_PHONE = "0315-8709623";
+export const dynamic = "force-dynamic";
 
 const BENEFITS = [
-  { icon: "warranty", title: "Beyond standard cover", body: "Protection that continues after the manufacturer's 3 years / 60,000 km period ends." },
-  { icon: "workshop", title: "Honoured at our workshop", body: "Claims handled in-house by certified Suzuki technicians using genuine parts." },
-  { icon: "finance", title: "Plans to suit your usage", body: "Pick a term that matches how far and how often you actually drive." },
-  { icon: "certified", title: "Stronger at resale", body: "A documented, transferable warranty adds buyer confidence and resale value." },
+  { icon: "warranty", title: "Beyond factory coverage", body: "Protection that continues after the manufacturer's new vehicle limited warranty ends." },
+  { icon: "workshop", title: "Honored at our service center", body: "Covered repairs handled by factory-trained technicians using genuine OEM parts." },
+  { icon: "finance", title: "Plans by term and mileage", body: "Choose a term and mileage limit that match how you drive. [Plan terms: years / miles]" },
+  { icon: "certified", title: "Transferable options", body: "Some plans can transfer to a new owner, which can help at resale. [Confirm with plan provider.]" },
 ];
 
 const STEPS = [
-  { n: "01", title: "Choose your plan", body: "Tell us your model and how you drive. We recommend a term and cover level that fits." },
-  { n: "02", title: "Drive with cover", body: "Enjoy your Suzuki knowing the important components are protected against surprises." },
-  { n: "03", title: "Claim at our workshop", body: "If anything's needed, bring it in. We handle the claim and repair with genuine parts." },
+  { n: "01", title: "Choose your plan", body: "Tell us your vehicle and how you drive. We'll explain the coverage levels available for it." },
+  { n: "02", title: "Drive with coverage", body: "Covered components are protected against unexpected repair bills for the plan term." },
+  { n: "03", title: "Claim at our service center", body: "If a covered repair is needed, bring it in. We handle the claim with the plan administrator." },
 ];
 
-export default function ExtendedWarrantyPage() {
+export default async function ExtendedProtectionPage() {
+  const settings = await getSettings();
   return (
     <>
       <PageHero
-        eyebrow="After-Sales · Warranty"
-        title="Extended Warranty"
-        subtitle="Keep your Suzuki protected well beyond the standard cover, on terms that suit how you drive."
+        eyebrow="Service · Protection"
+        title="Extended Protection Plans"
+        subtitle="Optional coverage that keeps your vehicle protected after the factory warranty ends, on terms that suit how you drive."
       />
 
       {/* intro + highlight */}
       <section className="container-site grid items-center gap-8 pt-[50px] lg:grid-cols-[1.4fr_1fr]">
         <Reveal>
           <p className="max-w-[600px] text-[15.5px] leading-relaxed text-ink-muted">
-            Your Suzuki arrives with a solid factory warranty. An extended plan simply carries that
-            peace of mind further. Cover stays with the car, claims are handled at our own workshop,
-            and every repair uses genuine Suzuki parts.
+            Every new BMW, Mercedes-Benz, Audi and Lexus comes with a manufacturer&apos;s limited warranty.
+            An optional protection plan (vehicle service contract) carries that peace of mind further.
+            Covered repairs are handled at our service center with genuine OEM parts.
+            [Placeholder text: name your plan provider and summarize what is and is not covered.]
           </p>
         </Reveal>
         <Reveal delay={80}>
-          <div className="rounded-2xl bg-suzuki-dark px-7 py-6 text-white">
-            <div className="font-display text-[40px] font-black leading-none">3 yrs+</div>
-            <div className="mt-2 text-[13.5px] leading-relaxed text-[#C3D2EA]">
-              Extend beyond the standard <span className="font-bold text-white">3 years / 60,000 km</span> with a plan built around your driving.
+          <div className="rounded-2xl bg-brand-dark px-7 py-6 text-white">
+            <div className="font-display text-[clamp(24px,3vw,30px)] font-black leading-tight">[XX] yrs / [XX,XXX] mi</div>
+            <div className="mt-2 text-[13.5px] leading-relaxed text-ondark">
+              Extend coverage beyond the <span className="font-bold text-white">[Manufacturer warranty: years / miles]</span> with a plan built around your driving.
             </div>
           </div>
         </Reveal>
@@ -75,9 +78,9 @@ export default function ExtendedWarrantyPage() {
           {STEPS.map((s, idx) => (
             <Reveal key={s.n} delay={idx * 60}>
               <div className="relative h-full overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card">
-                <span aria-hidden className="absolute -right-3 -top-4 font-display text-[76px] font-black leading-none text-suzuki-dark/[0.05]">{s.n}</span>
+                <span aria-hidden className="absolute -right-3 -top-4 font-display text-[76px] font-black leading-none text-brand-dark/[0.05]">{s.n}</span>
                 <div className="relative">
-                  <div className="grid h-9 w-9 place-items-center rounded-lg bg-suzuki-red font-display text-[13px] font-extrabold text-white">{s.n}</div>
+                  <div className="grid h-9 w-9 place-items-center rounded-lg bg-brand-primary font-display text-[13px] font-extrabold text-white">{s.n}</div>
                   <h3 className="mt-3.5 font-display text-[17px] font-bold text-ink">{s.title}</h3>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-muted">{s.body}</p>
                 </div>
@@ -89,11 +92,11 @@ export default function ExtendedWarrantyPage() {
 
       {/* coverage table */}
       <section className="container-site pt-14">
-        <h2 className="section-title">What&apos;s covered</h2>
-        <p className="mt-3 max-w-[620px] leading-relaxed text-ink-muted">A quick look at how cover is structured. Final terms are confirmed on your chosen plan.</p>
+        <h2 className="section-title">Warranty overview by brand</h2>
+        <p className="mt-3 max-w-[620px] leading-relaxed text-ink-muted">Coverage differs by brand, model and model year. Placeholders below are filled in by the dealer; final terms are in your warranty booklet or plan contract.</p>
         <div className="mt-6 overflow-hidden rounded-2xl border border-line shadow-card">
-          <div className="flex items-center justify-between bg-suzuki-dark px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white/80">
-            <span>Cover</span>
+          <div className="flex items-center justify-between bg-brand-dark px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white/80">
+            <span>Coverage</span>
             <span>Term</span>
           </div>
           {warrantyRows.map((r, i) => (
@@ -105,25 +108,25 @@ export default function ExtendedWarrantyPage() {
               )}
             >
               <div className="flex items-center gap-3">
-                <span className="h-2 w-2 flex-shrink-0 rounded-full bg-suzuki-red" />
+                <span className="h-2 w-2 flex-shrink-0 rounded-full bg-brand-primary" />
                 <span className="font-display text-[15px] font-bold text-ink">{r.item}</span>
               </div>
               <div className="pl-5 text-[13.5px] text-ink-muted sm:pl-0 sm:text-right">{r.term}</div>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-[12.5px] text-ink-faint">Coverage terms are indicative and subject to the policy of your selected warranty plan.</p>
+        <p className="mt-3 text-[12.5px] text-ink-faint">Sample content for a demo template. Coverage is subject to the manufacturer&apos;s warranty terms and the contract of the plan you choose.</p>
       </section>
 
       {/* CTA */}
       <section className="container-site pt-12">
-        <div className="flex flex-col items-center justify-between gap-5 rounded-[18px] bg-suzuki-dark px-8 py-8 text-center sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-5 rounded-[18px] bg-brand-dark px-8 py-8 text-center sm:flex-row sm:text-left">
           <div>
-            <h2 className="font-display text-xl font-extrabold text-white">Talk to our warranty desk</h2>
-            <p className="mt-1.5 max-w-[460px] leading-relaxed text-[#C3D2EA]">Our team will walk you through the plans and find the right cover for your Suzuki.</p>
+            <h2 className="font-display text-xl font-extrabold text-white">Talk to our service team</h2>
+            <p className="mt-1.5 max-w-[460px] leading-relaxed text-ondark">We&apos;ll walk you through the available plans and help you find the right coverage for your vehicle.</p>
           </div>
           <div className="flex flex-shrink-0 flex-wrap justify-center gap-3">
-            <a href={telHref(WARRANTY_PHONE)} className="btn-light">Call {WARRANTY_PHONE}</a>
+            <a href={telHref(settings.servicePhone)} className="btn-light">Call {settings.servicePhone}</a>
             <Link href="/customer-care" className="btn-outline-light">Customer care</Link>
           </div>
         </div>

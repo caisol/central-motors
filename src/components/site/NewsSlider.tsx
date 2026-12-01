@@ -64,8 +64,8 @@ export default function NewsSlider({
   return (
     <div className="relative">
       <div className="mb-4 flex justify-end gap-2">
-        <button onClick={() => scrollByCards(-1)} aria-label="Previous" className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-ink-soft transition hover:border-suzuki-blue hover:text-suzuki-blue">←</button>
-        <button onClick={() => scrollByCards(1)} aria-label="Next" className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-ink-soft transition hover:border-suzuki-blue hover:text-suzuki-blue">→</button>
+        <button onClick={() => scrollByCards(-1)} aria-label="Previous" className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-ink-soft transition hover:border-brand-blue hover:text-brand-blue">←</button>
+        <button onClick={() => scrollByCards(1)} aria-label="Next" className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-ink-soft transition hover:border-brand-blue hover:text-brand-blue">→</button>
       </div>
 
       <div
@@ -81,10 +81,10 @@ export default function NewsSlider({
           >
             <NewsCover src={post.image} alt={post.title} className="h-[180px]" />
             <div className="flex flex-1 flex-col p-5">
-              <div className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-suzuki-red">{formatDateShort(post.date)}</div>
+              <div className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-brand-primary">{formatDateShort(post.date)}</div>
               <h3 className="mt-1.5 font-display text-[17px] font-bold leading-tight text-ink">{post.title}</h3>
               {post.excerpt && <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-relaxed text-ink-muted">{post.excerpt}</p>}
-              <span className="mt-auto pt-3 text-[12.5px] font-bold text-suzuki-blue">Read more →</span>
+              <span className="mt-auto pt-3 text-[12.5px] font-bold text-brand-blue">Read more →</span>
             </div>
           </Link>
         ))}

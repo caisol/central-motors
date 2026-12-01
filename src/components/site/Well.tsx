@@ -2,8 +2,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Branded image "well": shows a real product image (object-contain on a light
- * surface) or falls back to a large italic glyph watermark when no image exists.
+ * Branded image "well": shows a real product photo (object-cover, fills the frame) or falls back to a large italic glyph watermark when no image exists.
  * Uses a base64 blur placeholder for a smooth blur-up load when provided.
  */
 export default function Well({
@@ -41,13 +40,13 @@ export default function Well({
           sizes={sizes}
           priority={priority}
           loading={priority ? undefined : "lazy"}
-          quality={72}
+          quality={80}
           placeholder={blurDataURL ? "blur" : "empty"}
           blurDataURL={blurDataURL}
-          className="object-contain p-2"
+          className="object-cover"
         />
       ) : (
-        <span aria-hidden className="select-none font-display text-[64px] font-black italic text-[rgba(6,36,92,.07)]">
+        <span aria-hidden className="select-none font-display text-[64px] font-black italic text-[rgb(var(--c-dark)/.07)]">
           {glyph}
         </span>
       )}

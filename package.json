@@ -1,5 +1,5 @@
 {
-  "name": "suzuki-central-motors",
+  "name": "central-motors",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,9 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "leads": "prisma studio"
+    "leads": "prisma studio",
+    "db:reset-seed": "prisma db seed -- --reset",
+    "db:seed-demo": "tsx prisma/seed-demo.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -19,7 +21,11 @@
   "engines": {
     "node": ">=18.18.0"
   },
-  "browserslist": ["defaults", "not ie 11", "not op_mini all"],
+  "browserslist": [
+    "defaults",
+    "not ie 11",
+    "not op_mini all"
+  ],
   "dependencies": {
     "@prisma/client": "^6.19.3",
     "@tiptap/pm": "^3.27.1",

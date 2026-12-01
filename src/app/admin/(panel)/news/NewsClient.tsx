@@ -67,7 +67,7 @@ export default function NewsClient({
             <button
               key={t.key}
               onClick={() => go(t.key)}
-              className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${filter === t.key ? "bg-suzuki-red text-white" : "text-ink-soft hover:bg-paper"}`}
+              className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${filter === t.key ? "bg-brand-primary text-white" : "text-ink-soft hover:bg-paper"}`}
             >
               {t.label}
             </button>
@@ -80,7 +80,7 @@ export default function NewsClient({
           }}
           className="flex-1 sm:max-w-xs"
         >
-          <input name="q" defaultValue={search} placeholder="Search news…" className="h-10 w-full rounded-[10px] border border-line bg-white px-4 text-sm outline-none focus:border-suzuki-accent" />
+          <input name="q" defaultValue={search} placeholder="Search news…" className="h-10 w-full rounded-[10px] border border-line bg-white px-4 text-sm outline-none focus:border-brand-accent" />
         </form>
       </div>
 
@@ -120,12 +120,12 @@ export default function NewsClient({
                   <td className="px-6 py-3">
                     <div className="flex items-center justify-end gap-3">
                       {canEdit && (
-                        <Link href={`/admin/news/${r.id}`} className="text-suzuki-blue hover:text-suzuki-dark" aria-label="Edit">
+                        <Link href={`/admin/news/${r.id}`} className="text-brand-blue hover:text-brand-dark" aria-label="Edit">
                           <EditIcon className="h-5 w-5" />
                         </Link>
                       )}
                       {canDelete && (
-                        <button onClick={() => onDelete(r)} disabled={pending} className="text-suzuki-red hover:text-suzuki-red-dk disabled:opacity-50" aria-label="Delete">
+                        <button onClick={() => onDelete(r)} disabled={pending} className="text-brand-primary hover:text-brand-primary-dk disabled:opacity-50" aria-label="Delete">
                           {deletingId === r.id ? <Spinner className="h-5 w-5" /> : <TrashIcon className="h-5 w-5" />}
                         </button>
                       )}

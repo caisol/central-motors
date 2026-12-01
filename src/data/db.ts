@@ -4,6 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import type { Product, ProductSpecs, Category, TeamMember, NewsPost, Settings, CategorySlug } from "./types";
 import { settings as defaultSettings } from "./settings";
+import { isTheme } from "@/lib/themes";
 
 /* ------------------------------------------------------------------ *
  * DB-backed public data layer. Returns the SAME shapes as the Phase-1
@@ -39,7 +40,7 @@ function toProduct(p: DbProduct): Product {
   return {
     slug: p.slug,
     name: p.name,
-    category: (p.category?.slug ?? "automobiles") as CategorySlug,
+    category: (p.category?.slug ?? "bmw") as CategorySlug,
     desc: p.description ?? "",
     tag: p.tag ?? "",
     features: p.features.map((f) => f.label),
@@ -199,6 +200,8 @@ export const getSettings = cached(async (): Promise<Settings> => {
     facebook: m.facebook || defaultSettings.facebook,
     instagram: m.instagram || defaultSettings.instagram,
     youtube: m.youtube || defaultSettings.youtube,
+    theme: isTheme(m.siteTheme) ? m.siteTheme : defaultSettings.theme,
+    themeSwitcher: m.themeSwitcher ? m.themeSwitcher === "1" : defaultSettings.themeSwitcher,
   };
 }, "settings");
 

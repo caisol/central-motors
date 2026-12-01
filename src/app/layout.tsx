@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Archivo, Inter, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Archivo, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { cookies, headers } from "next/headers";
 import { settings } from "@/data";
+import { getSettings } from "@/data/db";
+import { DEFAULT_THEME, THEME_COOKIE, THEME_HEADER, isTheme, type ThemeId } from "@/lib/themes";
 
-// Matches the approved design prototype: Archivo (display) + Inter (body).
+// Archivo (display) + Inter (body).
 const display = Archivo({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800", "900"],
@@ -17,52 +20,49 @@ const body = Inter({
   display: "swap",
 });
 
-const urdu = Noto_Nastaliq_Urdu({
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  variable: "--font-urdu",
+// Playfair Display: serif headings for the luxury theme only. Not preloaded, so the
+// browser downloads it only when a luxury page uses it.
+const serif = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-serif",
   display: "swap",
+  preload: false,
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://centralmotors.com.pk";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const BRANDS = "BMW, Mercedes-Benz, Audi & Lexus";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${settings.siteName} | Suzuki Cars, Prices, Rawalpindi & Islamabad`,
+    default: `${settings.siteName} | ${BRANDS}`,
     template: `%s | ${settings.siteName}`,
   },
   description:
-    "Suzuki Central Motors, an authorised 7S Suzuki Motor Company dealership serving Rawalpindi and Islamabad. Buy Suzuki Fronx, Swift, Cultus, Alto and Every at official prices, book test drives, workshop service, genuine parts and warranty.",
+    "[Dealership Name] is a multi-brand luxury dealership template for BMW, Mercedes-Benz, Audi and Lexus: new vehicles, certified pre-owned, financing and leasing, trade-in appraisal, service, parts and collision repair. All details are placeholders.",
   keywords: [
-    "Suzuki", "Suzuki Pakistan", "Suzuki Motor", "Suzuki Motors", "Suzuki Motor Company",
-    "Suzuki cars Pakistan", "Suzuki Pakistan price", "Suzuki Fronx", "Suzuki Fronx price in Pakistan",
-    "Suzuki Swift price", "Suzuki Alto price", "Suzuki Cultus price", "Suzuki Every",
-    "Suzuki dealer Rawalpindi", "Suzuki dealer Islamabad", "Suzuki Islamabad", "Suzuki showroom Rawalpindi",
-    "Suzuki showroom Islamabad", "Suzuki service center Rawalpindi", "Suzuki service center Islamabad",
-    "Central Motors", "Suzuki Central Motors", "new Suzuki models Pakistan",
+    "luxury car dealership", "BMW dealer", "Mercedes-Benz dealer", "Audi dealer", "Lexus dealer",
+    "certified pre-owned", "car financing", "car leasing", "trade-in appraisal", "service center",
+    "OEM parts", "collision center", "New York car dealer",
   ],
   applicationName: settings.siteName,
   category: "automotive",
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "512x512" },
-    ],
-    apple: "/apple-icon.png",
-    shortcut: "/favicon.ico",
+    icon: [{ url: "/brand/mark.svg", type: "image/svg+xml" }],
+    apple: "/brand/mark.svg",
+    shortcut: "/brand/mark.svg",
   },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: settings.siteName,
-    locale: "en_PK",
+    locale: "en_US",
     url: siteUrl,
-    title: `${settings.siteName} | Suzuki Cars, Rawalpindi & Islamabad`,
-    description: "Official Suzuki prices in Pakistan: Fronx, Swift, Cultus, Alto and Every. Test drives, service booking and genuine parts, serving Rawalpindi and Islamabad.",
-    images: [{ url: "/brand/suzuki-wordmark.png", width: 1912, height: 556, alt: settings.siteName }],
+    title: `${settings.siteName} | ${BRANDS}`,
+    description: "New BMW, Mercedes-Benz, Audi and Lexus vehicles, certified pre-owned, financing, service and parts. Demo template with placeholder details.",
+    images: [{ url: "/images/site/hero-showroom.jpg", alt: `${settings.siteName} showroom` }],
   },
-  twitter: { card: "summary_large_image", title: `Suzuki Motors Rawalpindi & Islamabad | ${settings.siteName}` },
+  twitter: { card: "summary_large_image", title: `${settings.siteName} | ${BRANDS}` },
   robots: {
     index: true,
     follow: true,
@@ -71,11 +71,25 @@ export const metadata: Metadata = {
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
-/* Root layout: only <html>/<body> + fonts. Public chrome lives in (site)/layout;
- * the admin panel has its own layout under /admin. */
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** Theme order: ?theme= (forwarded by middleware) → cookie → admin default → "classic". */
+async function resolveTheme(): Promise<ThemeId> {
+  const fromUrl = headers().get(THEME_HEADER);
+  if (isTheme(fromUrl)) return fromUrl;
+  const fromCookie = cookies().get(THEME_COOKIE)?.value;
+  if (isTheme(fromCookie)) return fromCookie;
+  try {
+    return (await getSettings()).theme;
+  } catch {
+    return DEFAULT_THEME; // database unreachable: still render with the default colours
+  }
+}
+
+/* Root layout: only <html>/<body> + fonts + colour theme. Public chrome lives in
+ * (site)/layout; the admin panel has its own layout under /admin. */
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = await resolveTheme();
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${urdu.variable} scroll-smooth`}>
+    <html lang="en-US" data-theme={theme} className={`${display.variable} ${body.variable} ${serif.variable} scroll-smooth`}>
       <body>{children}</body>
     </html>
   );

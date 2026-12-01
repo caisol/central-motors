@@ -36,11 +36,17 @@ const STATUS_LABEL: Record<Lookup["status"], string> = {
 };
 
 function prettyFull(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+/** "14:30" → "2:30 PM". */
+function t12(hhmm: string): string {
+  const h = Number(hhmm.slice(0, 2));
+  return `${h % 12 || 12}:${hhmm.slice(3, 5)} ${h < 12 ? "AM" : "PM"}`;
 }
 
 const inputCls =
-  "h-12 w-full rounded-xl border border-line bg-paper px-4 text-[14.5px] font-medium text-ink placeholder:text-ink-faint focus:border-suzuki-red focus:bg-white focus:outline-none focus:ring-2 focus:ring-suzuki-red/15";
+  "h-12 w-full rounded-xl border border-line bg-paper px-4 text-[14.5px] font-medium text-ink placeholder:text-ink-faint focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/15";
 
 export default function ManageBooking({ initialCode = "" }: { initialCode?: string }) {
   const [code, setCode] = useState(initialCode);
@@ -98,7 +104,7 @@ export default function ManageBooking({ initialCode = "" }: { initialCode?: stri
 
   async function doCancel() {
     if (!booking) return;
-    if (!confirm(`Request cancellation of booking ${booking.code} on ${prettyFull(booking.date)} at ${booking.startTime}?\n\nThe booking stays in place until our team confirms the cancellation.`)) return;
+    if (!confirm(`Request cancellation of booking ${booking.code} on ${prettyFull(booking.date)} at ${t12(booking.startTime)}?\n\nThe booking stays in place until our team confirms the cancellation.`)) return;
     setBusy(true);
     setError(null);
     try {
@@ -140,7 +146,7 @@ export default function ManageBooking({ initialCode = "" }: { initialCode?: stri
         return;
       }
       setDone(
-        `Booking ${booking.code} moved to ${prettyFull(data.date)}, ${data.startTime} – ${data.endTime}. Our team will confirm the new slot shortly.`,
+        `Booking ${booking.code} moved to ${prettyFull(data.date)}, ${t12(data.startTime)} – ${t12(data.endTime)}. Our team will confirm the new slot shortly.`,
       );
       setBooking(null);
     } catch {
@@ -167,31 +173,31 @@ export default function ManageBooking({ initialCode = "" }: { initialCode?: stri
       {!booking ? (
         <form onSubmit={lookup}>
           <h2 className="font-display text-[17px] font-bold text-ink">Find your booking</h2>
-          <p className="mt-1 text-[13.5px] text-ink-muted">Enter the reference from your booking (e.g. SCM-4F7K2A) and the phone number you booked with.</p>
+          <p className="mt-1 text-[13.5px] text-ink-muted">Enter the reference from your booking (e.g. BK-4F7K2A) and the phone number you booked with.</p>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Booking reference *</span>
-              <input required value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="SCM-XXXXXX" className={cn(inputCls, "font-mono uppercase")} />
+              <input required value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="BK-XXXXXX" className={cn(inputCls, "font-mono uppercase")} />
             </label>
             <label className="block">
               <span className="mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-muted">Phone number *</span>
-              <input required type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="03xx xxxxxxx" className={inputCls} />
+              <input required type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(212) 555-0199" className={inputCls} />
             </label>
           </div>
-          {error && <p className="mt-4 rounded-xl bg-suzuki-red/[.06] px-4 py-3 text-[13px] font-semibold text-suzuki-red">{error}</p>}
-          <button type="submit" disabled={busy} className="mt-5 h-12 rounded-xl bg-suzuki-red px-7 text-[14.5px] font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk disabled:opacity-60">
+          {error && <p className="mt-4 rounded-xl bg-brand-primary/[.06] px-4 py-3 text-[13px] font-semibold text-brand-primary">{error}</p>}
+          <button type="submit" disabled={busy} className="mt-5 h-12 rounded-xl bg-brand-primary px-7 text-[14.5px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk disabled:opacity-60">
             {busy ? "Searching…" : "Find my booking"}
           </button>
         </form>
       ) : (
         <div>
           {/* booking card */}
-          <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl bg-suzuki-dark px-5 py-4 text-white">
+          <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl bg-brand-dark px-5 py-4 text-white">
             <div>
-              <div className="font-mono text-[13px] font-bold text-[#9DB4D6]">{booking.code}</div>
+              <div className="font-mono text-[13px] font-bold text-ondark-muted">{booking.code}</div>
               <div className="mt-0.5 font-display text-[17px] font-extrabold">{prettyFull(booking.date)}</div>
-              <div className="text-[13.5px] font-semibold text-[#C3D2EA]">{booking.startTime} – {booking.endTime} · {booking.serviceType}</div>
-              <div className="mt-1 text-[12.5px] text-[#9DB4D6]">{booking.vehicle}</div>
+              <div className="text-[13.5px] font-semibold text-ondark">{t12(booking.startTime)} – {t12(booking.endTime)} · {booking.serviceType}</div>
+              <div className="mt-1 text-[12.5px] text-ondark-muted">{booking.vehicle}</div>
             </div>
             <span className={cn(
               "rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide",
@@ -205,10 +211,10 @@ export default function ManageBooking({ initialCode = "" }: { initialCode?: stri
             <p className="mt-4 rounded-xl bg-paper px-4 py-3 text-[13.5px] text-ink-muted">{booking.reason ?? "This booking can no longer be changed online."}</p>
           ) : mode === "view" ? (
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-              <button onClick={() => setMode("reschedule")} disabled={busy} className="h-12 flex-1 rounded-xl bg-suzuki-red text-[14px] font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk disabled:opacity-60">
+              <button onClick={() => setMode("reschedule")} disabled={busy} className="h-12 flex-1 rounded-xl bg-brand-primary text-[14px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk disabled:opacity-60">
                 Move to another slot
               </button>
-              <button onClick={doCancel} disabled={busy} className="h-12 flex-1 rounded-xl border border-line bg-white text-[14px] font-bold text-ink transition hover:border-suzuki-red hover:text-suzuki-red disabled:opacity-60">
+              <button onClick={doCancel} disabled={busy} className="h-12 flex-1 rounded-xl border border-line bg-white text-[14px] font-bold text-ink transition hover:border-brand-primary hover:text-brand-primary disabled:opacity-60">
                 Request cancellation
               </button>
             </div>
@@ -230,13 +236,13 @@ export default function ManageBooking({ initialCode = "" }: { initialCode?: stri
                         onClick={() => loadSlots(d.date)}
                         className={cn(
                           "w-[68px] flex-shrink-0 rounded-xl border px-2 py-2 text-center transition",
-                          newDate === d.date ? "border-suzuki-red bg-suzuki-red text-white" : "border-line bg-white text-ink hover:border-suzuki-red/50",
+                          newDate === d.date ? "border-brand-primary bg-brand-primary text-white" : "border-line bg-white text-ink hover:border-brand-primary/50",
                           !enabled && "pointer-events-none opacity-40",
                         )}
                       >
-                        <div className="text-[10px] font-bold uppercase opacity-70">{p.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" })}</div>
+                        <div className="text-[10px] font-bold uppercase opacity-70">{p.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" })}</div>
                         <div className="font-display text-[18px] font-extrabold leading-tight">{p.getUTCDate()}</div>
-                        <div className="text-[10px] font-semibold opacity-70">{p.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</div>
+                        <div className="text-[10px] font-semibold opacity-70">{p.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })}</div>
                       </button>
                     );
                   })}
@@ -259,11 +265,11 @@ export default function ManageBooking({ initialCode = "" }: { initialCode?: stri
                           disabled={!s.available || busy}
                           onClick={() => doReschedule(s)}
                           className={cn(
-                            "rounded-xl border border-line bg-white px-2 py-2.5 text-center transition hover:border-suzuki-red/60",
+                            "rounded-xl border border-line bg-white px-2 py-2.5 text-center transition hover:border-brand-primary/60",
                             (!s.available || busy) && "pointer-events-none opacity-40",
                           )}
                         >
-                          <div className="font-display text-[14px] font-extrabold text-ink">{s.start}</div>
+                          <div className="font-display text-[14px] font-extrabold text-ink">{t12(s.start)}</div>
                           <div className="text-[10.5px] font-semibold text-ink-muted">{!s.available ? "Full" : `${s.remaining} spot${s.remaining > 1 ? "s" : ""}`}</div>
                         </button>
                       ))}
@@ -271,11 +277,11 @@ export default function ManageBooking({ initialCode = "" }: { initialCode?: stri
                   )}
                 </>
               )}
-              <button onClick={() => setMode("view")} className="mt-4 text-[13px] font-bold text-suzuki-blue">← Back</button>
+              <button onClick={() => setMode("view")} className="mt-4 text-[13px] font-bold text-brand-blue">← Back</button>
             </div>
           )}
 
-          {error && <p className="mt-4 rounded-xl bg-suzuki-red/[.06] px-4 py-3 text-[13px] font-semibold text-suzuki-red">{error}</p>}
+          {error && <p className="mt-4 rounded-xl bg-brand-primary/[.06] px-4 py-3 text-[13px] font-semibold text-brand-primary">{error}</p>}
         </div>
       )}
     </div>

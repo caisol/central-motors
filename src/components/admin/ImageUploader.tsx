@@ -56,21 +56,21 @@ export default function ImageUploader({
             <button
               type="button"
               onClick={() => remove(i)}
-              className="absolute right-1 top-1 rounded-full bg-white/90 p-1 text-suzuki-red shadow hover:bg-white"
+              className="absolute right-1 top-1 rounded-full bg-white/90 p-1 text-brand-primary shadow hover:bg-white"
               aria-label="Remove image"
             >
               <TrashIcon className="h-4 w-4" />
             </button>
             {i === 0 && (
-              <span className="absolute bottom-1 left-1 rounded bg-suzuki-dark/80 px-1.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="absolute bottom-1 left-1 rounded bg-brand-dark/80 px-1.5 py-0.5 text-[10px] font-bold text-white">
                 Cover
               </span>
             )}
           </div>
         ))}
 
-        <label className="flex h-24 w-32 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line text-ink-muted transition hover:border-suzuki-blue hover:text-suzuki-blue">
-          {busy ? <Spinner className="h-5 w-5 text-suzuki-blue" /> : <PlusIcon className="h-5 w-5" />}
+        <label className="flex h-24 w-32 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line text-ink-muted transition hover:border-brand-blue hover:text-brand-blue">
+          {busy ? <Spinner className="h-5 w-5 text-brand-blue" /> : <PlusIcon className="h-5 w-5" />}
           <span className="text-xs font-semibold">{busy ? "Uploading…" : "Add image"}</span>
           <input
             type="file"
@@ -82,7 +82,7 @@ export default function ImageUploader({
           />
         </label>
       </div>
-      {error && <p className="mt-2 text-sm font-medium text-suzuki-red">{error}</p>}
+      {error && <p className="mt-2 text-sm font-medium text-brand-primary">{error}</p>}
       <p className="mt-2 text-xs text-ink-faint">JPG, PNG or WebP · up to 5 MB · first image is the cover.</p>
     </div>
   );

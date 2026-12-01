@@ -31,7 +31,7 @@ export default function SlideOver({
       <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden />
       <div className="absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-white shadow-liftlg">
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
-          <h2 className="font-display text-xl font-extrabold text-suzuki-dark">{title}</h2>
+          <h2 className="font-display text-xl font-extrabold text-brand-dark">{title}</h2>
           <button onClick={onClose} className="text-ink-faint hover:text-ink" aria-label="Close">
             <CloseIcon />
           </button>

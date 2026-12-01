@@ -17,7 +17,7 @@ function Swatch({ c, className }: { c: ProductColor; className?: string }) {
     >
       {c.discontinued && (
         <span aria-hidden className="absolute inset-0 grid place-items-center">
-          <span className="h-px w-[130%] rotate-[-38deg] bg-suzuki-red/80" />
+          <span className="h-px w-[130%] rotate-[-38deg] bg-brand-primary/80" />
         </span>
       )}
     </span>
@@ -56,7 +56,7 @@ export default function ProductGallery({
     setActive(0);
   }
 
-  // blur-up loading for photos without a pre-baked blur placeholder (colour sets)
+  // blur-up loading for photos without a pre-baked blur placeholder (color sets)
   const [loadedSrcs, setLoadedSrcs] = useState<Record<string, boolean>>({});
   const markLoaded = useCallback((src: string) => {
     setLoadedSrcs((m) => (m[src] ? m : { ...m, [src]: true }));
@@ -94,13 +94,13 @@ export default function ProductGallery({
   }, [full, go]);
 
   const arrowCls =
-    "grid h-10 w-10 place-items-center rounded-full border border-line bg-white/90 text-lg text-ink shadow-card backdrop-blur-sm transition hover:bg-white hover:text-suzuki-red";
+    "grid h-10 w-10 place-items-center rounded-full border border-line bg-white/90 text-lg text-ink shadow-card backdrop-blur-sm transition hover:bg-white hover:text-brand-primary";
 
   return (
     <div>
       {/* main stage */}
       <div {...swipe} className="well-stripe group relative flex h-[280px] items-center justify-center overflow-hidden rounded-[20px] border border-line bg-gradient-to-br from-[#F4F6F9] to-[#E7EDF5] sm:h-[360px]">
-        <span aria-hidden className="absolute select-none font-display text-[150px] font-black italic leading-[.8] text-[rgba(6,36,92,.06)]">{glyph}</span>
+        <span aria-hidden className="absolute select-none font-display text-[150px] font-black italic leading-[.8] text-[rgb(var(--c-dark)/.06)]">{glyph}</span>
         {hasImages ? (
           <>
             {!activeLoaded && (
@@ -113,22 +113,22 @@ export default function ProductGallery({
               fill
               priority
               sizes="(max-width:1024px) 100vw, 55vw"
-              quality={78}
+              quality={85}
               placeholder={activeHasBlur ? "blur" : "empty"}
               blurDataURL={shownBlur[active]}
               onLoad={() => markLoaded(activeSrc)}
               className={cn(
-                "object-contain p-3 transition-[opacity,filter,transform] duration-500 ease-out",
+                "object-cover transition-[opacity,filter,transform] duration-500 ease-out",
                 activeLoaded ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-md scale-[1.03]",
               )}
             />
           </>
         ) : (
           <div className="relative text-center">
-            <div className="font-display text-[34px] font-black text-suzuki-dark">{name}</div>
+            <div className="font-display text-[34px] font-black text-brand-dark">{name}</div>
           </div>
         )}
-        <span className="absolute left-4 top-3.5 rounded-full bg-suzuki-red px-3 py-[5px] text-[11px] font-bold text-white">{category}</span>
+        <span className="absolute left-4 top-3.5 rounded-full bg-brand-primary px-3 py-[5px] text-[11px] font-bold text-white">{category}</span>
 
         {hasImages && (
           <>
@@ -137,7 +137,7 @@ export default function ProductGallery({
               type="button"
               onClick={() => setFull(true)}
               aria-label="View fullscreen"
-              className="absolute right-3.5 top-3.5 grid h-9 w-9 place-items-center rounded-full border border-line bg-white/90 text-ink shadow-card backdrop-blur-sm transition hover:text-suzuki-red"
+              className="absolute right-3.5 top-3.5 grid h-9 w-9 place-items-center rounded-full border border-line bg-white/90 text-ink shadow-card backdrop-blur-sm transition hover:text-brand-primary"
             >
               <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
@@ -150,7 +150,7 @@ export default function ProductGallery({
             )}
             {/* counter */}
             {n > 1 && (
-              <span className="absolute bottom-3.5 right-4 rounded-full bg-suzuki-dark/70 px-2.5 py-1 font-mono text-[11px] font-bold text-white backdrop-blur-sm">
+              <span className="absolute bottom-3.5 right-4 rounded-full bg-brand-dark/70 px-2.5 py-1 font-mono text-[11px] font-bold text-white backdrop-blur-sm">
                 {active + 1} / {n}
               </span>
             )}
@@ -168,26 +168,26 @@ export default function ProductGallery({
               aria-label={`View photo ${i + 1}`}
               className={cn(
                 "well-stripe relative h-[62px] overflow-hidden rounded-[11px] border-[1.5px] transition",
-                i === active ? "border-suzuki-dark bg-white" : "border-line bg-paper hover:border-suzuki-blue"
+                i === active ? "border-brand-dark bg-white" : "border-line bg-paper hover:border-brand-blue"
               )}
             >
-              <Image src={src} alt="" fill sizes="120px" quality={60} placeholder={shownBlur[i] ? "blur" : "empty"} blurDataURL={shownBlur[i]} className="object-contain p-1" />
+              <Image src={src} alt="" fill sizes="120px" quality={70} placeholder={shownBlur[i] ? "blur" : "empty"} blurDataURL={shownBlur[i]} className="object-cover" />
             </button>
           ))}
         </div>
       )}
 
-      {/* colours */}
+      {/* colors */}
       {colors.length > 0 && (
         <div className="mt-4 rounded-[16px] border border-line bg-white px-4 py-3.5 shadow-card">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-ink-muted">
-              Colour{sel ? ":" : "s"}{" "}
+              Color{sel ? ":" : "s"}{" "}
               {sel && <span className="normal-case tracking-normal text-ink">{sel.name}</span>}
             </div>
             <div className="flex items-center gap-1.5">
-              {sel?.roofHex && <span className="rounded-full bg-suzuki-dark/[.07] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-suzuki-dark">Two-Tone</span>}
-              {sel?.discontinued && <span className="rounded-full bg-suzuki-red/10 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-suzuki-red">Discontinued</span>}
+              {sel?.roofHex && <span className="rounded-full bg-brand-dark/[.07] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-brand-dark">Two-Tone</span>}
+              {sel?.discontinued && <span className="rounded-full bg-brand-primary/10 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-brand-primary">Discontinued</span>}
             </div>
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -200,7 +200,7 @@ export default function ProductGallery({
                 aria-pressed={colorIdx === i}
                 className={cn(
                   "rounded-full p-[3px] transition",
-                  colorIdx === i ? "ring-2 ring-suzuki-red ring-offset-1" : "hover:ring-2 hover:ring-ink/20 hover:ring-offset-1",
+                  colorIdx === i ? "ring-2 ring-brand-primary ring-offset-1" : "hover:ring-2 hover:ring-ink/20 hover:ring-offset-1",
                   c.discontinued && "opacity-55"
                 )}
               >
@@ -218,8 +218,8 @@ export default function ProductGallery({
       {full && hasImages && createPortal(
         <div className="fixed inset-0 z-[300] flex flex-col bg-gradient-to-br from-[#F6F8FB] to-[#E3EAF3]" onClick={() => setFull(false)}>
           {/* subtle stage texture */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(6,36,92,.05)_1px,transparent_1px)] [background-size:26px_26px]" />
-          <span aria-hidden className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 select-none font-display text-[260px] font-black italic leading-none text-[rgba(6,36,92,.05)] lg:block">{glyph}</span>
+          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgb(var(--c-dark)/.05)_1px,transparent_1px)] [background-size:26px_26px]" />
+          <span aria-hidden className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 select-none font-display text-[260px] font-black italic leading-none text-[rgb(var(--c-dark)/.05)] lg:block">{glyph}</span>
 
           {/* close, pinned to the overlay corner so it is always visible */}
           <button
@@ -229,7 +229,7 @@ export default function ProductGallery({
               setFull(false);
             }}
             aria-label="Close fullscreen"
-            className="absolute right-4 top-4 z-[30] inline-flex items-center gap-2 rounded-full bg-suzuki-red px-4 py-2.5 text-[13px] font-bold text-white shadow-lift transition hover:bg-suzuki-red-dk sm:right-6 sm:top-5"
+            className="absolute right-4 top-4 z-[30] inline-flex items-center gap-2 rounded-full bg-brand-primary px-4 py-2.5 text-[13px] font-bold text-white shadow-lift transition hover:bg-brand-primary-dk sm:right-6 sm:top-5"
           >
             <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
             Close
@@ -250,7 +250,7 @@ export default function ProductGallery({
           {/* stage */}
           <div {...swipe} className="relative z-[1] mx-4 mb-3 flex-1 sm:mx-10" onClick={(e) => e.stopPropagation()}>
             {/* ground shadow */}
-            <div aria-hidden className="pointer-events-none absolute bottom-[8%] left-1/2 h-[30px] w-[56%] -translate-x-1/2 rounded-[100%] bg-suzuki-dark/20 blur-2xl" />
+            <div aria-hidden className="pointer-events-none absolute bottom-[8%] left-1/2 h-[30px] w-[56%] -translate-x-1/2 rounded-[100%] bg-brand-dark/20 blur-2xl" />
             {!loadedSrcs[`fs:${activeSrc}`] && (
               <div aria-hidden className="absolute inset-x-[10%] inset-y-[16%] animate-pulse rounded-3xl bg-gradient-to-br from-ink/[.05] via-ink/[.1] to-ink/[.05]" />
             )}
@@ -263,23 +263,23 @@ export default function ProductGallery({
               quality={90}
               onLoad={() => markLoaded(`fs:${activeSrc}`)}
               className={cn(
-                "object-contain drop-shadow-[0_30px_35px_rgba(6,36,92,.22)] transition-[opacity,filter,transform] duration-500 ease-out",
+                "rounded-2xl object-contain transition-[opacity,filter,transform] duration-500 ease-out",
                 loadedSrcs[`fs:${activeSrc}`] ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-md scale-[1.02]",
               )}
             />
             {n > 1 && (
               <>
-                <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-0 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-2xl text-ink shadow-card transition hover:text-suzuki-red sm:-left-2">‹</button>
-                <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-2xl text-ink shadow-card transition hover:text-suzuki-red sm:-right-2">›</button>
+                <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-0 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-2xl text-ink shadow-card transition hover:text-brand-primary sm:-left-2">‹</button>
+                <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-2xl text-ink shadow-card transition hover:text-brand-primary sm:-right-2">›</button>
               </>
             )}
           </div>
 
-          {/* colour selector, switch colours without leaving fullscreen */}
+          {/* color selector, switch colors without leaving fullscreen */}
           {colors.length > 0 && (
             <div className="relative z-[2] flex justify-center px-5 pb-3" onClick={(e) => e.stopPropagation()}>
               <div className="flex max-w-full items-center gap-2 overflow-x-auto rounded-full border border-line bg-white/85 px-3 py-2 shadow-card backdrop-blur-sm">
-                <span className="pl-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">Colour</span>
+                <span className="pl-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">Color</span>
                 {colors.map((c, i) => (
                   <button
                     key={c.name}
@@ -289,7 +289,7 @@ export default function ProductGallery({
                     aria-pressed={colorIdx === i}
                     className={cn(
                       "flex-shrink-0 rounded-full p-[3px] transition",
-                      colorIdx === i ? "ring-2 ring-suzuki-red ring-offset-1" : "hover:ring-2 hover:ring-ink/20 hover:ring-offset-1",
+                      colorIdx === i ? "ring-2 ring-brand-primary ring-offset-1" : "hover:ring-2 hover:ring-ink/20 hover:ring-offset-1",
                       c.discontinued && "opacity-55"
                     )}
                   >
@@ -311,15 +311,15 @@ export default function ProductGallery({
                     aria-label={`View photo ${i + 1}`}
                     className={cn(
                       "relative h-[52px] w-[76px] flex-shrink-0 overflow-hidden rounded-[9px] border-[1.5px] transition",
-                      i === active ? "border-suzuki-red" : "border-transparent opacity-60 hover:opacity-100"
+                      i === active ? "border-brand-primary" : "border-transparent opacity-60 hover:opacity-100"
                     )}
                   >
-                    <Image src={src} alt="" fill sizes="100px" quality={55} className="object-contain p-0.5" />
+                    <Image src={src} alt="" fill sizes="100px" quality={65} className="object-cover" />
                   </button>
                 ))}
               </div>
             )}
-            <span className="rounded-full bg-suzuki-dark px-3 py-1.5 font-mono text-[12px] font-bold text-white">
+            <span className="rounded-full bg-brand-dark px-3 py-1.5 font-mono text-[12px] font-bold text-white">
               {active + 1} / {n}
             </span>
             {/* second close, lives in the bottom bar so it can never be missed */}
@@ -327,7 +327,7 @@ export default function ProductGallery({
               type="button"
               onClick={() => setFull(false)}
               aria-label="Close fullscreen"
-              className="inline-flex items-center gap-1.5 rounded-full bg-suzuki-red px-4 py-1.5 text-[12.5px] font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-primary px-4 py-1.5 text-[12.5px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk"
             >
               <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
               Close

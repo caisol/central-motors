@@ -9,28 +9,29 @@ import {
 } from "@/server/services/bookingService";
 import { db } from "@/lib/db";
 import { cn } from "@/lib/utils";
+import { dealerToday } from "@/lib/timezone";
 
 /* ────────────────────────────────────────────────────────────────
-   Workshop calendar, week and month views. Server-rendered; all
+   Service calendar, week and month views (weeks start on Sunday). Server-rendered; all
    navigation is plain links so it stays fast and stateless.
    ──────────────────────────────────────────────────────────────── */
 
 const DAY_MS = 86_400_000;
-const WEEKDAYS_MON = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const STATUS_STYLE: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-800 border-amber-200",
   CONFIRMED: "bg-green-100 text-green-800 border-green-200",
   CANCEL_REQUESTED: "bg-purple-100 text-purple-800 border-purple-200",
-  COMPLETED: "bg-suzuki-blue/10 text-suzuki-blue border-suzuki-blue/20",
-  NO_SHOW: "bg-suzuki-red/10 text-suzuki-red border-suzuki-red/20",
+  COMPLETED: "bg-brand-blue/10 text-brand-blue border-brand-blue/20",
+  NO_SHOW: "bg-brand-primary/10 text-brand-primary border-brand-primary/20",
 };
 const DOT: Record<string, string> = {
   PENDING: "bg-amber-500",
   CONFIRMED: "bg-green-500",
   CANCEL_REQUESTED: "bg-purple-500",
-  COMPLETED: "bg-suzuki-blue",
-  NO_SHOW: "bg-suzuki-red",
+  COMPLETED: "bg-brand-blue",
+  NO_SHOW: "bg-brand-primary",
 };
 const STATUS_LABEL: Record<string, string> = {
   PENDING: "Pending",
@@ -40,15 +41,16 @@ const STATUS_LABEL: Record<string, string> = {
   NO_SHOW: "No-show",
 };
 
-function todayPKTStr(): string {
-  return new Date(Date.now() + 5 * 60 * 60_000).toISOString().slice(0, 10);
+/** "14:30" → "2:30 PM". */
+function t12(hhmm: string): string {
+  const h = Number(hhmm.slice(0, 2));
+  return `${h % 12 || 12}:${hhmm.slice(3, 5)} ${h < 12 ? "AM" : "PM"}`;
 }
 const parse = (s: string) => Date.parse(`${s}T00:00:00Z`);
 const fmt = (abs: number) => new Date(abs).toISOString().slice(0, 10);
-/** Monday of the week containing dateStr. */
-function mondayOf(dateStr: string): string {
-  const d = new Date(parse(dateStr));
-  const shift = (d.getUTCDay() + 6) % 7; // Mon=0 … Sun=6
+/** Sunday of the week containing dateStr (US calendar week). */
+function sundayOf(dateStr: string): string {
+  const shift = new Date(parse(dateStr)).getUTCDay(); // Sun=0 … Sat=6
   return fmt(parse(dateStr) - shift * DAY_MS);
 }
 
@@ -58,7 +60,7 @@ export default async function CalendarPage({
   searchParams: { view?: string; start?: string };
 }) {
   const view = searchParams.view === "month" ? "month" : "week";
-  const today = todayPKTStr();
+  const today = dealerToday();
   const anchor = /^\d{4}-\d{2}-\d{2}$/.test(searchParams.start ?? "") ? searchParams.start! : today;
 
   const [schedule, config, blackouts] = await Promise.all([getSchedule(), getBookingConfig(), db.blackoutDate.findMany()]);
@@ -68,16 +70,16 @@ export default async function CalendarPage({
   let rangeStart: string, rangeEnd: string;
   let monthMeta: { year: number; month: number } | null = null;
   if (view === "week") {
-    rangeStart = mondayOf(anchor);
+    rangeStart = sundayOf(anchor);
     rangeEnd = fmt(parse(rangeStart) + 6 * DAY_MS);
   } else {
     const d = new Date(parse(anchor));
     monthMeta = { year: d.getUTCFullYear(), month: d.getUTCMonth() };
     const first = `${monthMeta.year}-${String(monthMeta.month + 1).padStart(2, "0")}-01`;
-    rangeStart = mondayOf(first);
+    rangeStart = sundayOf(first);
     const daysInMonth = new Date(Date.UTC(monthMeta.year, monthMeta.month + 1, 0)).getUTCDate();
     const last = `${monthMeta.year}-${String(monthMeta.month + 1).padStart(2, "0")}-${String(daysInMonth).padStart(2, "0")}`;
-    rangeEnd = fmt(parse(mondayOf(last)) + 6 * DAY_MS);
+    rangeEnd = fmt(parse(sundayOf(last)) + 6 * DAY_MS);
   }
 
   const appts = await appointmentsBetween(rangeStart, rangeEnd);
@@ -101,8 +103,8 @@ export default async function CalendarPage({
 
   const title =
     view === "week"
-      ? `${new Date(parse(rangeStart)).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })} – ${new Date(parse(rangeEnd)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`
-      : new Date(Date.UTC(monthMeta!.year, monthMeta!.month, 1)).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+      ? `${new Date(parse(rangeStart)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })} – ${new Date(parse(rangeEnd)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`
+      : new Date(Date.UTC(monthMeta!.year, monthMeta!.month, 1)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
   /* ── week view scaffolding ── */
   const weekDays = Array.from({ length: 7 }, (_, i) => fmt(parse(rangeStart) + i * DAY_MS));
@@ -117,7 +119,7 @@ export default async function CalendarPage({
 
   return (
     <>
-      <PageHeader title="Workshop calendar" subtitle="Bookings at a glance, plan the day and the week">
+      <PageHeader title="Service calendar" subtitle="Bookings at a glance, plan the day and the week">
         <LinkButton href="/admin/appointments" variant="secondary">List view</LinkButton>
       </PageHeader>
 
@@ -130,7 +132,7 @@ export default async function CalendarPage({
               href={href(v, anchor)}
               className={cn(
                 "rounded-full px-4 py-2 text-[13px] font-bold capitalize transition",
-                view === v ? "bg-suzuki-dark text-white shadow-card" : "text-ink-muted hover:text-ink",
+                view === v ? "bg-brand-dark text-white shadow-card" : "text-ink-muted hover:text-ink",
               )}
             >
               {v}
@@ -138,9 +140,9 @@ export default async function CalendarPage({
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <Link href={href(view, prev)} className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white text-lg text-ink transition hover:border-suzuki-blue">‹</Link>
-          <Link href={href(view, today)} className="rounded-lg border border-line bg-white px-4 py-2.5 text-[13px] font-bold text-ink transition hover:border-suzuki-blue">Today</Link>
-          <Link href={href(view, next)} className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white text-lg text-ink transition hover:border-suzuki-blue">›</Link>
+          <Link href={href(view, prev)} className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white text-lg text-ink transition hover:border-brand-blue">‹</Link>
+          <Link href={href(view, today)} className="rounded-lg border border-line bg-white px-4 py-2.5 text-[13px] font-bold text-ink transition hover:border-brand-blue">Today</Link>
+          <Link href={href(view, next)} className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white text-lg text-ink transition hover:border-brand-blue">›</Link>
           <span className="ml-2 font-display text-[16px] font-extrabold text-ink">{title}</span>
         </div>
       </div>
@@ -166,12 +168,12 @@ export default async function CalendarPage({
                 const wd = new Date(parse(d)).getUTCDay();
                 const closed = !schedule[wd].isOpen || blackoutMap.has(d);
                 return (
-                  <div key={d} className={cn("border-l border-line px-3 py-2 text-center", isToday && "bg-suzuki-blue/[.06]")}>
-                    <div className="text-[11px] font-bold uppercase tracking-wide text-ink-faint">{WEEKDAYS_MON[i]}</div>
-                    <div className={cn("font-display text-[17px] font-extrabold", isToday ? "text-suzuki-blue" : "text-ink")}>
+                  <div key={d} className={cn("border-l border-line px-3 py-2 text-center", isToday && "bg-brand-blue/[.06]")}>
+                    <div className="text-[11px] font-bold uppercase tracking-wide text-ink-faint">{WEEKDAYS[i]}</div>
+                    <div className={cn("font-display text-[17px] font-extrabold", isToday ? "text-brand-blue" : "text-ink")}>
                       {new Date(parse(d)).getUTCDate()}
                     </div>
-                    {closed && <div className="text-[10px] font-bold uppercase text-suzuki-red/70">{blackoutMap.get(d) ?? "Closed"}</div>}
+                    {closed && <div className="text-[10px] font-bold uppercase text-brand-primary/70">{blackoutMap.get(d) ?? "Closed"}</div>}
                   </div>
                 );
               })}
@@ -179,7 +181,7 @@ export default async function CalendarPage({
             {/* slot rows */}
             {slotStarts.map((start) => (
               <div key={start} className="grid border-b border-[#EEF1F5] last:border-b-0" style={{ gridTemplateColumns: `80px repeat(7, 1fr)` }}>
-                <div className="px-3 py-2.5 font-mono text-[12px] font-bold text-ink-muted">{start}</div>
+                <div className="px-3 py-2.5 font-mono text-[12px] font-bold text-ink-muted">{t12(start)}</div>
                 {weekDays.map((d) => {
                   const wd = new Date(parse(d)).getUTCDay();
                   const daySlots = slotsForDay(schedule[wd], config.slotMinutes, config.gapMinutes);
@@ -213,7 +215,7 @@ export default async function CalendarPage({
         <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-card">
           <div className="min-w-[760px]">
             <div className="grid grid-cols-7 border-b border-line bg-paper">
-              {WEEKDAYS_MON.map((w) => (
+              {WEEKDAYS.map((w) => (
                 <div key={w} className="px-3 py-2.5 text-center text-[11px] font-bold uppercase tracking-wide text-ink-faint">{w}</div>
               ))}
             </div>
@@ -232,7 +234,7 @@ export default async function CalendarPage({
                     key={d}
                     href={`/admin/appointments?date=${d}`}
                     className={cn(
-                      "min-h-[92px] border-b border-r border-[#EEF1F5] p-2 transition hover:bg-suzuki-blue/[.04]",
+                      "min-h-[92px] border-b border-r border-[#EEF1F5] p-2 transition hover:bg-brand-blue/[.04]",
                       !inMonth && "opacity-35",
                       closed && "bg-paper/70",
                     )}
@@ -240,11 +242,11 @@ export default async function CalendarPage({
                     <div className="flex items-center justify-between">
                       <span className={cn(
                         "grid h-6 w-6 place-items-center rounded-full text-[12.5px] font-extrabold",
-                        isToday ? "bg-suzuki-red text-white" : "text-ink",
+                        isToday ? "bg-brand-primary text-white" : "text-ink",
                       )}>
                         {dt.getUTCDate()}
                       </span>
-                      {closed && inMonth && <span className="text-[9.5px] font-bold uppercase text-suzuki-red/60">{blackoutMap.get(d) ? "Holiday" : "Closed"}</span>}
+                      {closed && inMonth && <span className="text-[9.5px] font-bold uppercase text-brand-primary/60">{blackoutMap.get(d) ? "Holiday" : "Closed"}</span>}
                     </div>
                     <div className="mt-1.5 space-y-1">
                       {(["PENDING", "CONFIRMED", "CANCEL_REQUESTED", "COMPLETED", "NO_SHOW"] as const).map(

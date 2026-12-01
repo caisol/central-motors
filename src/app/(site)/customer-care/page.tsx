@@ -10,8 +10,8 @@ import { getSettings } from "@/data/db";
 
 export const metadata: Metadata = {
   title: "Customer Care",
-  description: "A modern 7S Suzuki workshop, genuine parts and a dedicated care desk in Rawalpindi, serving Islamabad too, we keep your Suzuki at its best.",
-  keywords: ["Suzuki customer care Rawalpindi", "Suzuki customer care Islamabad", "Suzuki workshop Rawalpindi", "Suzuki service Islamabad"],
+  description: "Service facilities, warranty overview and customer support for BMW, Mercedes-Benz, Audi and Lexus owners at [Dealership Name].",
+  keywords: ["customer care", "car warranty", "service center", "luxury car service"],
   alternates: { canonical: "/customer-care" },
 };
 
@@ -21,12 +21,12 @@ export default async function CustomerCarePage() {
   const settings = await getSettings();
   return (
     <>
-      <PageHero eyebrow="7S Workshop" title="Customer Care" subtitle="A modern workshop, genuine parts and a dedicated care desk, we keep your Suzuki at its best." />
+      <PageHero eyebrow="Owner support" title="Customer Care" subtitle="A modern service center, genuine OEM parts and a team that follows every concern through to resolution." />
 
       <section className="container-site pt-[50px]">
         <Reveal>
           <div className="eyebrow">What we offer</div>
-          <h2 className="section-title mt-2.5">Workshop facilities</h2>
+          <h2 className="section-title mt-2.5">Service facilities</h2>
         </Reveal>
         <div className="mt-[26px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {facilities.map((f, idx) => (
@@ -40,19 +40,20 @@ export default async function CustomerCarePage() {
       <section className="container-site pt-[60px]">
         <Reveal>
           <div className="eyebrow">Peace of mind</div>
-          <h2 className="section-title mt-2.5">Warranty terms</h2>
+          <h2 className="section-title mt-2.5">Warranty overview</h2>
+          <p className="mt-3 max-w-[640px] text-[14.5px] leading-relaxed text-ink-muted">Coverage differs by brand, model and model year. See your warranty booklet for exact terms.</p>
         </Reveal>
 
         <Reveal delay={60}>
           <div className="mt-[26px] overflow-hidden rounded-2xl border border-line bg-white shadow-card">
             {/* header */}
-            <div className="grid grid-cols-[1.1fr_1.5fr] bg-gradient-to-r from-suzuki-dark to-suzuki-darker">
+            <div className="grid grid-cols-[1.1fr_1.5fr] bg-gradient-to-r from-brand-dark to-brand-darker">
               <div className="flex items-center gap-2.5 px-5 py-4 text-white sm:px-7">
-                <WarrantyShieldIcon className="h-[18px] w-[18px] text-suzuki-sky" />
+                <WarrantyShieldIcon className="h-[18px] w-[18px] text-brand-sky" />
                 <span className="text-[12.5px] font-bold uppercase tracking-[0.07em]">Coverage</span>
               </div>
               <div className="flex items-center px-5 py-4 sm:px-7">
-                <span className="text-[12.5px] font-bold uppercase tracking-[0.07em] text-suzuki-sky">Terms</span>
+                <span className="text-[12.5px] font-bold uppercase tracking-[0.07em] text-brand-sky">Terms</span>
               </div>
             </div>
             {/* rows */}
@@ -65,7 +66,7 @@ export default async function CustomerCarePage() {
                 )}
               >
                 <div className="flex items-start gap-3 px-5 py-[18px] sm:px-7">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-suzuki-red/10 text-suzuki-red transition-colors duration-200 group-hover:bg-suzuki-red group-hover:text-white">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-primary/10 text-brand-primary transition-colors duration-200 group-hover:bg-brand-primary group-hover:text-white">
                     <CheckIcon className="h-2.5 w-2.5" />
                   </span>
                   <span className="text-[14.5px] font-semibold leading-snug text-ink">{w.item}</span>
@@ -78,21 +79,21 @@ export default async function CustomerCarePage() {
 
         {/* support strip */}
         <Reveal delay={120}>
-          <div className="mt-5 flex flex-wrap items-center gap-4 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-suzuki-dark to-suzuki-darker px-6 py-5 text-white">
+          <div className="mt-5 flex flex-wrap items-center gap-4 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-brand-dark to-brand-darker px-6 py-5 text-white">
             <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10 text-white ring-1 ring-white/15">
               <WarrantyShieldIcon className="h-6 w-6" />
             </div>
             <div className="min-w-[200px] flex-1">
               <div className="font-display text-[17px] font-bold">Need service support?</div>
-              <div className="mt-0.5 text-[13.5px] text-[#C3D2EA]">
-                Service: {settings.servicePhone} · Warranty: {settings.warrantyPhone}
+              <div className="mt-0.5 text-[13.5px] text-ondark">
+                Service: {settings.servicePhone} · Collision: {settings.warrantyPhone}
               </div>
             </div>
             <Link
               href="/service-appointment"
-              className="rounded-full bg-suzuki-red px-6 py-3 text-sm font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk"
+              className="rounded-full bg-brand-primary px-6 py-3 text-sm font-bold text-white shadow-cta transition hover:bg-brand-primary-dk"
             >
-              Book a service
+              Schedule service
             </Link>
           </div>
         </Reveal>

@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes } from "crypto";
 import type { Appointment, AppointmentStatus, Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
+import { dealerNow, zonedTimeToUtc } from "@/lib/timezone";
 import { ServiceError } from "./categoryService";
 import type { AppointmentCreateInput, BookingConfig } from "../validators/appointment";
 
@@ -29,16 +30,9 @@ export const CONFIG_KEYS = {
 
 export const CONFIG_DEFAULTS: BookingConfig = { slotMinutes: 60, gapMinutes: 0, capacity: 2, windowDays: 30, minNoticeHours: 2 };
 
-/* ---- time helpers (Asia/Karachi, UTC+5 year-round) ---------------- */
-const PKT_OFFSET_MS = 5 * 60 * 60_000;
-
-function nowPKT(): { dateStr: string; minutes: number } {
-  const shifted = new Date(Date.now() + PKT_OFFSET_MS);
-  return {
-    dateStr: shifted.toISOString().slice(0, 10),
-    minutes: shifted.getUTCHours() * 60 + shifted.getUTCMinutes(),
-  };
-}
+/* ---- time helpers (dealer time zone, DST-aware: see lib/timezone) -- */
+/** Today's date and minutes since midnight on the dealer's wall clock. */
+const nowLocal = () => dealerNow();
 
 const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 const toHHMM = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -94,11 +88,11 @@ export type ScheduleDayInput = {
 
 const DEFAULT_DAY = (weekday: number): ScheduleDayInput => ({
   weekday,
-  isOpen: true, // open every day, including Sunday, for after-sales
-  startTime: "09:00",
-  endTime: "17:00",
-  breakStart: "13:00",
-  breakEnd: "14:00",
+  isOpen: weekday !== 0, // Mon–Sat, Sunday closed (typical US service department)
+  startTime: "07:00",
+  endTime: "18:00",
+  breakStart: null,
+  breakEnd: null,
 });
 
 export async function getSchedule(): Promise<ScheduleDayInput[]> {
@@ -125,7 +119,7 @@ export async function saveSchedule(days: ScheduleDayInput[]): Promise<void> {
 
 /* ---- blackout dates ------------------------------------------------ */
 export async function listBlackouts() {
-  const { dateStr } = nowPKT();
+  const { dateStr } = nowLocal();
   return db.blackoutDate.findMany({ where: { date: { gte: toDbDate(dateStr) } }, orderBy: { date: "asc" } });
 }
 
@@ -159,16 +153,12 @@ export function slotsForDay(day: ScheduleDayInput, slotMinutes: number, gapMinut
   return slots;
 }
 
-/** Earliest bookable moment (PKT minutes since midnight) for a given date, or null if the whole day is past. */
-function noticeCutoff(dateStr: string, minNoticeHours: number): number | null {
-  const now = nowPKT();
-  const cutoffAbs = Date.parse(`${now.dateStr}T00:00:00Z`) + (now.minutes + minNoticeHours * 60) * 60_000;
-  const dayStartAbs = Date.parse(`${dateStr}T00:00:00Z`);
-  const dayEndAbs = dayStartAbs + 24 * 60 * 60_000;
-  if (cutoffAbs >= dayEndAbs) return null; // entire day within notice window
-  if (cutoffAbs <= dayStartAbs) return 0;
-  return Math.ceil((cutoffAbs - dayStartAbs) / 60_000);
-}
+/** Earliest bookable real instant (ms since epoch) given the minimum notice. */
+const noticeCutoffMs = (minNoticeHours: number) => Date.now() + minNoticeHours * 3_600_000;
+
+/** Whether a slot starting at dealer-local `dateStr` `startTime` is still bookable. */
+const startsAfter = (dateStr: string, startTime: string, cutoffMs: number) =>
+  zonedTimeToUtc(dateStr, startTime).getTime() >= cutoffMs;
 
 export type SlotAvailability = Slot & { remaining: number; available: boolean };
 export type DayAvailability = {
@@ -190,7 +180,7 @@ async function activeCounts(dates: Date[]): Promise<Map<string, number>> {
 
 export async function getAvailability(dateStr: string): Promise<DayAvailability> {
   const [config, schedule] = await Promise.all([getBookingConfig(), getSchedule()]);
-  const { dateStr: today } = nowPKT();
+  const { dateStr: today } = nowLocal();
   const weekday = weekdayOf(dateStr);
   const base: DayAvailability = { date: dateStr, weekday, isOpen: false, slots: [] };
 
@@ -204,14 +194,12 @@ export async function getAvailability(dateStr: string): Promise<DayAvailability>
   const day = schedule[weekday];
   if (!day.isOpen) return { ...base, reason: "closed" };
 
-  const cutoff = noticeCutoff(dateStr, config.minNoticeHours);
-  if (cutoff == null) return { ...base, isOpen: true, slots: slotsForDay(day, config.slotMinutes, config.gapMinutes).map((s) => ({ ...s, remaining: 0, available: false })) };
-
+  const cutoff = noticeCutoffMs(config.minNoticeHours);
   const counts = await activeCounts([toDbDate(dateStr)]);
   const slots = slotsForDay(day, config.slotMinutes, config.gapMinutes).map((s) => {
     const used = counts.get(`${dateStr}|${s.start}`) ?? 0;
     const remaining = Math.max(0, config.capacity - used);
-    return { ...s, remaining, available: remaining > 0 && toMin(s.start) >= cutoff };
+    return { ...s, remaining, available: remaining > 0 && startsAfter(dateStr, s.start, cutoff) };
   });
   return { date: dateStr, weekday, isOpen: true, slots };
 }
@@ -219,24 +207,22 @@ export async function getAvailability(dateStr: string): Promise<DayAvailability>
 /** Day-by-day overview for the booking window (drives the date picker). */
 export async function getDaysOverview(): Promise<{ date: string; weekday: number; isOpen: boolean; hasSpace: boolean; reason?: string }[]> {
   const [config, schedule, blackouts] = await Promise.all([getBookingConfig(), getSchedule(), db.blackoutDate.findMany()]);
-  const { dateStr: today } = nowPKT();
+  const { dateStr: today } = nowLocal();
   const startAbs = Date.parse(`${today}T00:00:00Z`);
   const dates = Array.from({ length: config.windowDays }, (_, i) => new Date(startAbs + i * 86_400_000).toISOString().slice(0, 10));
   const blackoutSet = new Map(blackouts.map((b) => [dbDateToStr(b.date), b.reason || "Holiday"]));
   const counts = await activeCounts(dates.map(toDbDate));
+  const cutoff = noticeCutoffMs(config.minNoticeHours);
 
   return dates.map((date) => {
     const weekday = weekdayOf(date);
     const day = schedule[weekday];
     const blackout = blackoutSet.get(date);
     if (blackout || !day.isOpen) return { date, weekday, isOpen: false, hasSpace: false, reason: blackout ?? "closed" };
-    const cutoff = noticeCutoff(date, config.minNoticeHours);
-    const hasSpace =
-      cutoff != null &&
-      slotsForDay(day, config.slotMinutes, config.gapMinutes).some((s) => {
-        const used = counts.get(`${date}|${s.start}`) ?? 0;
-        return used < config.capacity && toMin(s.start) >= cutoff;
-      });
+    const hasSpace = slotsForDay(day, config.slotMinutes, config.gapMinutes).some((s) => {
+      const used = counts.get(`${date}|${s.start}`) ?? 0;
+      return used < config.capacity && startsAfter(date, s.start, cutoff);
+    });
     return { date, weekday, isOpen: true, hasSpace };
   });
 }
@@ -247,7 +233,7 @@ function newCode(): string {
   const bytes = randomBytes(6);
   let s = "";
   for (let i = 0; i < 6; i++) s += alphabet[bytes[i] % alphabet.length];
-  return `SCM-${s}`;
+  return `BK-${s}`;
 }
 
 /** Serialises all writes for one (date, slot) so capacity can never be exceeded. */
@@ -335,7 +321,7 @@ export async function listAppointments(opts: {
 }
 
 export async function appointmentStats() {
-  const { dateStr } = nowPKT();
+  const { dateStr } = nowLocal();
   const today = toDbDate(dateStr);
   const [pending, confirmedUpcoming, todayCount, cancelRequests] = await Promise.all([
     db.appointment.count({ where: { status: "PENDING" } }),
@@ -429,10 +415,8 @@ export function selfServiceEligibility(appt: Appointment, minNoticeHours: number
   if (appt.status !== "PENDING" && appt.status !== "CONFIRMED") {
     return { ok: false, reason: `This booking is ${appt.status.toLowerCase().replace("_", "-")} and can no longer be changed online.` };
   }
-  const startAbs = Date.parse(`${dbDateToStr(appt.date)}T00:00:00Z`) + toMin(appt.startTime) * 60_000;
-  const now = nowPKT();
-  const nowAbs = Date.parse(`${now.dateStr}T00:00:00Z`) + now.minutes * 60_000;
-  if (startAbs - nowAbs < Math.max(1, minNoticeHours) * 3_600_000) {
+  const startAbs = zonedTimeToUtc(dbDateToStr(appt.date), appt.startTime).getTime();
+  if (startAbs - Date.now() < Math.max(1, minNoticeHours) * 3_600_000) {
     return { ok: false, reason: "This booking is too close to its time to change online, please call the workshop instead." };
   }
   return { ok: true };

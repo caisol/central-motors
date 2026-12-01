@@ -27,7 +27,7 @@ export default function ServicesExplorer({ services }: { services: Service[] }) 
             key={sv.title}
             className={cn(
               "group card overflow-hidden transition-all duration-300",
-              isOpen ? "shadow-lift ring-1 ring-suzuki-blue/15" : "hover:-translate-y-1 hover:shadow-lift",
+              isOpen ? "shadow-lift ring-1 ring-brand-blue/15" : "hover:-translate-y-1 hover:shadow-lift",
             )}
           >
             {/* header, clickable */}
@@ -42,8 +42,8 @@ export default function ServicesExplorer({ services }: { services: Service[] }) 
                 className={cn(
                   "relative grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl text-white shadow-cta transition-all duration-500 sm:h-[72px] sm:w-[72px]",
                   isOpen
-                    ? "scale-105 bg-gradient-to-br from-suzuki-red to-suzuki-red-dk"
-                    : "bg-gradient-to-br from-suzuki-blue to-suzuki-dark group-hover:scale-105",
+                    ? "scale-105 bg-gradient-to-br from-brand-primary to-brand-primary-dk"
+                    : "bg-gradient-to-br from-brand-blue to-brand-dark group-hover:scale-105",
                 )}
               >
                 {/* sheen sweep on hover */}
@@ -57,7 +57,7 @@ export default function ServicesExplorer({ services }: { services: Service[] }) 
               {/* title + teaser */}
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2.5">
-                  <span className="font-mono text-[12px] font-bold text-suzuki-blue/70">
+                  <span className="font-mono text-[12px] font-bold text-brand-blue/70">
                     0{i + 1}
                   </span>
                   <span className="h-px flex-1 max-w-[34px] bg-line" />
@@ -72,7 +72,7 @@ export default function ServicesExplorer({ services }: { services: Service[] }) 
               <span
                 className={cn(
                   "grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-ink-soft transition-all duration-300",
-                  isOpen ? "rotate-180 border-suzuki-red bg-suzuki-red text-white" : "group-hover:border-suzuki-blue group-hover:text-suzuki-blue",
+                  isOpen ? "rotate-180 border-brand-primary bg-brand-primary text-white" : "group-hover:border-brand-blue group-hover:text-brand-blue",
                 )}
               >
                 <ChevronIcon className="h-4 w-4" />
@@ -105,7 +105,7 @@ export default function ServicesExplorer({ services }: { services: Service[] }) 
                           transitionDelay: isOpen ? `${120 + hi * 70}ms` : "0ms",
                         }}
                       >
-                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-suzuki-blue/10 text-suzuki-blue">
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-blue/10 text-brand-blue">
                           <CheckIcon className="h-3 w-3" />
                         </span>
                         <span className="text-[13.5px] font-medium leading-snug text-ink-soft">{h}</span>
@@ -115,7 +115,7 @@ export default function ServicesExplorer({ services }: { services: Service[] }) 
 
                   <Link
                     href={sv.cta.href}
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-suzuki-red px-5 py-3 text-[14px] font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-primary px-5 py-3 text-[14px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk"
                   >
                     {sv.cta.label}
                     <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>

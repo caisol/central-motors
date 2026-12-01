@@ -30,7 +30,7 @@ export default function IconLibrary({ onPick }: { onPick: (label: string) => voi
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search icons…"
-          className="w-[180px] rounded-md border border-line bg-white px-2.5 py-1.5 text-[13px] text-ink placeholder:text-ink-faint focus:border-suzuki-blue focus:outline-none"
+          className="w-[180px] rounded-md border border-line bg-white px-2.5 py-1.5 text-[13px] text-ink placeholder:text-ink-faint focus:border-brand-blue focus:outline-none"
         />
       </div>
 
@@ -39,7 +39,7 @@ export default function IconLibrary({ onPick }: { onPick: (label: string) => voi
           {list.map((e) => (
             <div key={e.key} className="rounded-lg border border-line bg-white p-3">
               <div className="flex items-center gap-2">
-                <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-suzuki-dark/[.05] text-suzuki-dark">
+                <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-brand-dark/[.05] text-brand-dark">
                   <e.Icon className="h-[18px] w-[18px]" />
                 </span>
                 <span className="text-[13px] font-bold text-ink">{e.title}</span>
@@ -50,7 +50,7 @@ export default function IconLibrary({ onPick }: { onPick: (label: string) => voi
                     key={x}
                     type="button"
                     onClick={() => onPick(x)}
-                    className="rounded-full border border-line bg-paper px-2.5 py-1 text-[12px] font-semibold text-ink-soft transition hover:border-suzuki-red hover:text-suzuki-red"
+                    className="rounded-full border border-line bg-paper px-2.5 py-1 text-[12px] font-semibold text-ink-soft transition hover:border-brand-primary hover:text-brand-primary"
                   >
                     + {x}
                   </button>

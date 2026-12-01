@@ -1,6 +1,6 @@
 import "server-only";
 import { submissionRepo } from "../repositories/submission.repo";
-import { getEmailConfig } from "./settingsService";
+import { getEmailConfig, getSettings, isEmailConfigured } from "./settingsService";
 import { sendMail } from "./mailer";
 import { ServiceError } from "./categoryService";
 import type { SubmissionStatus } from "@prisma/client";
@@ -23,8 +23,17 @@ export async function setInquiryStatus(id: string, status: SubmissionStatus, use
   return submissionRepo.markHandled(id, userId, status);
 }
 
+/** "bmw-x3" → "BMW X3", "mercedes-benz-c-class" → "Mercedes-Benz C-Class", "lexus-rx" → "Lexus RX". */
 function prettyModel(s: string): string {
-  return s.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().replace(/\b\w/g, (c) => c.toUpperCase());
+  return s
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .map((w) => (w.length <= 3 && !/^\d+$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
+    .join(" ")
+    .replace(/\bMercedes Benz\b/g, "Mercedes-Benz")
+    .replace(/\b([A-Z]) Class\b/g, "$1-Class");
 }
 
 export async function replyToInquiry(id: string, userId: string, message: string, subject?: string) {
@@ -33,16 +42,15 @@ export async function replyToInquiry(id: string, userId: string, message: string
   if (!sub.email) throw new ServiceError("This inquiry has no email address to reply to.");
 
   const cfg = await getEmailConfig();
-  if (!cfg.user || !cfg.pass) {
+  if (!isEmailConfigured(cfg)) {
     throw new ServiceError("Email is not configured yet. Set SMTP details in Settings first.");
   }
 
+  const dealer = (await getSettings()).siteName || cfg.fromName || "[Dealership Name]";
   const model = sub.productSlug ? prettyModel(sub.productSlug) : "";
   const finalSubject =
     subject?.trim() ||
-    (model
-      ? `Re: your inquiry about the Suzuki ${model}, Suzuki Central Motors`
-      : "Re: your inquiry, Suzuki Central Motors");
+    (model ? `Re: your inquiry about the ${model}, ${dealer}` : `Re: your inquiry, ${dealer}`);
 
   // The message is the full body the staff composed (greeting + signature included).
   await sendMail(cfg, {

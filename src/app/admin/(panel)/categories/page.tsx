@@ -1,6 +1,6 @@
 import { listCategories } from "@/server/services/categoryService";
 import { getSession } from "@/server/auth";
-import { can } from "@/server/rbac";
+import { can, canPreview } from "@/server/rbac";
 import CategoriesClient from "./CategoriesClient";
 
 export default async function CategoriesPage() {
@@ -15,8 +15,8 @@ export default async function CategoriesPage() {
   return (
     <CategoriesClient
       categories={rows}
-      canEdit={session ? can(session.role, "content.edit") : false}
-      canDelete={session ? can(session.role, "content.delete") : false}
+      canEdit={session ? canPreview(session.role, "content.edit") : false}
+      canDelete={session ? canPreview(session.role, "content.delete") : false}
     />
   );
 }

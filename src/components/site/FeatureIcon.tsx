@@ -200,7 +200,7 @@ export const ICON_LIBRARY: IconEntry[] = [
   { key: "hill-hold", title: "Hill Hold", examples: ["Hill Hold Control"], match: /hill/i, Icon: Hill },
   { key: "keyless", title: "Keyless", examples: ["Keyless Entry", "Smart Key"], match: /keyless|smart key|\bkey\b|remote/i, Icon: Key },
   { key: "sensors", title: "Sensors", examples: ["Parking Sensors"], match: /sensor|radar/i, Icon: Radar },
-  { key: "wheels", title: "Wheels", examples: ["Alloy Wheels"], match: /alloy|wheel|rim|tyre|tire/i, Icon: Wheel },
+  { key: "wheels", title: "Wheels", examples: ["Alloy Wheels"], match: /alloy|wheel|rim|tire/i, Icon: Wheel },
   { key: "windows", title: "Windows", examples: ["Power Windows"], match: /window/i, Icon: Window },
   { key: "locking", title: "Locking", examples: ["Central Locking", "Engine Immobilizer"], match: /lock|immobili/i, Icon: Lock },
   { key: "lighting", title: "Lighting", examples: ["LED DRLs", "Fog Lamps", "LED Headlamps"], match: /lamp|light|drl|fog|headl/i, Icon: Light },

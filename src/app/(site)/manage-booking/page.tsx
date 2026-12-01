@@ -4,7 +4,7 @@ import ManageBooking from "@/components/site/ManageBooking";
 
 export const metadata: Metadata = {
   title: "Manage Your Booking",
-  description: "Request a cancellation or reschedule your workshop appointment using your booking reference. Changes are confirmed by our team.",
+  description: "Request a cancellation or reschedule your service appointment using your booking reference. Changes are confirmed by our team.",
   alternates: { canonical: "/manage-booking" },
   robots: { index: false, follow: true },
 };
@@ -15,7 +15,7 @@ export default function ManageBookingPage({ searchParams }: { searchParams: { co
   return (
     <>
       <PageHero
-        eyebrow="Workshop"
+        eyebrow="Service Center"
         title="Manage Your Booking"
         subtitle="Request a cancellation or move your appointment in a few taps, our team confirms every change by email."
       />

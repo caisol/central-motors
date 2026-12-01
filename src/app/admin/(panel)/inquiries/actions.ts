@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireRole } from "@/server/auth";
+import { requireRole, isReadOnly, readOnlyResult } from "@/server/auth";
 import { rolesFor } from "@/server/rbac";
 import { writeAudit } from "@/server/audit";
 import { setInquiryStatus, replyToInquiry } from "@/server/services/leadService";
@@ -11,6 +11,7 @@ import type { SubmissionStatus } from "@prisma/client";
 
 export async function setStatus(id: string, status: SubmissionStatus): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("inquiry.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     await setInquiryStatus(id, status, session.sub);
     await writeAudit({ userId: session.sub, action: "inquiry.status", entity: `Submission:${id}`, meta: { status } });
@@ -24,6 +25,7 @@ export async function setStatus(id: string, status: SubmissionStatus): Promise<A
 
 export async function reply(id: string, message: string, subject?: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("inquiry.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   if (!message.trim()) return { ok: false, error: "Reply message is empty." };
   try {
     await replyToInquiry(id, session.sub, message.trim(), subject);

@@ -1,6 +1,6 @@
 import { getSettings, getEmailConfig } from "@/server/services/settingsService";
 import { getSession } from "@/server/auth";
-import { can } from "@/server/rbac";
+import { can, canPreview } from "@/server/rbac";
 import SettingsClient from "./SettingsClient";
 
 export default async function SettingsPage() {
@@ -19,7 +19,7 @@ export default async function SettingsPage() {
         notifyTo: email.notifyTo,
       }}
       hasPassword={Boolean(email.pass)}
-      canManage={session ? can(session.role, "settings.manage") : false}
+      canManage={session ? canPreview(session.role, "settings.manage") : false}
     />
   );
 }

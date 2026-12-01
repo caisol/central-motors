@@ -51,19 +51,19 @@ const CATEGORIES = [
   {
     title: "Safety",
     Icon: ShieldIcon,
-    accent: "text-suzuki-red bg-suzuki-red/10",
+    accent: "text-brand-primary bg-brand-primary/10",
     match: /airbag|air bag|abs|ebd|hill|brake|sensor|camera|immobili|alarm|security|iso ?fix/i,
   },
   {
     title: "Comfort & Convenience",
     Icon: SteeringIcon,
-    accent: "text-suzuki-blue bg-suzuki-blue/10",
+    accent: "text-brand-blue bg-brand-blue/10",
     match: /steering|air cond|climate|vent|keyless|push start|cruise|charger|power window|central lock|wiper|defogger|armrest/i,
   },
   {
     title: "Technology",
     Icon: ScreenIcon,
-    accent: "text-suzuki-dark bg-suzuki-dark/[.08]",
+    accent: "text-brand-dark bg-brand-dark/[.08]",
     match: /carplay|android|infotainment|bluetooth|display|screen|speaker|mp3|usb|navigation|meter/i,
   },
   {
@@ -93,7 +93,7 @@ export default function FeatureHighlights({ features }: { features: string[] }) 
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map(({ title, Icon, accent, items }) => (
         <div key={title} className="group relative h-full overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-          <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-suzuki-red to-suzuki-red-dk transition-transform duration-300 group-hover:scale-x-100" />
+          <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brand-primary to-brand-primary-dk transition-transform duration-300 group-hover:scale-x-100" />
           <div className="flex items-center gap-3">
             <span className={cn("grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110", accent)}>
               <Icon className="h-5 w-5" />

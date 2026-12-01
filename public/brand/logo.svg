@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="64" viewBox="0 0 360 64" role="img" aria-label="Your Logo (placeholder)">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#111827"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">YL</text>
+  <text x="78" y="30" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" letter-spacing="1" fill="#111827">YOUR LOGO</text>
+  <text x="78" y="52" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2" fill="#64748B">DEALERSHIP NAME</text>
+</svg>

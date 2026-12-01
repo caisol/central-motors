@@ -4,8 +4,8 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const db = new PrismaClient();
-const QA_EMAIL = "qa-scroll@scm.com.pk";
-const TAG = "@scroll.test";
+const QA_EMAIL = "qa-scroll@example.com";
+const TAG = "@scroll.example.com";
 
 test.beforeAll(async () => {
   await db.user.upsert({
@@ -20,9 +20,9 @@ test.beforeAll(async () => {
         kind: i % 3 === 0 ? "contact" : "inquiry",
         name: `Scroll User ${i}`,
         email: `s${i}${TAG}`,
-        phone: `0300${i}`,
+        phone: `(212) 555-01${String(i).padStart(2, "0")}`,
         message: `m${i}`,
-        productSlug: i % 2 ? "wagon-r" : "swift",
+        productSlug: i % 2 ? "bmw-x5" : "bmw-x3",
         status: "NEW",
         payload: {},
       },

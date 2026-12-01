@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireRole } from "@/server/auth";
+import { requireRole, isReadOnly, readOnlyResult } from "@/server/auth";
 import { rolesFor } from "@/server/rbac";
 import { writeAudit } from "@/server/audit";
 import { ServiceError } from "@/server/services/categoryService";
@@ -30,6 +30,7 @@ function revalidate() {
 
 export async function confirm(id: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("inquiry.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     const appt = await confirmAppointment(id, session.sub);
     await writeAudit({ userId: session.sub, action: "appointment.confirm", entity: `Appointment:${appt.code}` });
@@ -48,6 +49,7 @@ export async function confirm(id: string): Promise<ActionResult> {
 
 export async function cancel(id: string, reason?: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("inquiry.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     const appt = await cancelAppointment(id, reason);
     await writeAudit({ userId: session.sub, action: "appointment.cancel", entity: `Appointment:${appt.code}`, meta: { reason } });
@@ -67,6 +69,7 @@ export async function cancel(id: string, reason?: string): Promise<ActionResult>
 /** Approve a customer's online cancellation request → booking becomes CANCELLED. */
 export async function approveCancel(id: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("inquiry.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     const appt = await approveCancellation(id);
     await writeAudit({ userId: session.sub, action: "appointment.cancel_approve", entity: `Appointment:${appt.code}` });
@@ -86,6 +89,7 @@ export async function approveCancel(id: string): Promise<ActionResult> {
 /** Decline the request → booking returns to the pending queue, customer is told. */
 export async function declineCancel(id: string, note?: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("inquiry.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     const appt = await declineCancellation(id);
     await writeAudit({ userId: session.sub, action: "appointment.cancel_decline", entity: `Appointment:${appt.code}`, meta: { note } });
@@ -104,6 +108,7 @@ export async function declineCancel(id: string, note?: string): Promise<ActionRe
 
 export async function complete(id: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("inquiry.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     const appt = await completeAppointment(id);
     await writeAudit({ userId: session.sub, action: "appointment.complete", entity: `Appointment:${appt.code}` });
@@ -117,6 +122,7 @@ export async function complete(id: string): Promise<ActionResult> {
 
 export async function noShow(id: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("inquiry.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     const appt = await markNoShow(id);
     await writeAudit({ userId: session.sub, action: "appointment.no_show", entity: `Appointment:${appt.code}` });
@@ -132,6 +138,7 @@ export async function noShow(id: string): Promise<ActionResult> {
 
 export async function saveScheduleAction(input: unknown): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("settings.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   const parsed = scheduleSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
   await saveSchedule(parsed.data);
@@ -142,6 +149,7 @@ export async function saveScheduleAction(input: unknown): Promise<ActionResult> 
 
 export async function saveConfigAction(input: unknown): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("settings.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   const parsed = bookingConfigSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
   await updateBookingConfig(parsed.data);
@@ -152,6 +160,7 @@ export async function saveConfigAction(input: unknown): Promise<ActionResult> {
 
 export async function addBlackoutAction(input: unknown): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("settings.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   const parsed = blackoutSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
   await addBlackout(parsed.data.date, parsed.data.reason || undefined);
@@ -162,6 +171,7 @@ export async function addBlackoutAction(input: unknown): Promise<ActionResult> {
 
 export async function removeBlackoutAction(id: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("settings.manage"));
+  if (isReadOnly(session)) return readOnlyResult();
   await removeBlackout(id);
   await writeAudit({ userId: session.sub, action: "appointment.blackout_remove", entity: `BlackoutDate:${id}` });
   revalidate();

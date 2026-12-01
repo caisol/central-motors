@@ -3,7 +3,7 @@ import { settingsRepo } from "../repositories/settings.repo";
 import { encryptSecret, decryptSecret } from "../crypto";
 
 export type EmailConfig = {
-  provider: string; // titan | gmail | custom
+  provider: string; // custom | gmail
   host: string;
   port: number;
   secure: boolean;
@@ -36,7 +36,20 @@ export async function updateSettings(map: Record<string, string>): Promise<void>
   await settingsRepo.setMany(map);
 }
 
-/** Email/SMTP config with the password decrypted. Falls back to env when unset. */
+/** True for the local Mailpit catcher (or any SMTP server on this machine). */
+export function isLocalMailHost(host: string): boolean {
+  return ["127.0.0.1", "localhost", "::1"].includes(host.trim().toLowerCase());
+}
+
+/** Enough config to send: a host, plus credentials unless it is the local catcher (no auth). */
+export function isEmailConfigured(cfg: EmailConfig): boolean {
+  if (!cfg.host) return false;
+  return isLocalMailHost(cfg.host) || Boolean(cfg.user && cfg.pass);
+}
+
+/** Email/SMTP config with the password decrypted. Falls back to env, then to the
+ *  local Mailpit catcher (127.0.0.1:1026, no TLS, no auth), so a fresh install
+ *  can never send real email. */
 export async function getEmailConfig(): Promise<EmailConfig> {
   const s = await settingsRepo.all();
   let pass = "";
@@ -50,15 +63,15 @@ export async function getEmailConfig(): Promise<EmailConfig> {
     pass = process.env.SMTP_PASS; // legacy env fallback so mail keeps working pre-config
   }
   return {
-    provider: s.smtpProvider || "titan",
-    host: s.smtpHost || process.env.SMTP_HOST || "smtp.titan.email",
-    port: Number(s.smtpPort || process.env.SMTP_PORT || 465),
-    secure: (s.smtpSecure ?? "true") === "true",
+    provider: s.smtpProvider || "custom",
+    host: s.smtpHost || process.env.SMTP_HOST || "127.0.0.1",
+    port: Number(s.smtpPort || process.env.SMTP_PORT || 1026),
+    secure: (s.smtpSecure ?? process.env.SMTP_SECURE ?? "false") === "true",
     user: s.smtpUser || process.env.SMTP_USER || "",
     pass,
-    fromName: s.fromName || "Suzuki Central Motors",
-    fromEmail: s.fromEmail || s.smtpUser || process.env.SMTP_USER || "",
-    notifyTo: s.notifyTo || process.env.MAIL_TO || s.smtpUser || "",
+    fromName: s.fromName || "[Dealership Name]",
+    fromEmail: s.fromEmail || process.env.MAIL_FROM || s.smtpUser || process.env.SMTP_USER || "no-reply@example.com",
+    notifyTo: s.notifyTo || process.env.MAIL_TO || s.smtpUser || "info@example.com",
   };
 }
 

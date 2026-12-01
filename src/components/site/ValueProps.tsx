@@ -40,8 +40,8 @@ export default function ValueProps({ items }: { items: ValueProp[] }) {
                 className={cn(
                   "group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-5 text-left",
                   isActive
-                    ? "z-10 border-suzuki-red/25 shadow-lift ring-1 ring-suzuki-red/15 sm:col-span-2 sm:row-span-2"
-                    : "border-line shadow-card hover:border-suzuki-dark/15 hover:shadow-lift",
+                    ? "z-10 border-brand-primary/25 shadow-lift ring-1 ring-brand-primary/15 sm:col-span-2 sm:row-span-2"
+                    : "border-line shadow-card hover:border-brand-dark/15 hover:shadow-lift",
                 )}
               >
                 {/* top accent bar */}
@@ -49,7 +49,7 @@ export default function ValueProps({ items }: { items: ValueProp[] }) {
                   aria-hidden
                   layout
                   className={cn(
-                    "absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-suzuki-red to-suzuki-red-dk transition-transform duration-300",
+                    "absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-brand-primary to-brand-primary-dk transition-transform duration-300",
                     isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                   )}
                 />
@@ -60,8 +60,8 @@ export default function ValueProps({ items }: { items: ValueProp[] }) {
                     className={cn(
                       "relative grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl transition-colors duration-500",
                       isActive
-                        ? "bg-gradient-to-br from-suzuki-red to-suzuki-red-dk text-white shadow-cta"
-                        : "bg-suzuki-dark/[0.06] text-suzuki-dark group-hover:bg-suzuki-dark/10",
+                        ? "bg-gradient-to-br from-brand-primary to-brand-primary-dk text-white shadow-cta"
+                        : "bg-brand-dark/[0.06] text-brand-dark group-hover:bg-brand-dark/10",
                     )}
                   >
                     <Icon className="h-6 w-6" />
@@ -72,8 +72,8 @@ export default function ValueProps({ items }: { items: ValueProp[] }) {
                     className={cn(
                       "grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[17px] leading-none transition-all duration-300",
                       isActive
-                        ? "rotate-45 border-suzuki-red bg-suzuki-red text-white"
-                        : "border-line text-ink-faint group-hover:border-suzuki-dark/30 group-hover:text-suzuki-dark",
+                        ? "rotate-45 border-brand-primary bg-brand-primary text-white"
+                        : "border-line text-ink-faint group-hover:border-brand-dark/30 group-hover:text-brand-dark",
                     )}
                   >
                     <span aria-hidden className="-mt-px">+</span>
@@ -84,7 +84,7 @@ export default function ValueProps({ items }: { items: ValueProp[] }) {
                   layout="position"
                   className={cn(
                     "mt-4 font-display text-[17px] font-bold transition-colors duration-200",
-                    isActive ? "text-suzuki-red" : "text-ink group-hover:text-suzuki-dark",
+                    isActive ? "text-brand-primary" : "text-ink group-hover:text-brand-dark",
                   )}
                 >
                   {v.title}
@@ -115,7 +115,7 @@ export default function ValueProps({ items }: { items: ValueProp[] }) {
                             transition={{ duration: 0.35, ease: EASE, delay: 0.12 + pi * 0.06 }}
                             className="flex items-start gap-2 rounded-lg bg-paper px-3 py-2"
                           >
-                            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-suzuki-red/10 text-suzuki-red">
+                            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-primary/10 text-brand-primary">
                               <CheckIcon className="h-2.5 w-2.5" />
                             </span>
                             <span className="text-[12.5px] font-medium leading-snug text-ink-soft">{p}</span>

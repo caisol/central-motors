@@ -46,10 +46,10 @@ export default function ResetPasswordForm() {
   if (!token) {
     return (
       <div className="space-y-4">
-        <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">
+        <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">
           This reset link is missing its token. Please request a new link.
         </div>
-        <Link href="/admin/forgot-password" className="inline-block text-sm font-semibold text-suzuki-blue">Request a new link</Link>
+        <Link href="/admin/forgot-password" className="inline-block text-sm font-semibold text-brand-blue">Request a new link</Link>
       </div>
     );
   }
@@ -65,7 +65,7 @@ export default function ResetPasswordForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">{error}</div>
+        <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">{error}</div>
       )}
       <div>
         <label className="flabel" htmlFor="password">New password</label>
@@ -75,7 +75,7 @@ export default function ResetPasswordForm() {
         <label className="flabel" htmlFor="confirm">Confirm password</label>
         <input id="confirm" type="password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} className="field" autoComplete="new-password" />
       </div>
-      <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-suzuki-red py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk disabled:opacity-60">
+      <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-brand-primary py-3.5 text-sm font-bold text-white shadow-cta transition hover:bg-brand-primary-dk disabled:opacity-60">
         {loading && <Spinner />}
         {loading ? "Updating…" : "Set new password"}
       </button>

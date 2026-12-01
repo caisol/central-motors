@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getProducts, getCategories, getNews, getJobs } from "@/data/db";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://centralmotors.com.pk";
+const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The DB (Neon) auto-suspends and can be unreachable during a build.
@@ -17,9 +17,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const staticRoutes = [
-    "", "/products", "/about", "/management", "/media-center", "/services",
-    "/customer-care", "/genuine-parts", "/careers", "/contact", "/online-inquiry", "/service-appointment",
+    "", "/products", "/about", "/management", "/media-center", "/news", "/services",
+    "/customer-care", "/parts", "/financing", "/careers", "/contact", "/online-inquiry", "/service-appointment",
     "/after-sales/mechanical-workshop", "/after-sales/paint-body-shop", "/after-sales/extended-warranty",
+    "/privacy", "/terms", "/accessibility",
   ].map((p) => ({ url: `${base}${p}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 }));
 
   // Car pages are the highest-value targets, crawl them often and rank them high.

@@ -7,7 +7,7 @@ import path from "path";
 const db = new PrismaClient();
 const FIXTURE = path.join(__dirname, "fixture.png");
 const STAMP = Date.now();
-const QA_EMAIL = "qa-admin@scm.com.pk";
+const QA_EMAIL = "qa-admin@example.com";
 
 test.beforeAll(async () => {
   await db.user.upsert({
@@ -62,16 +62,16 @@ test("create a news post with image upload, and it appears on the public site", 
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
 });
 
-test("create a product with variant + image upload, and it appears in the list", async ({ page }) => {
+test("create a product with trim + image upload, and it appears in the list", async ({ page }) => {
   const name = `E2E Model ${STAMP}`;
   await login(page);
   await page.goto("/admin/products/new");
 
   await page.getByText("Model name", { exact: true }).locator("xpath=following-sibling::input").fill(name);
 
-  // Variant name + price.
-  await page.getByPlaceholder("Variant (e.g. GLX)").first().fill("Base");
-  await page.getByPlaceholder("Price (PKR)").first().fill("1500000");
+  // Trim name + price.
+  await page.getByPlaceholder("Trim (e.g. xDrive30i)").first().fill("Base");
+  await page.getByPlaceholder("Price (USD)").first().fill("48250");
 
   // Image upload.
   await page.locator('input[type="file"]').first().setInputFiles(FIXTURE);

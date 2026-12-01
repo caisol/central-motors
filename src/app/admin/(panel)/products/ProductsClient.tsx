@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PageHeader, LinkButton, StatusPill, EmptyState, Spinner } from "@/components/admin/ui";
 import { PlusIcon, EditIcon, TrashIcon, SearchIcon } from "@/components/admin/icons";
-import { formatPKR } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import { removeProduct, reorderProduct } from "./actions";
 
 type Row = {
@@ -93,7 +93,7 @@ export default function ProductsClient({
 
   return (
     <>
-      <PageHeader title="Products" subtitle="Manage all Suzuki vehicles">
+      <PageHeader title="Products" subtitle="Manage all vehicles">
         {canEdit && (
           <LinkButton href="/admin/products/new">
             <PlusIcon className="h-4 w-4" /> Add Product
@@ -106,7 +106,7 @@ export default function ProductsClient({
         <select
           value={categoryId}
           onChange={(e) => navigate({ category: e.target.value, page: 1 })}
-          className="h-11 rounded-[10px] border border-line bg-white px-4 text-sm font-semibold text-ink outline-none focus:border-suzuki-accent"
+          className="h-11 rounded-[10px] border border-line bg-white px-4 text-sm font-semibold text-ink outline-none focus:border-brand-accent"
         >
           <option value="">All Categories</option>
           {categories.map((c) => (
@@ -126,7 +126,7 @@ export default function ProductsClient({
             name="q"
             defaultValue={search}
             placeholder="Search model…"
-            className="h-11 w-full rounded-[10px] border border-line bg-white pl-12 pr-4 text-sm outline-none focus:border-suzuki-accent"
+            className="h-11 w-full rounded-[10px] border border-line bg-white pl-12 pr-4 text-sm outline-none focus:border-brand-accent"
           />
         </form>
       </div>
@@ -142,7 +142,7 @@ export default function ProductsClient({
                 <th className="px-6 py-4">Image</th>
                 <th className="px-6 py-4">Model</th>
                 <th className="hidden px-6 py-4 md:table-cell">Category</th>
-                <th className="px-6 py-4">Price in PKR</th>
+                <th className="px-6 py-4">Price (USD)</th>
                 <th className="px-6 py-4">Status</th>
                 <th className="px-6 py-4 text-right">Actions</th>
               </tr>
@@ -153,7 +153,7 @@ export default function ProductsClient({
                 const isFirst = page === 1 && idx === 0;
                 const isLast = page === pages && idx === rows.length - 1;
                 const arrowCls =
-                  "grid h-6 w-7 place-items-center rounded-md border border-line bg-white text-ink-muted transition hover:border-suzuki-blue hover:text-suzuki-blue disabled:pointer-events-none disabled:opacity-30";
+                  "grid h-6 w-7 place-items-center rounded-md border border-line bg-white text-ink-muted transition hover:border-brand-blue hover:text-brand-blue disabled:pointer-events-none disabled:opacity-30";
                 return (
                   <tr key={r.id} className="hover:bg-paper/60">
                     {canReorder && (
@@ -179,17 +179,17 @@ export default function ProductsClient({
                     </td>
                     <td className="px-6 py-3 font-bold text-ink">{r.name}</td>
                     <td className="hidden px-6 py-3 text-sm text-ink-muted md:table-cell">{r.categoryName}</td>
-                    <td className="px-6 py-3 text-sm font-semibold text-ink">{formatPKR(r.startPrice)}</td>
+                    <td className="px-6 py-3 text-sm font-semibold text-ink">{formatPrice(r.startPrice)}</td>
                     <td className="px-6 py-3"><StatusPill tone={s.tone}>{s.label}</StatusPill></td>
                     <td className="px-6 py-3">
                       <div className="flex items-center justify-end gap-3">
                         {canEdit && (
-                          <Link href={`/admin/products/${r.id}`} className="text-suzuki-blue hover:text-suzuki-dark" aria-label="Edit">
+                          <Link href={`/admin/products/${r.id}`} className="text-brand-blue hover:text-brand-dark" aria-label="Edit">
                             <EditIcon className="h-5 w-5" />
                           </Link>
                         )}
                         {canDelete && (
-                          <button onClick={() => onDelete(r)} disabled={pending} className="text-suzuki-red hover:text-suzuki-red-dk disabled:opacity-50" aria-label="Delete">
+                          <button onClick={() => onDelete(r)} disabled={pending} className="text-brand-primary hover:text-brand-primary-dk disabled:opacity-50" aria-label="Delete">
                             {deletingId === r.id ? <Spinner className="h-5 w-5" /> : <TrashIcon className="h-5 w-5" />}
                           </button>
                         )}
@@ -220,7 +220,7 @@ export default function ProductsClient({
                 key={p}
                 onClick={() => navigate({ page: p })}
                 className={`rounded-lg border px-3 py-1.5 font-semibold ${
-                  p === page ? "border-suzuki-red bg-suzuki-red text-white" : "border-line bg-white text-ink"
+                  p === page ? "border-brand-primary bg-brand-primary text-white" : "border-line bg-white text-ink"
                 }`}
               >
                 {p}

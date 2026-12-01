@@ -2,25 +2,27 @@
 
 import { useMemo, useState } from "react";
 import ProductCard from "./ProductCard";
-import { cn, formatPKR } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import type { Product } from "@/data";
 
 type Sort = "featured" | "low" | "high";
 
-export default function ProductsBrowser({ products, types }: { products: Product[]; types: string[] }) {
+/** Filter by brand (category). Cars with no confirmed price (0) sort last in both directions. */
+export default function ProductsBrowser({ products, brands }: { products: Product[]; brands: { slug: string; name: string }[] }) {
   const [type, setType] = useState<string>("all");
   const [sort, setSort] = useState<Sort>("featured");
 
-  const count = (t: string) => (t === "all" ? products.length : products.filter((p) => p.tag === t).length);
+  const count = (t: string) => (t === "all" ? products.length : products.filter((p) => p.category === t).length);
 
   const filtered = useMemo(() => {
-    let list = type === "all" ? products : products.filter((p) => p.tag === type);
-    if (sort === "low") list = [...list].sort((a, b) => a.startPrice - b.startPrice);
+    let list = type === "all" ? products : products.filter((p) => p.category === type);
+    const lowKey = (p: Product) => (p.startPrice > 0 ? p.startPrice : Number.POSITIVE_INFINITY);
+    if (sort === "low") list = [...list].sort((a, b) => lowKey(a) - lowKey(b));
     else if (sort === "high") list = [...list].sort((a, b) => b.startPrice - a.startPrice);
     return list;
   }, [type, sort, products]);
 
-  const typeOptions = [{ key: "all", label: "All models" }, ...types.map((t) => ({ key: t, label: t }))];
+  const typeOptions = [{ key: "all", label: "All models" }, ...brands.filter((b) => count(b.slug) > 0).map((b) => ({ key: b.slug, label: b.name }))];
   const sortOptions: { key: Sort; label: string }[] = [
     { key: "featured", label: "Featured" },
     { key: "low", label: "Price: low to high" },
@@ -34,7 +36,7 @@ export default function ProductsBrowser({ products, types }: { products: Product
         <div className="lg:sticky lg:top-[88px]">
           <div className="card p-5">
             <div className="eyebrow">Filter</div>
-            <h2 className="mt-1.5 font-display text-lg font-extrabold text-ink">Body type</h2>
+            <h2 className="mt-1.5 font-display text-lg font-extrabold text-ink">Brand</h2>
             <div className="mt-3 flex flex-col gap-2">
               {typeOptions.map((o) => (
                 <button
@@ -43,7 +45,7 @@ export default function ProductsBrowser({ products, types }: { products: Product
                   aria-pressed={type === o.key}
                   className={cn(
                     "flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-sm font-semibold transition",
-                    type === o.key ? "border-suzuki-dark bg-suzuki-dark text-white" : "border-line bg-white text-ink-soft hover:border-suzuki-blue hover:text-suzuki-blue"
+                    type === o.key ? "border-brand-dark bg-brand-dark text-white" : "border-line bg-white text-ink-soft hover:border-brand-blue hover:text-brand-blue"
                   )}
                 >
                   <span>{o.label}</span>
@@ -61,7 +63,7 @@ export default function ProductsBrowser({ products, types }: { products: Product
                   aria-pressed={sort === s.key}
                   className={cn(
                     "rounded-lg border px-3.5 py-2.5 text-left text-sm font-semibold transition",
-                    sort === s.key ? "border-suzuki-blue bg-[#EAF1FB] text-suzuki-blue" : "border-line bg-white text-ink-soft hover:border-suzuki-blue"
+                    sort === s.key ? "border-brand-blue bg-brand-accent/10 text-brand-blue" : "border-line bg-white text-ink-soft hover:border-brand-blue"
                   )}
                 >
                   {s.label}
@@ -70,7 +72,7 @@ export default function ProductsBrowser({ products, types }: { products: Product
             </div>
 
             <div className="mt-5 rounded-lg bg-paper p-3 text-center text-xs text-ink-muted">
-              From <span className="font-bold text-suzuki-dark">{formatPKR(Math.min(...products.map((p) => p.startPrice)))}</span>
+              From <span className="font-bold text-brand-dark">{formatPrice(Math.min(...products.map((p) => p.startPrice)))}</span>
             </div>
           </div>
         </div>

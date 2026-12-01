@@ -5,7 +5,7 @@ export default function MarkCard({
   mark,
   title,
   body,
-  markBg = "bg-suzuki-dark",
+  markBg = "bg-brand-dark",
 }: {
   mark: string;
   title: string;

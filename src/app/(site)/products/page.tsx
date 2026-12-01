@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/site/PageHero";
 import ProductsBrowser from "@/components/site/ProductsBrowser";
-import { getProducts, getBodyTypes } from "@/data/db";
+import { getProducts, getCategories } from "@/data/db";
 
 export const metadata: Metadata = {
-  title: "Suzuki Car Prices in Pakistan, All New Models",
+  title: "New Luxury Vehicles: BMW, Mercedes-Benz, Audi & Lexus",
   description:
-    "Compare all new Suzuki car prices in Pakistan: Fronx, Swift, Cultus, Alto and Every. Official variants, specs and starting prices at Central Motors, authorised Suzuki dealer in Rawalpindi.",
-  keywords: ["Suzuki car prices Pakistan", "new Suzuki models", "Suzuki Fronx price", "Suzuki Swift price", "Suzuki Alto price", "Suzuki Cultus price"],
+    "Browse popular new BMW, Mercedes-Benz, Audi and Lexus models. Compare trims, MSRP, specs and colors, then book a test drive online.",
+  keywords: ["new BMW", "new Mercedes-Benz", "new Audi", "new Lexus", "luxury car dealer", "MSRP", "test drive"],
   alternates: { canonical: "/products" },
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function ProductsPage() {
-  const [products, types] = await Promise.all([getProducts(), getBodyTypes()]);
+  const [products, brands] = await Promise.all([getProducts(), getCategories()]);
   return (
     <>
       <PageHero
         eyebrow="Our lineup"
-        title="All Suzuki models"
-        subtitle="The current Suzuki passenger lineup. Prices shown are starting figures."
+        title="All models"
+        subtitle="Popular new models from BMW, Mercedes-Benz, Audi and Lexus. Prices shown are starting MSRP."
       />
       <div className="pt-10">
-        <ProductsBrowser products={products} types={types} />
+        <ProductsBrowser products={products} brands={brands} />
       </div>
     </>
   );

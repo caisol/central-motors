@@ -1,145 +1,139 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/site/PageHero";
+import { LegalBlock, LegalNotice, LegalContact } from "@/components/site/Legal";
 import { getSettings } from "@/data/db";
-import { telHref } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description:
-    "How Suzuki Central Motors collects, uses, and protects the personal information you submit through our website forms.",
+  description: "How [Dealership Name] collects, uses, shares and protects personal information, and the privacy rights available to you.",
   alternates: { canonical: "/privacy" },
 };
-
-const UPDATED = "26 June 2026";
 
 export const dynamic = "force-dynamic";
 
 export default async function PrivacyPage() {
   const settings = await getSettings();
+  const name = settings.siteName;
   return (
     <>
-      <PageHero
-        eyebrow="Your data, protected"
-        title="Privacy Policy"
-        subtitle="How we collect, use, and safeguard the information you share with us."
-      />
+      <PageHero eyebrow="Your data" title="Privacy Policy" subtitle="How we collect, use, share and protect your personal information." />
       <section className="container-site py-[50px] pb-20">
         <div className="mx-auto max-w-[820px]">
-          <p className="text-sm text-ink-muted">Last updated: {UPDATED}</p>
+          <LegalNotice />
+          <p className="mt-6 text-sm text-ink-muted">Last updated: [MM/DD/YYYY]</p>
 
-          <Block title="1. Who we are">
+          <LegalBlock title="1. Who we are">
             <p>
-              {settings.siteName} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is an authorised 7S Suzuki
-              dealership in Rawalpindi, Pakistan. We are responsible for the personal information
-              you provide through this website. Our address is {settings.address}.
+              {name} (&ldquo;we,&rdquo; &ldquo;us&rdquo;) is a motor vehicle dealership located at {settings.address}. This
+              policy explains how we handle personal information collected through this website, by phone, text, email and
+              chat, and at the dealership.
             </p>
-          </Block>
+          </LegalBlock>
 
-          <Block title="2. Information we collect">
-            <p>We only collect what you choose to send us through our forms:</p>
-            <ul className="ml-5 mt-2 list-disc space-y-1.5">
-              <li><strong>Contact form:</strong> your name, email, phone number, preferred contact method, and your message.</li>
-              <li><strong>Online inquiry form:</strong> the model you&apos;re interested in, your name, phone, email, address, and, if you provide them, your CNIC and NTN for booking and invoicing purposes.</li>
-            </ul>
-            <p className="mt-3">
-              Providing your CNIC and NTN is optional. We ask for them only because they may be
-              required to formalise a vehicle booking or tax invoice. Please do not submit them
-              unless you intend to proceed with a purchase.
-            </p>
-          </Block>
-
-          <Block title="3. How we use your information">
+          <LegalBlock title="2. Information we collect">
             <ul className="ml-5 list-disc space-y-1.5">
-              <li>To respond to your message or sales inquiry.</li>
-              <li>To prepare quotations, bookings, service appointments, and invoices you request.</li>
-              <li>To contact you about the specific request you submitted.</li>
+              <li><strong>Contact details:</strong> name, email address, phone number, ZIP code and preferred contact method.</li>
+              <li><strong>Vehicle information:</strong> vehicles of interest, trade-in details (year, make, model, mileage, VIN) and service history.</li>
+              <li><strong>Financing information:</strong> details you provide on a credit application, collected only through a secure application.</li>
+              <li><strong>Device and usage data:</strong> IP address, browser type, pages viewed and cookie identifiers.</li>
+              <li><strong>Communications:</strong> messages, call recordings where permitted by law, and text messages.</li>
             </ul>
-            <p className="mt-3">
-              We do <strong>not</strong> sell your data, and we do not add you to marketing lists
-              from these forms without your consent.
-            </p>
-          </Block>
+          </LegalBlock>
 
-          <Block title="4. Legal basis">
+          <LegalBlock title="3. How we collect it">
             <p>
-              We process your information on the basis of your consent (given when you submit a
-              form) and our legitimate interest in responding to enquiries and fulfilling the
-              sales or service you ask for.
+              Directly from you through forms, calls, texts, chat and visits; automatically through cookies and analytics tools;
+              and from third parties such as manufacturers, lenders and lead providers. [Placeholder text: list your actual sources.]
             </p>
-          </Block>
+          </LegalBlock>
 
-          <Block title="5. Who we share it with">
+          <LegalBlock title="4. How we use it">
+            <ul className="ml-5 list-disc space-y-1.5">
+              <li>To respond to your requests and provide quotes, test drives and service appointments.</li>
+              <li>To process vehicle sales, leases, trade-ins, financing and warranty work.</li>
+              <li>To send marketing you have agreed to receive (see Marketing choices below).</li>
+              <li>To prevent fraud, secure our systems and comply with legal obligations.</li>
+            </ul>
+          </LegalBlock>
+
+          <LegalBlock title="5. How we share it">
             <p>
-              Your submission is delivered to our internal sales and service staff and to
-              Pak Suzuki Motor Company where required to process a booking, warranty, or service
-              claim. We use a reputable email provider to deliver these notifications. We never
-              share your information with unrelated third parties for their own marketing.
+              We share personal information with vehicle manufacturers and their finance arms, lenders, service providers who help
+              us run our business (such as email, hosting and CRM vendors), and government agencies where required by law.
+              [Placeholder text: state accurately whether you sell or share personal information, including for cross-context
+              behavioral advertising.]
             </p>
-          </Block>
+          </LegalBlock>
 
-          <Block title="6. How long we keep it">
+          <LegalBlock title="6. Cookies and tracking">
             <p>
-              We retain enquiry and booking information only as long as needed to serve you and to
-              meet legal, tax, and warranty record-keeping obligations, after which it is securely
-              deleted.
+              We use cookies that are necessary for the site to work and may use analytics and advertising cookies.
+              [Placeholder text: list the cookie types and tools you use.] You can control cookies in your browser settings, and
+              we honor Global Privacy Control (GPC) signals as an opt-out of sale or sharing where required.
             </p>
-          </Block>
+          </LegalBlock>
 
-          <Block title="7. How we protect it">
-            <p>
-              Form submissions are transmitted over encrypted (HTTPS) connections and email is
-              sent over a secure (TLS) channel. Access to your information is limited to staff who
-              need it to assist you.
-            </p>
-          </Block>
+          <LegalBlock title="7. Marketing choices">
+            <ul className="ml-5 list-disc space-y-1.5">
+              <li><strong>Email:</strong> every marketing email includes an unsubscribe link. We honor opt-out requests promptly, within the time required by the CAN-SPAM Act.</li>
+              <li><strong>Text messages:</strong> reply STOP to any text to opt out. Consent to receive marketing texts or automated calls is never a condition of purchase.</li>
+              <li><strong>Phone:</strong> ask us to add your number to our internal do-not-call list.</li>
+            </ul>
+          </LegalBlock>
 
-          <Block title="8. Your rights & unsubscribing">
-            <p>
-              You may ask us to access, correct, or delete the personal information you have given
-              us, or to stop contacting you, at any time. Notification recipients can unsubscribe
-              from internal alerts using the link in each email. To exercise any of these rights,
-              contact us using the details below.
-            </p>
-          </Block>
-
-          <Block title="9. Cookies">
-            <p>
-              This website uses only the cookies strictly necessary for it to function. We do not
-              use advertising or cross-site tracking cookies.
-            </p>
-          </Block>
-
-          <Block title="10. Contact us">
-            <p>For any privacy request or question, reach us at:</p>
-            <div className="mt-3 rounded-[14px] border border-line bg-paper p-5 text-[15px]">
-              <div className="font-semibold text-ink">{settings.siteName}</div>
-              <div className="mt-1 text-ink-muted">{settings.address}</div>
-              <div className="mt-2">
-                Email:{" "}
-                <a href={`mailto:${settings.email}`} className="font-semibold text-suzuki-blue">{settings.email}</a>
-              </div>
-              <div className="mt-1">
-                UAN:{" "}
-                <a href={telHref(settings.uan)} className="font-semibold text-suzuki-blue">{settings.uan}</a>
-              </div>
+          <LegalBlock title="8. Your California privacy rights (CCPA/CPRA)" id="ccpa">
+            <p>If you are a California resident, you have the right to:</p>
+            <ul className="ml-5 mt-2 list-disc space-y-1.5">
+              <li>Know what personal information we collect, use, disclose, sell or share, and request a copy of it.</li>
+              <li>Request deletion of personal information we collected from you, subject to legal exceptions.</li>
+              <li>Request correction of inaccurate personal information.</li>
+              <li>Opt out of the sale or sharing of your personal information.</li>
+              <li>Limit the use and disclosure of sensitive personal information.</li>
+              <li>Not be discriminated or retaliated against for exercising these rights.</li>
+            </ul>
+            <div className="mt-4 rounded-[14px] border border-line bg-paper p-5">
+              <h3 className="font-display text-[16px] font-bold text-ink">Do Not Sell or Share My Personal Information</h3>
+              <p className="mt-1.5">
+                To opt out of the sale or sharing of your personal information, email{" "}
+                <a href={`mailto:${settings.email}`} className="font-semibold text-brand-blue">{settings.email}</a> with the subject
+                &ldquo;Do Not Sell or Share,&rdquo; call {settings.phone}, or enable Global Privacy Control in your browser.
+                [Placeholder text: add your opt-out form or link.] We will verify your request before acting on it. An authorized
+                agent may submit a request on your behalf.
+              </p>
             </div>
-          </Block>
+          </LegalBlock>
 
-          <p className="mt-8 text-sm text-ink-muted">
-            We may update this policy from time to time. Material changes will be reflected by the
-            &ldquo;last updated&rdquo; date above.
-          </p>
+          <LegalBlock title="9. Other state privacy rights">
+            <p>
+              Residents of other states with consumer privacy laws may have similar rights to access, correct, delete and opt out,
+              and to appeal a decision we make about a request. [Placeholder text: list the states that apply to your business.]
+              To make a request, use the contact details below.
+            </p>
+          </LegalBlock>
+
+          <LegalBlock title="10. Data security and retention">
+            <p>
+              We use reasonable administrative, technical and physical safeguards to protect personal information. We keep it only as
+              long as needed for the purposes above and to meet legal, tax, financing and warranty record-keeping requirements.
+            </p>
+          </LegalBlock>
+
+          <LegalBlock title="11. Children">
+            <p>
+              This website is not directed to children, and we do not knowingly collect personal information from children.
+              [Placeholder text: have counsel set the age threshold.]
+            </p>
+          </LegalBlock>
+
+          <LegalBlock title="12. Changes and contact">
+            <p>
+              We may update this policy from time to time. Changes take effect when posted, and the &ldquo;Last updated&rdquo; date
+              above will change. For privacy questions or requests, contact us:
+            </p>
+            <LegalContact settings={settings} />
+          </LegalBlock>
         </div>
       </section>
     </>
-  );
-}
-
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="mt-8">
-      <h2 className="font-display text-xl font-extrabold text-ink">{title}</h2>
-      <div className="mt-2.5 space-y-2 text-[15px] leading-relaxed text-ink-muted">{children}</div>
-    </div>
   );
 }

@@ -14,7 +14,7 @@ export default function NewsCover({
   alt: string;
   className?: string;
 }) {
-  if (!src) return <Well alt={alt} glyph="S" gradient className={className} />;
+  if (!src) return <Well alt={alt} glyph="N" gradient className={className} />;
   return (
     <div className={cn("relative overflow-hidden border-b border-[#EEF1F5]", className)}>
       <Image
@@ -25,10 +25,10 @@ export default function NewsCover({
         className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
       />
       {/* blue duotone wash + legibility gradient, keeps every photo on-brand */}
-      <div aria-hidden className="absolute inset-0 bg-suzuki-blue/25 mix-blend-multiply" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-suzuki-dark/55 via-suzuki-dark/5 to-transparent" />
+      <div aria-hidden className="absolute inset-0 bg-brand-blue/25 mix-blend-multiply" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-dark/55 via-brand-dark/5 to-transparent" />
       {/* subtle red accent */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-suzuki-red transition-transform duration-300 group-hover:scale-x-100" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-brand-primary transition-transform duration-300 group-hover:scale-x-100" />
     </div>
   );
 }

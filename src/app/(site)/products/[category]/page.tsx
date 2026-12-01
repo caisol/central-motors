@@ -13,9 +13,9 @@ export async function generateMetadata({ params }: { params: { category: string 
   const c = await getCategoryBySlug(params.category);
   if (!c) return { title: "Category not found" };
   return {
-    title: `Suzuki ${c.name} Price in Pakistan`,
+    title: `New ${c.name} Models: Prices & Specs`,
     description: c.blurb,
-    keywords: [`Suzuki ${c.name}`, `Suzuki ${c.name} price Pakistan`, "Suzuki Rawalpindi", "Suzuki Islamabad"],
+    keywords: [`new ${c.name}`, `${c.name} MSRP`, `${c.name} lease`, `${c.name} dealer`],
     alternates: { canonical: `/products/${c.slug}` },
   };
 }

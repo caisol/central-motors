@@ -9,6 +9,7 @@ const ROLE_LABEL: Record<string, string> = {
   SUPER_ADMIN: "Super Admin",
   ADMIN: "Administrator",
   EDITOR: "Editor",
+  VIEWER: "Demo (read-only)",
 };
 
 export default function Topbar({
@@ -45,7 +46,7 @@ export default function Topbar({
       <div className="ml-auto flex items-center gap-4">
         <div className="relative" ref={ref}>
           <button onClick={() => setMenuOpen((o) => !o)} className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-suzuki-dark text-sm font-bold text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-dark text-sm font-bold text-white">
               {initials(user.name) || "A"}
             </span>
             <span className="hidden text-left leading-tight sm:block">
@@ -63,7 +64,7 @@ export default function Topbar({
               </div>
               <button
                 onClick={signOut}
-                className="w-full px-4 py-3 text-left text-sm font-medium text-suzuki-red hover:bg-paper"
+                className="w-full px-4 py-3 text-left text-sm font-medium text-brand-primary hover:bg-paper"
               >
                 Sign out
               </button>

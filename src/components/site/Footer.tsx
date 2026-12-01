@@ -1,22 +1,31 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Settings } from "@/data";
+import { dealerHours, TRADEMARK_NOTICE } from "@/data/content";
 import { telHref, formatTel } from "@/lib/utils";
-import { t, langClass, type Lang } from "@/lib/i18n";
+import type { BrandLink } from "./Header";
 
-const EXPLORE = [
-  { href: "/products", label: "All Models" },
-  { href: "/product/fronx", label: "Fronx", badge: "New" },
-  { href: "/product/swift", label: "Swift" },
-  { href: "/product/cultus", label: "Cultus" },
-  { href: "/genuine-parts", label: "Genuine Parts" },
+const SERVICE = [
+  { href: "/after-sales/mechanical-workshop", label: "Service Center" },
+  { href: "/after-sales/paint-body-shop", label: "Collision Center" },
+  { href: "/parts", label: "Parts & Accessories" },
+  { href: "/after-sales/extended-warranty", label: "Protection Plans" },
+  { href: "/services", label: "All Services" },
 ];
 const COMPANY = [
   { href: "/about", label: "About Us" },
-  { href: "/management", label: "Management" },
+  { href: "/management", label: "Our Team" },
+  { href: "/news", label: "News" },
   { href: "/media-center", label: "Media Center" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
+];
+const LEGAL = [
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Use" },
+  { href: "/accessibility", label: "Accessibility" },
+  { href: "/privacy#ccpa", label: "Do Not Sell or Share My Personal Information" },
+  { href: "/images/ATTRIBUTION.md", label: "Photo credits" },
 ];
 
 /* Proper social glyphs (stroke/fill = currentColor). */
@@ -44,55 +53,58 @@ const ClockIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-[17px] w-[17px]"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
 );
 
-export default function Footer({ settings, lang = "en" }: { settings: Settings; lang?: Lang }) {
-  const tr = (k: string) => t(lang, k);
-  const lc = langClass(lang);
+export default function Footer({ settings, brands = [] }: { settings: Settings; brands?: BrandLink[] }) {
   const SOCIALS = [
     { Icon: FacebookIcon, name: "Facebook", url: `https://${settings.facebook}` },
     { Icon: InstagramIcon, name: "Instagram", url: `https://${settings.instagram}` },
     { Icon: YouTubeIcon, name: "YouTube", url: `https://${settings.youtube}` },
   ];
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${settings.siteName}, ${settings.address}`)}`;
+  const VEHICLES = [
+    { href: "/products", label: "All Models" },
+    ...brands.map((b) => ({ href: `/products/${b.slug}`, label: b.name })),
+    { href: "/financing", label: "Financing & Leasing" },
+    { href: "/financing#calculator", label: "Payment Calculator" },
+    { href: "/financing#pre-qualify", label: "Get Pre-Qualified" },
+  ];
+  const PHONES = [
+    { label: "Main", value: settings.phone },
+    { label: "Sales", value: settings.uan },
+    { label: "Service", value: settings.servicePhone },
+    { label: "Parts", value: formatTel(settings.tel, settings.telType) },
+  ].filter((p) => p.value);
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-suzuki-darker text-[#C3D2EA]">
+    <footer className="relative mt-auto overflow-hidden bg-brand-darker text-ondark">
       {/* brand accent line */}
-      <div aria-hidden className="h-[3px] bg-gradient-to-r from-suzuki-red via-suzuki-red-dk to-suzuki-dark" />
-      {/* ambience: glows + dot grid + giant watermark */}
-      <div aria-hidden className="pointer-events-none absolute -right-32 -top-40 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(225,22,34,.16),transparent_65%)]" />
-      <div aria-hidden className="pointer-events-none absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(46,123,214,.14),transparent_65%)]" />
+      <div aria-hidden className="h-[3px] bg-gradient-to-r from-brand-primary via-brand-primary-dk to-brand-dark" />
+      {/* ambience: glows + dot grid */}
+      <div aria-hidden className="pointer-events-none absolute -right-32 -top-40 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.06),transparent_65%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:28px_28px]" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-10 select-none overflow-hidden text-center font-display text-[clamp(90px,17vw,240px)] font-black uppercase leading-none tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.05)]"
-      >
-        SUZUKI
-      </div>
 
       {/* CTA strip */}
       <div className="container-site relative border-b border-white/[.08] py-9">
         <div className="flex flex-col items-center justify-between gap-5 text-center lg:flex-row lg:text-left">
           <div>
-            <h2 className={`font-display text-[clamp(21px,2.6vw,28px)] font-extrabold text-white ${lc}`}>{tr("footer.ctaTitle")}</h2>
-            <p className={`mt-1 text-[13.5px] text-[#90A6C9] ${lc}`}>{tr("footer.ctaBody")}</p>
+            <h2 className="font-display text-[clamp(21px,2.6vw,28px)] font-extrabold text-white">Ready when you are.</h2>
+            <p className="mt-1 text-[13.5px] text-ondark-muted">Schedule a test drive or book your next service visit in under a minute.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/online-inquiry" className="inline-flex items-center gap-2 rounded-full bg-suzuki-red px-6 py-3 text-[14px] font-bold text-white shadow-cta transition hover:bg-suzuki-red-dk">
-              <span className={lc}>{tr("footer.bookTestDrive")}</span>
+            <Link href="/online-inquiry" className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-[14px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk">
+              Schedule a test drive →
             </Link>
             <Link href="/service-appointment" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[.06] px-6 py-3 text-[14px] font-bold text-white transition hover:bg-white/[.14]">
-              <span className={lc}>{tr("footer.bookService")}</span>
+              Schedule service
             </Link>
           </div>
         </div>
       </div>
 
       {/* columns */}
-      <div className="container-site relative grid grid-cols-2 gap-8 pt-12 text-center lg:grid-cols-[1.4fr_1fr_1fr_1.35fr] lg:gap-9 lg:text-left">
-        <div className="col-span-2 lg:col-span-1">
-          <Image src="/brand/suzuki-wordmark-white.png" alt={settings.siteName} width={1912} height={556} sizes="200px" className="mx-auto h-11 w-auto lg:mx-0" />
-          <p className="mx-auto mt-4 max-w-[300px] text-[13.5px] leading-relaxed text-[#90A6C9] lg:mx-0 lg:max-w-[280px]">
-            {settings.tagline}. New cars, service, genuine parts and body shop, all under one roof.
+      <div className="container-site relative grid grid-cols-2 gap-8 pt-12 text-center sm:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.4fr] lg:gap-8 lg:text-left">
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+          <Image src="/brand/logo-white.svg" alt={settings.siteName} width={360} height={64} unoptimized className="mx-auto h-11 w-auto lg:mx-0" />
+          <p className="mx-auto mt-4 max-w-[300px] text-[13.5px] leading-relaxed text-ondark-muted lg:mx-0 lg:max-w-[260px]">
+            {settings.tagline}. New vehicles, certified pre-owned, service, parts and collision repair.
           </p>
           <div className="mt-[18px] flex justify-center gap-2.5 lg:justify-start">
             {SOCIALS.map((s) => (
@@ -102,7 +114,7 @@ export default function Footer({ settings, lang = "en" }: { settings: Settings; 
                 aria-label={s.name}
                 target="_blank"
                 rel="noreferrer"
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[.06] text-[#C3D2EA] transition-all duration-300 hover:-translate-y-0.5 hover:border-suzuki-red hover:bg-suzuki-red hover:text-white hover:shadow-cta"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[.06] text-ondark transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-primary hover:bg-brand-primary hover:text-white hover:shadow-cta"
               >
                 <s.Icon />
               </a>
@@ -110,61 +122,77 @@ export default function Footer({ settings, lang = "en" }: { settings: Settings; 
           </div>
         </div>
 
-        <FooterCol title={tr("footer.explore")} titleClass={lc} links={EXPLORE} />
-        <FooterCol title={tr("footer.company")} titleClass={lc} links={COMPANY} />
+        <FooterCol title="New Vehicles" links={VEHICLES} />
+        <FooterCol title="Service & Parts" links={SERVICE} />
+        <FooterCol title="Company" links={COMPANY} />
 
-        <div className="col-span-2 lg:col-span-1">
-          <div className={`font-display text-[13px] font-bold uppercase tracking-[0.06em] text-white ${lc}`}>{tr("footer.visit")}</div>
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+          <div className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-white">Visit us</div>
           <div className="mx-auto mt-4 max-w-[340px] space-y-3.5 lg:mx-0">
             <div className="flex items-start justify-center gap-2.5 text-left lg:justify-start">
-              <span className="mt-0.5 text-suzuki-sky"><PinIcon /></span>
-              <div className="text-[13.5px] leading-relaxed text-[#A9BDDB]">
-                {settings.address}
-                <a href={mapsUrl} target="_blank" rel="noreferrer" className="mt-1 block text-[12.5px] font-bold text-suzuki-sky transition hover:text-white">
-                  <span className={lc}>{tr("footer.directions")}</span>
-                </a>
+              <span className="mt-0.5 text-brand-sky"><PinIcon /></span>
+              <div className="text-[13.5px] leading-relaxed text-ondark-soft">{settings.address}</div>
+            </div>
+            <div className="flex items-start justify-center gap-2.5 text-left lg:justify-start">
+              <span className="mt-0.5 text-brand-sky"><PhoneIcon /></span>
+              <div className="space-y-1">
+                {PHONES.map((p) => (
+                  <a key={p.label} href={telHref(p.value)} className="block text-[13.5px] text-ondark-soft transition hover:text-white">
+                    <span className="inline-block w-[58px] text-ondark-faint">{p.label}</span>
+                    <span className="font-semibold text-white">{p.value}</span>
+                  </a>
+                ))}
               </div>
             </div>
-            <a href={telHref(settings.tel)} className="group flex items-center justify-center gap-2.5 lg:justify-start">
-              <span className="text-suzuki-sky"><PhoneIcon /></span>
-              <span className="text-[14px] font-semibold text-white transition group-hover:text-suzuki-sky">{formatTel(settings.tel, settings.telType)}</span>
-            </a>
             <a href={`mailto:${settings.email}`} className="group flex items-center justify-center gap-2.5 lg:justify-start">
-              <span className="text-suzuki-sky"><MailIcon /></span>
-              <span className="text-[14px] font-semibold text-white transition group-hover:text-suzuki-sky">{settings.email}</span>
+              <span className="text-brand-sky"><MailIcon /></span>
+              <span className="text-[14px] font-semibold text-white transition group-hover:text-brand-sky">{settings.email}</span>
             </a>
-            <div className="flex items-center justify-center gap-2.5 lg:justify-start">
-              <span className="text-suzuki-sky"><ClockIcon /></span>
-              <span className={`text-[13.5px] text-[#A9BDDB] ${lc}`}>{tr("footer.hours")}</span>
+            <div className="flex items-start justify-center gap-2.5 text-left lg:justify-start">
+              <span className="mt-0.5 text-brand-sky"><ClockIcon /></span>
+              <div className="space-y-0.5 text-[13px] leading-relaxed text-ondark-soft">
+                {dealerHours.map((h) => (
+                  <div key={h.dept}><span className="font-semibold text-white">{h.dept}:</span> {h.summary}</div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
+      {/* trademark / demo notice */}
+      <div className="container-site relative mt-12">
+        <p className="rounded-xl border border-white/[.08] bg-white/[.03] px-5 py-4 text-[12px] leading-relaxed text-ondark-faint">{TRADEMARK_NOTICE}</p>
+      </div>
+
       {/* bottom bar */}
-      <div className="container-site relative mt-12 flex flex-col items-center justify-between gap-2.5 border-t border-white/[.08] py-6 text-center text-[12.5px] text-[#6E84A8] sm:flex-row sm:text-left">
-        <div className={lc}>© {new Date().getFullYear()} {settings.siteName}. {tr("footer.rights")}</div>
-        <div className="flex items-center gap-3">
-          <Link href="/privacy" className={`transition hover:text-white ${lc}`}>{tr("footer.privacy")}</Link>
-          <span aria-hidden>·</span>
-          <span>Sales · Service · Spare Parts · Body Shop</span>
-        </div>
+      <div className="container-site relative mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/[.08] py-6 text-center text-[12.5px] text-ondark-faint lg:flex-row lg:text-left">
+        <div>© {new Date().getFullYear()} {settings.siteName}. All rights reserved.</div>
+        <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          {LEGAL.map((l) => (
+            l.href.startsWith("/images/") ? (
+              <a key={l.href} href={l.href} className="transition hover:text-white">{l.label}</a>
+            ) : (
+              <Link key={l.href} href={l.href} className="transition hover:text-white">{l.label}</Link>
+            )
+          ))}
+        </nav>
       </div>
     </footer>
   );
 }
 
-function FooterCol({ title, titleClass = "", links }: { title: string; titleClass?: string; links: { href: string; label: string; badge?: string }[] }) {
+function FooterCol({ title, links }: { title: string; links: { href: string; label: string; badge?: string }[] }) {
   return (
     <div>
-      <div className={`font-display text-[13px] font-bold uppercase tracking-[0.06em] text-white ${titleClass}`}>{title}</div>
+      <div className={`font-display text-[13px] font-bold uppercase tracking-[0.06em] text-white`}>{title}</div>
       <div className="mt-4 flex flex-col items-center gap-[11px] lg:items-start">
         {links.map((l) => (
-          <Link key={l.href} href={l.href} className="group inline-flex items-center gap-2 text-[13.5px] text-[#A9BDDB] transition hover:text-white">
-            <span aria-hidden className="h-px w-0 bg-suzuki-red transition-all duration-300 group-hover:w-3.5" />
+          <Link key={l.href} href={l.href} className="group inline-flex items-center gap-2 text-[13.5px] text-ondark-soft transition hover:text-white">
+            <span aria-hidden className="h-px w-0 bg-brand-primary transition-all duration-300 group-hover:w-3.5" />
             {l.label}
             {l.badge && (
-              <span className="rounded-full bg-suzuki-red px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">{l.badge}</span>
+              <span className="rounded-full bg-brand-primary px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">{l.badge}</span>
             )}
           </Link>
         ))}

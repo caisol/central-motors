@@ -9,7 +9,7 @@ import { initials, formatDateShort } from "@/lib/utils";
 import { saveUser } from "./actions";
 
 type Row = { id: string; name: string; email: string; role: string; isActive: boolean; lastLoginAt: string | null };
-const ROLE_LABEL: Record<string, string> = { SUPER_ADMIN: "Super Admin", ADMIN: "Administrator", EDITOR: "Editor" };
+const ROLE_LABEL: Record<string, string> = { SUPER_ADMIN: "Super Admin", ADMIN: "Administrator", EDITOR: "Editor", VIEWER: "Demo (read-only)" };
 
 export default function UsersClient({ users }: { users: Row[] }) {
   const router = useRouter();
@@ -68,7 +68,7 @@ export default function UsersClient({ users }: { users: Row[] }) {
               <tr key={u.id} className="hover:bg-paper/60">
                 <td className="px-6 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-suzuki-dark text-sm font-bold text-white">{initials(u.name)}</span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-dark text-sm font-bold text-white">{initials(u.name)}</span>
                     <div>
                       <p className="font-bold text-ink">{u.name}</p>
                       <p className="text-xs text-ink-muted">{u.email}</p>
@@ -80,7 +80,7 @@ export default function UsersClient({ users }: { users: Row[] }) {
                 <td className="px-6 py-3"><StatusPill tone={u.isActive ? "green" : "slate"}>{u.isActive ? "Active" : "Inactive"}</StatusPill></td>
                 <td className="px-6 py-3">
                   <div className="flex justify-end">
-                    <button onClick={() => openEdit(u)} className="text-suzuki-blue hover:text-suzuki-dark" aria-label="Edit"><EditIcon className="h-5 w-5" /></button>
+                    <button onClick={() => openEdit(u)} className="text-brand-blue hover:text-brand-dark" aria-label="Edit"><EditIcon className="h-5 w-5" /></button>
                   </div>
                 </td>
               </tr>
@@ -101,7 +101,7 @@ export default function UsersClient({ users }: { users: Row[] }) {
         }
       >
         <form id="user-form" onSubmit={onSave} className="space-y-5">
-          {error && <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">{error}</div>}
+          {error && <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">{error}</div>}
           <div><label className="flabel">Name</label><input className="field" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} required /></div>
           <div><label className="flabel">Email</label><input type="email" className="field" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} disabled={!!editing} required /></div>
           <div>
@@ -118,7 +118,7 @@ export default function UsersClient({ users }: { users: Row[] }) {
           </div>
           {editing && (
             <label className="flex items-center gap-2 text-sm font-medium text-ink-soft">
-              <input type="checkbox" checked={form.isActive} onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))} className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red" />
+              <input type="checkbox" checked={form.isActive} onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))} className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary" />
               Active
             </label>
           )}

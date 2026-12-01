@@ -2,7 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { PUBLIC_CACHE_TAG } from "@/data/db";
-import { requireRole } from "@/server/auth";
+import { requireRole, isReadOnly, readOnlyResult } from "@/server/auth";
 import { rolesFor } from "@/server/rbac";
 import { writeAudit } from "@/server/audit";
 import { teamMemberSchema } from "@/server/validators/team";
@@ -18,6 +18,7 @@ function revalidateAll() {
 
 export async function saveTeamMember(input: unknown & { id?: string }): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("content.edit"));
+  if (isReadOnly(session)) return readOnlyResult();
   const parsed = teamMemberSchema.safeParse(input);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
@@ -37,6 +38,7 @@ export async function saveTeamMember(input: unknown & { id?: string }): Promise<
 
 export async function removeTeamMember(id: string): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("content.delete"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     const member = await deleteTeamMember(id);
     await writeAudit({ userId: session.sub, action: "team.delete", entity: `TeamMember:${member.id}`, meta: { name: member.name } });
@@ -50,6 +52,7 @@ export async function removeTeamMember(id: string): Promise<ActionResult> {
 
 export async function reorderTeamMember(id: string, dir: "up" | "down"): Promise<ActionResult> {
   const session = await requireRole(...rolesFor("content.edit"));
+  if (isReadOnly(session)) return readOnlyResult();
   try {
     await moveTeamMember(id, dir);
     await writeAudit({ userId: session.sub, action: "team.reorder", entity: `TeamMember:${id}` });

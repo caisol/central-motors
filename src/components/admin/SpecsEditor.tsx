@@ -11,14 +11,14 @@ import type { ProductSpecs, SpecColumn, SpecGroup, SpecValue, ProductColor } fro
 
 /* ────────────────────────────────────────────────────────────────
    Admin editor for the flexible per-car specs JSON:
-   variant comparison matrix + colour options. Everything is
+   variant comparison matrix + color options. Everything is
    optional, add only the sections this car needs.
    ──────────────────────────────────────────────────────────────── */
 
 const inputCls =
-  "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-suzuki-blue focus:outline-none focus:ring-1 focus:ring-suzuki-blue";
+  "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue";
 const miniInputCls =
-  "rounded-md border border-line bg-white px-2 py-1.5 text-[13px] text-ink placeholder:text-ink-faint focus:border-suzuki-blue focus:outline-none";
+  "rounded-md border border-line bg-white px-2 py-1.5 text-[13px] text-ink placeholder:text-ink-faint focus:border-brand-blue focus:outline-none";
 
 function ValueControl({ value, onChange }: { value: SpecValue; onChange: (v: SpecValue) => void }) {
   const isText = typeof value === "string";
@@ -37,7 +37,7 @@ function ValueControl({ value, onChange }: { value: SpecValue; onChange: (v: Spe
           type="button"
           title="Not included"
           onClick={() => onChange(false)}
-          className={cn("border-l border-line px-2 py-1 text-[12px] font-bold", value === false ? "bg-suzuki-red text-white" : "bg-white text-ink-faint hover:bg-paper")}
+          className={cn("border-l border-line px-2 py-1 text-[12px] font-bold", value === false ? "bg-brand-primary text-white" : "bg-white text-ink-faint hover:bg-paper")}
         >
           ✗
         </button>
@@ -45,7 +45,7 @@ function ValueControl({ value, onChange }: { value: SpecValue; onChange: (v: Spe
           type="button"
           title="Custom text (e.g. 1.5L Hybrid)"
           onClick={() => onChange(isText ? value : "")}
-          className={cn("border-l border-line px-2 py-1 text-[11px] font-bold", isText ? "bg-suzuki-dark text-white" : "bg-white text-ink-faint hover:bg-paper")}
+          className={cn("border-l border-line px-2 py-1 text-[11px] font-bold", isText ? "bg-brand-dark text-white" : "bg-white text-ink-faint hover:bg-paper")}
         >
           Aa
         </button>
@@ -78,7 +78,7 @@ export default function SpecsEditor({
 
   function patch(p: Partial<ProductSpecs>) {
     const next = { ...(value ?? {}), ...p };
-    if (!next.comparison && !(next.colors && next.colors.length) && !next.announcement && !next.tax && !next.highlight) onChange(null);
+    if (!next.comparison && !(next.colors && next.colors.length) && !next.announcement && !next.highlight) onChange(null);
     else onChange(next);
   }
 
@@ -127,7 +127,7 @@ export default function SpecsEditor({
     setComparison({ ...comparison, groups: comparison.groups.map((x, idx) => (idx === gi ? g : x)) });
   }
 
-  /* ── colour helpers ── */
+  /* ── color helpers ── */
   function setColor(i: number, p: Partial<ProductColor>) {
     patch({ colors: colors.map((c, idx) => (idx === i ? { ...c, ...p } : c)) });
   }
@@ -137,7 +137,7 @@ export default function SpecsEditor({
       {/* ── Variant comparison ─────────────────────────────── */}
       <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
         <div className="mb-1 flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-suzuki-dark">Variant comparison</h2>
+          <h2 className="font-display text-lg font-bold text-brand-dark">Variant comparison</h2>
           {comparison ? (
             <Button type="button" variant="secondary" className="px-3 py-2 text-xs" onClick={() => setComparison(undefined)}>
               Remove table
@@ -165,21 +165,21 @@ export default function SpecsEditor({
                       type="number"
                       value={c.price ?? ""}
                       onChange={(e) => setColumn(i, { price: e.target.value === "" ? undefined : Number(e.target.value) })}
-                      placeholder="Price (PKR)"
+                      placeholder="Price (USD)"
                       className={cn(miniInputCls, "w-[130px]")}
                     />
                     <label className="flex items-center gap-1.5 text-[12.5px] font-medium text-ink-soft">
-                      <input type="checkbox" checked={!!c.discontinued} onChange={(e) => setColumn(i, { discontinued: e.target.checked })} className="h-3.5 w-3.5 rounded border-line text-suzuki-red focus:ring-suzuki-red" />
+                      <input type="checkbox" checked={!!c.discontinued} onChange={(e) => setColumn(i, { discontinued: e.target.checked })} className="h-3.5 w-3.5 rounded border-line text-brand-primary focus:ring-brand-primary" />
                       Discontinued
                     </label>
-                    <button type="button" onClick={() => removeColumn(i)} aria-label="Remove column" className="grid h-7 w-7 place-items-center rounded-md text-ink-faint transition hover:bg-suzuki-red/10 hover:text-suzuki-red">
+                    <button type="button" onClick={() => removeColumn(i)} aria-label="Remove column" className="grid h-7 w-7 place-items-center rounded-md text-ink-faint transition hover:bg-brand-primary/10 hover:text-brand-primary">
                       <TrashIcon className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 ))}
               </div>
               {comparison.columns.length < 8 && (
-                <button type="button" onClick={addColumn} className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-suzuki-blue">
+                <button type="button" onClick={addColumn} className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-brand-blue">
                   <PlusIcon className="h-3.5 w-3.5" /> Add column
                 </button>
               )}
@@ -194,7 +194,7 @@ export default function SpecsEditor({
                     type="button"
                     onClick={() => setComparison({ ...comparison, groups: comparison.groups.filter((_, idx) => idx !== gi) })}
                     aria-label="Remove group"
-                    className="grid h-7 w-7 place-items-center rounded-md text-ink-faint transition hover:bg-suzuki-red/10 hover:text-suzuki-red"
+                    className="grid h-7 w-7 place-items-center rounded-md text-ink-faint transition hover:bg-brand-primary/10 hover:text-brand-primary"
                   >
                     <TrashIcon className="h-3.5 w-3.5" />
                   </button>
@@ -206,7 +206,7 @@ export default function SpecsEditor({
                       <div className="flex items-center gap-2">
                         <span
                           title="Icon shown on the website (picked automatically from the feature name)"
-                          className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-suzuki-dark/[.05] text-suzuki-dark"
+                          className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-brand-dark/[.05] text-brand-dark"
                         >
                           <FeatureIcon label={r.label} className="h-[18px] w-[18px]" />
                         </span>
@@ -242,7 +242,7 @@ export default function SpecsEditor({
                         type="button"
                         onClick={() => setGroup(gi, { ...g, rows: g.rows.filter((_, idx) => idx !== ri) })}
                         aria-label="Remove row"
-                        className="ml-auto grid h-7 w-7 place-items-center rounded-md text-ink-faint transition hover:bg-suzuki-red/10 hover:text-suzuki-red"
+                        className="ml-auto grid h-7 w-7 place-items-center rounded-md text-ink-faint transition hover:bg-brand-primary/10 hover:text-brand-primary"
                       >
                         <TrashIcon className="h-3.5 w-3.5" />
                       </button>
@@ -253,14 +253,14 @@ export default function SpecsEditor({
                   <button
                     type="button"
                     onClick={() => setGroup(gi, { ...g, rows: [...g.rows, { label: "", values: comparison.columns.map(() => true) }] })}
-                    className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-suzuki-blue"
+                    className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-brand-blue"
                   >
                     <PlusIcon className="h-3.5 w-3.5" /> Add feature row
                   </button>
                   <button
                     type="button"
                     onClick={() => setLibraryFor((cur) => (cur === gi ? null : gi))}
-                    className={cn("inline-flex items-center gap-1.5 text-[12.5px] font-bold", libraryFor === gi ? "text-suzuki-red" : "text-suzuki-blue")}
+                    className={cn("inline-flex items-center gap-1.5 text-[12.5px] font-bold", libraryFor === gi ? "text-brand-primary" : "text-brand-blue")}
                   >
                     <PlusIcon className="h-3.5 w-3.5" /> {libraryFor === gi ? "Close icon library" : "Add from icon library"}
                   </button>
@@ -305,13 +305,13 @@ export default function SpecsEditor({
       {/* ── Listing spotlight ──────────────────────────────── */}
       <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
         <div className="mb-1 flex items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-bold text-suzuki-dark">Listing spotlight</h2>
+          <h2 className="font-display text-lg font-bold text-brand-dark">Listing spotlight</h2>
           <label className="flex flex-shrink-0 cursor-pointer items-center gap-2 text-sm font-medium text-ink-soft">
             <input
               type="checkbox"
               checked={highlight.enabled}
               onChange={(e) => patch({ highlight: { ...highlight, enabled: e.target.checked } })}
-              className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red"
+              className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary"
             />
             Spotlight this car
           </label>
@@ -332,7 +332,7 @@ export default function SpecsEditor({
               />
             </div>
             {/* live preview */}
-            <span className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-suzuki-red px-3 py-1 text-[10.5px] font-black uppercase tracking-[0.1em] text-white shadow-cta">
+            <span className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-brand-primary px-3 py-1 text-[10.5px] font-black uppercase tracking-[0.1em] text-white shadow-cta">
               <span className="h-1.5 w-1.5 rounded-full bg-white" />
               {highlight.label.trim() || "New Launch"}
             </span>
@@ -340,56 +340,16 @@ export default function SpecsEditor({
         )}
       </section>
 
-      {/* ── Registration tax (Filer / Non-Filer) ───────────── */}
-      <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
-        <h2 className="font-display text-lg font-bold text-suzuki-dark">Registration tax (Filer / Non-Filer)</h2>
-        <p className="mt-1 text-[13px] text-ink-muted">
-          The advance tax (u/s 231B) shown beside the price on the car&apos;s page. Leave both fields empty to hide the section.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-4">
-          <div>
-            <label className="flabel">Filer amount (PKR)</label>
-            <input
-              type="number"
-              min={0}
-              value={value?.tax?.filer || ""}
-              onChange={(e) => {
-                const filer = Number(e.target.value) || 0;
-                const nonFiler = value?.tax?.nonFiler ?? 0;
-                patch({ tax: filer || nonFiler ? { filer, nonFiler } : undefined });
-              }}
-              placeholder="e.g. 120000"
-              className={cn(miniInputCls, "w-[180px]")}
-            />
-          </div>
-          <div>
-            <label className="flabel">Non-Filer amount (PKR)</label>
-            <input
-              type="number"
-              min={0}
-              value={value?.tax?.nonFiler || ""}
-              onChange={(e) => {
-                const nonFiler = Number(e.target.value) || 0;
-                const filer = value?.tax?.filer ?? 0;
-                patch({ tax: filer || nonFiler ? { filer, nonFiler } : undefined });
-              }}
-              placeholder="e.g. 360000"
-              className={cn(miniInputCls, "w-[180px]")}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* ── Announcement banner ────────────────────────────── */}
       <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
         <div className="mb-1 flex items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-bold text-suzuki-dark">Announcement banner</h2>
+          <h2 className="font-display text-lg font-bold text-brand-dark">Announcement banner</h2>
           <label className="flex flex-shrink-0 cursor-pointer items-center gap-2 text-sm font-medium text-ink-soft">
             <input
               type="checkbox"
               checked={announcement.enabled}
               onChange={(e) => patch({ announcement: { ...announcement, enabled: e.target.checked } })}
-              className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red"
+              className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary"
             />
             Show on page
           </label>
@@ -415,7 +375,7 @@ export default function SpecsEditor({
                     type="button"
                     onClick={() => patch({ announcement: { ...announcement, phrases: announcement.phrases.filter((_, idx) => idx !== i) } })}
                     aria-label="Remove phrase"
-                    className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-md text-ink-faint transition hover:bg-suzuki-red/10 hover:text-suzuki-red"
+                    className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-md text-ink-faint transition hover:bg-brand-primary/10 hover:text-brand-primary"
                   >
                     <TrashIcon className="h-3.5 w-3.5" />
                   </button>
@@ -426,13 +386,13 @@ export default function SpecsEditor({
               <button
                 type="button"
                 onClick={() => patch({ announcement: { ...announcement, phrases: [...announcement.phrases, ""] } })}
-                className="mt-2.5 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-suzuki-blue"
+                className="mt-2.5 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-brand-blue"
               >
                 <PlusIcon className="h-3.5 w-3.5" /> Add phrase
               </button>
             )}
             {announcement.phrases.some((p) => p.trim()) && (
-              <div className="mt-4 overflow-hidden rounded-lg bg-suzuki-dark px-4 py-3">
+              <div className="mt-4 overflow-hidden rounded-lg bg-brand-dark px-4 py-3">
                 <div className="truncate font-display text-[14px] font-black uppercase italic tracking-wide text-white">
                   {announcement.phrases.filter((p) => p.trim()).join("  ✦  ")}
                 </div>
@@ -442,16 +402,16 @@ export default function SpecsEditor({
         )}
       </section>
 
-      {/* ── Colours ────────────────────────────────────────── */}
+      {/* ── Colors ────────────────────────────────────────── */}
       <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
         <div className="mb-1 flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-suzuki-dark">Colour options</h2>
+          <h2 className="font-display text-lg font-bold text-brand-dark">Color options</h2>
           <Button type="button" variant="secondary" className="px-3 py-2 text-xs" onClick={() => patch({ colors: [...colors, { name: "", hex: "#C4C9CE" }] })}>
-            <PlusIcon className="h-3.5 w-3.5" /> Add colour
+            <PlusIcon className="h-3.5 w-3.5" /> Add color
           </Button>
         </div>
         <p className="text-[13px] text-ink-muted">
-          Shown as swatches on the car&apos;s page. Tick &ldquo;Two-tone&rdquo; for a contrast roof, and &ldquo;Discontinued&rdquo; to mark a colour that&apos;s no longer available.
+          Shown as swatches on the car&apos;s page. Tick &ldquo;Two-tone&rdquo; for a contrast roof, and &ldquo;Discontinued&rdquo; to mark a color that&apos;s no longer available.
         </p>
 
         {colors.length > 0 && (
@@ -459,7 +419,7 @@ export default function SpecsEditor({
             {colors.map((c, i) => (
               <div key={i} className="rounded-lg border border-line bg-paper/40 px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-3">
-                <input value={c.name} onChange={(e) => setColor(i, { name: e.target.value })} placeholder="Colour name" className={cn(miniInputCls, "w-[190px]")} />
+                <input value={c.name} onChange={(e) => setColor(i, { name: e.target.value })} placeholder="Color name" className={cn(miniInputCls, "w-[190px]")} />
                 <label className="flex items-center gap-1.5 text-[12.5px] font-medium text-ink-soft">
                   Body
                   <input type="color" value={c.hex} onChange={(e) => setColor(i, { hex: e.target.value })} className="h-7 w-9 cursor-pointer rounded border border-line bg-white p-0.5" />
@@ -469,7 +429,7 @@ export default function SpecsEditor({
                     type="checkbox"
                     checked={c.roofHex != null}
                     onChange={(e) => setColor(i, { roofHex: e.target.checked ? "#101215" : undefined })}
-                    className="h-3.5 w-3.5 rounded border-line text-suzuki-red focus:ring-suzuki-red"
+                    className="h-3.5 w-3.5 rounded border-line text-brand-primary focus:ring-brand-primary"
                   />
                   Two-tone
                 </label>
@@ -480,29 +440,29 @@ export default function SpecsEditor({
                   </label>
                 )}
                 <label className="flex items-center gap-1.5 text-[12.5px] font-medium text-ink-soft">
-                  <input type="checkbox" checked={!!c.discontinued} onChange={(e) => setColor(i, { discontinued: e.target.checked })} className="h-3.5 w-3.5 rounded border-line text-suzuki-red focus:ring-suzuki-red" />
+                  <input type="checkbox" checked={!!c.discontinued} onChange={(e) => setColor(i, { discontinued: e.target.checked })} className="h-3.5 w-3.5 rounded border-line text-brand-primary focus:ring-brand-primary" />
                   Discontinued
                 </label>
                 <button
                   type="button"
                   onClick={() => patch({ colors: colors.filter((_, idx) => idx !== i) })}
-                  aria-label="Remove colour"
-                  className="ml-auto grid h-7 w-7 place-items-center rounded-md text-ink-faint transition hover:bg-suzuki-red/10 hover:text-suzuki-red"
+                  aria-label="Remove color"
+                  className="ml-auto grid h-7 w-7 place-items-center rounded-md text-ink-faint transition hover:bg-brand-primary/10 hover:text-brand-primary"
                 >
                   <TrashIcon className="h-3.5 w-3.5" />
                 </button>
                 </div>
                 <details className="mt-2">
-                  <summary className="cursor-pointer text-[12.5px] font-bold text-suzuki-blue">
-                    Photos in this colour ({c.images?.length ?? 0})
+                  <summary className="cursor-pointer text-[12.5px] font-bold text-brand-blue">
+                    Photos in this color ({c.images?.length ?? 0})
                   </summary>
                   <div className="mt-3 rounded-lg border border-line bg-white p-3">
                     <ImageUploader
                       value={(c.images ?? []).map((url) => ({ url }))}
                       onChange={(imgs) => setColor(i, { images: imgs.map((x) => x.url) })}
-                      folder="suzuki-central-motors/products/colors"
+                      folder="dealer-template/products/colors"
                     />
-                    <p className="mt-2 text-[12px] text-ink-faint">Shown in the gallery when a visitor selects this colour. Leave empty to fall back to the standard photos.</p>
+                    <p className="mt-2 text-[12px] text-ink-faint">Shown in the gallery when a visitor selects this color. Leave empty to fall back to the standard photos.</p>
                   </div>
                 </details>
               </div>

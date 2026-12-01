@@ -62,7 +62,7 @@ export default function ProductForm({
     setVariants((vs) => vs.map((v, idx) => (idx === i ? { ...v, ...patch } : v)));
   }
 
-  /** Drop half-filled rows/groups/colours so saving never trips validation on blanks. */
+  /** Drop half-filled rows/groups/colors so saving never trips validation on blanks. */
   function cleanSpecs(s: ProductSpecs | null): ProductSpecs | null {
     if (!s) return null;
     const out: ProductSpecs = {};
@@ -87,10 +87,8 @@ export default function ProductForm({
       // only persist when it changes the default (hidden, or custom text)
       if (!s.announcement.enabled || phrases.length) out.announcement = { enabled: s.announcement.enabled, phrases };
     }
-    // both amounts required, otherwise the section stays hidden
-    if (s.tax && s.tax.filer > 0 && s.tax.nonFiler > 0) out.tax = s.tax;
     if (s.highlight?.enabled) out.highlight = { enabled: true, label: s.highlight.label.trim() || "New Launch" };
-    return out.comparison || out.colors || out.announcement || out.tax || out.highlight ? out : null;
+    return out.comparison || out.colors || out.announcement || out.highlight ? out : null;
   }
 
   function submit(e: React.FormEvent) {
@@ -128,13 +126,13 @@ export default function ProductForm({
   return (
     <form onSubmit={submit} className="max-w-3xl space-y-6">
       {error && (
-        <div className="rounded-[10px] border border-suzuki-red/20 bg-suzuki-red/5 px-4 py-3 text-sm font-medium text-suzuki-red">
+        <div className="rounded-[10px] border border-brand-primary/20 bg-brand-primary/5 px-4 py-3 text-sm font-medium text-brand-primary">
           {error}
         </div>
       )}
 
       <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
-        <h2 className="mb-4 font-display text-lg font-bold text-suzuki-dark">Details</h2>
+        <h2 className="mb-4 font-display text-lg font-bold text-brand-dark">Details</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="flabel">Model name</label>
@@ -154,7 +152,7 @@ export default function ProductForm({
           </div>
           <div>
             <label className="flabel">Body type / tag</label>
-            <input value={tag} onChange={(e) => setTag(e.target.value)} placeholder="Hatchback, SUV, Van…" className="field" />
+            <input value={tag} onChange={(e) => setTag(e.target.value)} placeholder="Sedan, SUV, Coupe, Electric…" className="field" />
           </div>
           <div className="sm:col-span-2">
             <label className="flabel">Description</label>
@@ -174,11 +172,11 @@ export default function ProductForm({
           </div>
           <div className="flex items-end gap-6 pb-1">
             <label className="flex items-center gap-2 text-sm font-medium text-ink-soft">
-              <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red" />
+              <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary" />
               Featured
             </label>
             <label className="flex items-center gap-2 text-sm font-medium text-ink-soft">
-              <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-4 w-4 rounded border-line text-suzuki-red focus:ring-suzuki-red" />
+              <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-4 w-4 rounded border-line text-brand-primary focus:ring-brand-primary" />
               Published
             </label>
           </div>
@@ -188,7 +186,7 @@ export default function ProductForm({
       {/* Variants */}
       <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-suzuki-dark">Variants & pricing</h2>
+          <h2 className="font-display text-lg font-bold text-brand-dark">Variants & pricing</h2>
           <Button type="button" variant="secondary" className="px-3 py-2 text-xs" onClick={() => setVariants((v) => [...v, { name: "", price: "" }])}>
             <PlusIcon className="h-4 w-4" /> Add variant
           </Button>
@@ -196,9 +194,9 @@ export default function ProductForm({
         <div className="space-y-3">
           {variants.map((v, i) => (
             <div key={i} className="flex gap-3">
-              <input value={v.name} onChange={(e) => setVariant(i, { name: e.target.value })} placeholder="Variant (e.g. GLX)" className="field flex-1" />
-              <input value={v.price} onChange={(e) => setVariant(i, { price: e.target.value })} placeholder="Price (PKR)" inputMode="numeric" className="field w-44" />
-              <button type="button" onClick={() => setVariants((vs) => vs.filter((_, idx) => idx !== i))} className="px-2 text-suzuki-red hover:text-suzuki-red-dk" aria-label="Remove variant">
+              <input value={v.name} onChange={(e) => setVariant(i, { name: e.target.value })} placeholder="Trim (e.g. xDrive30i)" className="field flex-1" />
+              <input value={v.price} onChange={(e) => setVariant(i, { price: e.target.value })} placeholder="Price (USD)" inputMode="numeric" className="field w-44" />
+              <button type="button" onClick={() => setVariants((vs) => vs.filter((_, idx) => idx !== i))} className="px-2 text-brand-primary hover:text-brand-primary-dk" aria-label="Remove variant">
                 <TrashIcon className="h-5 w-5" />
               </button>
             </div>
@@ -209,7 +207,7 @@ export default function ProductForm({
       {/* Features */}
       <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-suzuki-dark">Features</h2>
+          <h2 className="font-display text-lg font-bold text-brand-dark">Features</h2>
           <Button type="button" variant="secondary" className="px-3 py-2 text-xs" onClick={() => setFeatures((f) => [...f, ""])}>
             <PlusIcon className="h-4 w-4" /> Add feature
           </Button>
@@ -219,26 +217,26 @@ export default function ProductForm({
             <div key={i} className="flex items-center gap-3">
               <span
                 title="Icon shown on the website (picked automatically from the feature name)"
-                className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg bg-suzuki-dark/[.05] text-suzuki-dark"
+                className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg bg-brand-dark/[.05] text-brand-dark"
               >
                 <FeatureIcon label={f} className="h-5 w-5" />
               </span>
-              <input value={f} onChange={(e) => setFeatures((fs) => fs.map((x, idx) => (idx === i ? e.target.value : x)))} placeholder="e.g. ABS with EBD" className="field flex-1" />
-              <button type="button" onClick={() => setFeatures((fs) => fs.filter((_, idx) => idx !== i))} className="px-2 text-suzuki-red hover:text-suzuki-red-dk" aria-label="Remove feature">
+              <input value={f} onChange={(e) => setFeatures((fs) => fs.map((x, idx) => (idx === i ? e.target.value : x)))} placeholder="e.g. Adaptive cruise control" className="field flex-1" />
+              <button type="button" onClick={() => setFeatures((fs) => fs.filter((_, idx) => idx !== i))} className="px-2 text-brand-primary hover:text-brand-primary-dk" aria-label="Remove feature">
                 <TrashIcon className="h-5 w-5" />
               </button>
             </div>
           ))}
         </div>
         <details className="mt-4">
-          <summary className="cursor-pointer text-[13px] font-bold text-suzuki-blue">Browse the icon library</summary>
+          <summary className="cursor-pointer text-[13px] font-bold text-brand-blue">Browse the icon library</summary>
           <div className="mt-3">
             <IconLibrary onPick={(label) => setFeatures((fs) => [...fs.filter((f) => f.trim()), label])} />
           </div>
         </details>
       </section>
 
-      {/* Comparison & colours */}
+      {/* Comparison & colors */}
       <SpecsEditor
         value={specs}
         onChange={setSpecs}
@@ -249,8 +247,8 @@ export default function ProductForm({
 
       {/* Images */}
       <section className="rounded-2xl border border-line bg-white p-6 shadow-card">
-        <h2 className="mb-4 font-display text-lg font-bold text-suzuki-dark">Images</h2>
-        <ImageUploader value={images} onChange={setImages} folder="suzuki-central-motors/products" />
+        <h2 className="mb-4 font-display text-lg font-bold text-brand-dark">Images</h2>
+        <ImageUploader value={images} onChange={setImages} folder="dealer-template/products" />
       </section>
 
       <div className="flex gap-3">

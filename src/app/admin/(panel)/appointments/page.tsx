@@ -1,7 +1,7 @@
 import type { AppointmentStatus } from "@prisma/client";
 import { listAppointments, appointmentStats, dbDateToStr } from "@/server/services/bookingService";
 import { getSession } from "@/server/auth";
-import { can } from "@/server/rbac";
+import { can, canPreview } from "@/server/rbac";
 import AppointmentsClient from "./AppointmentsClient";
 
 const STATUSES: AppointmentStatus[] = ["PENDING", "CONFIRMED", "CANCEL_REQUESTED", "COMPLETED", "CANCELLED", "NO_SHOW"];
@@ -49,8 +49,8 @@ export default async function AppointmentsPage({
       status={status ?? ""}
       date={date ?? ""}
       search={searchParams.q ?? ""}
-      canManage={session ? can(session.role, "inquiry.manage") : false}
-      canSchedule={session ? can(session.role, "settings.manage") : false}
+      canManage={session ? canPreview(session.role, "inquiry.manage") : false}
+      canSchedule={session ? canPreview(session.role, "settings.manage") : false}
     />
   );
 }

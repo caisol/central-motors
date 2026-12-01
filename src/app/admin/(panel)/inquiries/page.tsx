@@ -1,13 +1,16 @@
 import { listInquiries, inquiryCounts } from "@/server/services/leadService";
+import { getSettings, getEmailConfig } from "@/server/services/settingsService";
 import { getSession } from "@/server/auth";
-import { can } from "@/server/rbac";
+import { can, canPreview } from "@/server/rbac";
 import InquiriesClient from "./InquiriesClient";
 
 export default async function InquiriesPage() {
-  const [counts, data, session] = await Promise.all([
+  const [counts, data, session, site, emailCfg] = await Promise.all([
     inquiryCounts(),
     listInquiries({ page: 1 }),
     getSession(),
+    getSettings(),
+    getEmailConfig(),
   ]);
 
   const items = data.items.map((s) => ({
@@ -27,7 +30,9 @@ export default async function InquiriesPage() {
       initialItems={items}
       initialHasMore={data.page < data.pages}
       counts={counts}
-      canManage={session ? can(session.role, "inquiry.manage") : false}
+      canManage={session ? canPreview(session.role, "inquiry.manage") : false}
+      dealerName={site.siteName || emailCfg.fromName || "[Dealership Name]"}
+      fromEmail={emailCfg.fromEmail}
     />
   );
 }

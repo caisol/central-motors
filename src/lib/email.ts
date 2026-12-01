@@ -1,31 +1,38 @@
 import nodemailer from "nodemailer";
 import type { LeadKind } from "./leads";
-import { getEmailConfig } from "@/server/services/settingsService";
+
+/* The settings service is loaded lazily so renderLeadEmail() (pure, no DB) can be
+ * imported by scripts/preview-email.mjs and scripts/test-email.mjs outside Next. */
+const settingsService = () => import("@/server/services/settingsService");
+async function getEmailConfig() {
+  return (await settingsService()).getEmailConfig();
+}
+async function isEmailConfigured(cfg: Awaited<ReturnType<typeof getEmailConfig>>) {
+  return (await settingsService()).isEmailConfigured(cfg);
+}
 
 /* ------------------------------------------------------------------ *
- * SMTP transport (Titan Email by default)
+ * SMTP transport (admin Settings first, then env)
  * ------------------------------------------------------------------ *
- * Configure via env (.env.local locally / Vercel env in prod):
- *   SMTP_HOST   e.g. smtp.titan.email
- *   SMTP_PORT   465 (SSL) or 587 (STARTTLS)
- *   SMTP_USER   full mailbox e.g. contact@caisol.com
- *   SMTP_PASS   mailbox password
- *   MAIL_FROM   "Suzuki Central Motors <contact@caisol.com>"
- *   MAIL_TO     destination inbox for notifications
+ * Locally everything goes to the Mailpit catcher started by
+ * `docker compose up -d` (SMTP 127.0.0.1:1026, inbox http://127.0.0.1:8026),
+ * so no real email ever leaves the machine. Env (.env.local):
+ *   SMTP_HOST   127.0.0.1 (Mailpit) or your provider's host
+ *   SMTP_PORT   1026 (Mailpit), 465 (SSL) or 587 (STARTTLS)
+ *   SMTP_USER   mailbox login (not needed for Mailpit)
+ *   SMTP_PASS   mailbox password (not needed for Mailpit)
+ *   MAIL_TO     destination inbox for notifications, e.g. info@example.com
  * ------------------------------------------------------------------ */
 
-/* Compliance / footer config, env-overridable, with defaults matching the
- * dealership's published details (kept here so this module stays self-contained
- * and the preview/test scripts can import it without the Next path alias). */
-const DEALER_NAME = "Suzuki Central Motors";
-const DEALER_ADDRESS =
-  process.env.DEALER_ADDRESS ||
-  "Main G.T. Road, Soan Camp, Opposite Toyota Rawal, Rawalpindi 46000, Pakistan";
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://centralmotors.com.pk").replace(/\/$/, "");
+/* Footer identity, env-overridable. Defaults are the template PLACEHOLDERS
+ * (kept here so this module stays self-contained). */
+export const DEALER_NAME = process.env.DEALER_NAME || "[Dealership Name]";
+export const DEALER_ADDRESS = process.env.DEALER_ADDRESS || "1200 Harbor Point Blvd, New York, NY 10019";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 const PRIVACY_URL = `${SITE_URL}/privacy`;
 /** Where a recipient asks to stop these internal notifications. */
 function unsubscribeMailto(): string {
-  const admin = process.env.MAIL_TO || process.env.SMTP_USER || "";
+  const admin = process.env.MAIL_TO || process.env.SMTP_USER || "admin@example.com";
   return `mailto:${admin}?subject=${encodeURIComponent("Unsubscribe: website form notifications")}`;
 }
 
@@ -63,7 +70,7 @@ export type OutgoingMail = {
 
 export async function sendMail(mail: OutgoingMail): Promise<void> {
   const cfg = await getEmailConfig();
-  if (!cfg.user || !cfg.pass) {
+  if (!(await isEmailConfigured(cfg))) {
     throw new Error("Email is not configured. Set SMTP details in Admin → Settings.");
   }
   await buildTransport(cfg).sendMail({
@@ -92,23 +99,25 @@ const LABELS: Record<LeadKind, { field: string; label: string }[]> = {
     { field: "method", label: "Preferred contact" },
     { field: "intent", label: "Intent" },
     { field: "message", label: "Message" },
+    { field: "smsConsent", label: "Call/text consent" },
   ],
   inquiry: [
     { field: "product", label: "Interested model" },
     { field: "name", label: "Full name" },
     { field: "phone", label: "Phone" },
     { field: "email", label: "Email" },
-    { field: "cnic", label: "CNIC" },
-    { field: "ntn", label: "NTN" },
+    { field: "zip", label: "ZIP code" },
+    { field: "method", label: "Preferred contact" },
     { field: "address", label: "Address" },
     { field: "message", label: "Message" },
+    { field: "smsConsent", label: "Call/text consent" },
   ],
   appointment: [
     { field: "name", label: "Full name" },
     { field: "phone", label: "Phone" },
     { field: "email", label: "Email" },
     { field: "model", label: "Vehicle / model" },
-    { field: "registration", label: "Registration no." },
+    { field: "registration", label: "License plate" },
     { field: "date", label: "Preferred date" },
     { field: "serviceType", label: "Service type" },
     { field: "notes", label: "Notes" },
@@ -196,9 +205,9 @@ export function renderLeadEmail({ kind, data }: RenderInput): {
   :root { color-scheme: light dark; supported-color-schemes: light dark; }
   body { margin:0; padding:0; background:#eef1f7; -webkit-text-size-adjust:100%; }
   .wrap { width:100%; background:#eef1f7; padding:24px 12px; }
-  .card { width:100%; max-width:560px; margin:0 auto; background:#ffffff; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(6,36,92,.12); }
+  .card { width:100%; max-width:560px; margin:0 auto; background:#ffffff; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(17,24,39,.12); }
   .pad { padding:28px 30px; }
-  a { color:#1E55A8; }
+  a { color:#1D4ED8; }
   @media (max-width:480px) {
     .wrap { padding:14px 8px !important; }
     .pad { padding:22px 18px !important; }
@@ -223,15 +232,15 @@ export function renderLeadEmail({ kind, data }: RenderInput): {
     <table role="presentation" class="card" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;">
       <!-- header -->
       <tr>
-        <td class="hpad" style="padding:26px 30px;background:#06245C;background:linear-gradient(135deg,#06245C 0%,#0d3a86 100%);">
+        <td class="hpad" style="padding:26px 30px;background:#111827;">
           <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
             <tr>
               <td style="vertical-align:middle;">
-                <div class="brand-name" style="font:800 19px/1.1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#ffffff;letter-spacing:-.01em;">Suzuki Central Motors</div>
-                <div style="margin-top:3px;font:600 11px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9db8e6;">Website Notification</div>
+                <div class="brand-name" style="font:800 19px/1.1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#ffffff;letter-spacing:-.01em;">${esc(DEALER_NAME)}</div>
+                <div style="margin-top:3px;font:600 11px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF;">Website Notification</div>
               </td>
               <td style="vertical-align:middle;text-align:right;">
-                <span style="display:inline-block;background:#E11622;color:#fff;font:700 11px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:999px;letter-spacing:.03em;">${esc(
+                <span style="display:inline-block;background:#1D4ED8;color:#fff;font:700 11px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:999px;letter-spacing:.03em;">${esc(
                   kind.toUpperCase(),
                 )}</span>
               </td>
@@ -267,9 +276,9 @@ export function renderLeadEmail({ kind, data }: RenderInput): {
             ${esc(DEALER_NAME)} · ${esc(DEALER_ADDRESS)}
           </p>
           <p class="muted" style="margin:0;font:400 12px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#8090ad;">
-            <a href="${esc(PRIVACY_URL)}" style="color:#1E55A8;text-decoration:underline;">Privacy Policy</a>
+            <a href="${esc(PRIVACY_URL)}" style="color:#1D4ED8;text-decoration:underline;">Privacy Policy</a>
             &nbsp;·&nbsp;
-            <a href="${esc(unsubscribeMailto())}" style="color:#1E55A8;text-decoration:underline;">Unsubscribe</a>
+            <a href="${esc(unsubscribeMailto())}" style="color:#1D4ED8;text-decoration:underline;">Unsubscribe</a>
             &nbsp;·&nbsp;
             <span>${esc(new Date().toUTCString())}</span>
           </p>
@@ -287,7 +296,7 @@ export function renderLeadEmail({ kind, data }: RenderInput): {
 /** Sends a lead notification email using the admin-configured SMTP (DB). Throws on failure. */
 export async function sendLeadEmail(input: RenderInput): Promise<void> {
   const cfg = await getEmailConfig();
-  if (!cfg.user || !cfg.pass) {
+  if (!(await isEmailConfigured(cfg))) {
     throw new Error("Email is not configured. Set SMTP details in Admin → Settings.");
   }
   const { subject, html, text } = renderLeadEmail(input);
