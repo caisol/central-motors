@@ -3,7 +3,8 @@ import type { Settings } from "@/data";
 /* ────────────────────────────────────────────────────────────────
    Floating social bar, pinned to the middle of the left edge on
    every public page. Pure links (server component), brand color
-   on hover/tap, compact on phones so it never crowds the content.
+   on hover. Wide screens only (xl): on narrower ones it covered buttons
+   and footer links, and the footer already carries the same social links.
    ──────────────────────────────────────────────────────────────── */
 
 const FacebookIcon = () => (
@@ -31,7 +32,7 @@ export default function SocialRail({ settings }: { settings: Settings }) {
   return (
     <nav
       aria-label="Follow us on social media"
-      className="fixed left-0 top-1/2 z-[90] -translate-y-1/2"
+      className="fixed left-0 top-1/2 z-[90] hidden -translate-y-1/2 xl:block"
     >
       <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-r-xl border border-l-0 border-line bg-white/95 shadow-[4px_10px_28px_rgb(var(--c-dark)/.16)] backdrop-blur">
         {links.map(({ name, href, hover, Icon }) => (

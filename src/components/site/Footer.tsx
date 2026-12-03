@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Settings } from "@/data";
 import { dealerHours, TRADEMARK_NOTICE } from "@/data/content";
-import { telHref, formatTel } from "@/lib/utils";
+import { cn, telHref, formatTel } from "@/lib/utils";
 import type { BrandLink } from "./Header";
 
 const SERVICE = [
@@ -82,17 +82,17 @@ export default function Footer({ settings, brands = [] }: { settings: Settings; 
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:28px_28px]" />
 
       {/* CTA strip */}
-      <div className="container-site relative border-b border-white/[.08] py-9">
-        <div className="flex flex-col items-center justify-between gap-5 text-center lg:flex-row lg:text-left">
+      <div className="container-site relative border-b border-white/[.08] py-8 lg:py-9">
+        <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
           <div>
             <h2 className="font-display text-[clamp(21px,2.6vw,28px)] font-extrabold text-white">Ready when you are.</h2>
-            <p className="mt-1 text-[13.5px] text-ondark-muted">Schedule a test drive or book your next service visit in under a minute.</p>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-ondark-soft">Schedule a test drive or book your next service visit in under a minute.</p>
           </div>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/online-inquiry" className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-[14px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk">
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-3">
+            <Link href="/online-inquiry" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-[14px] font-bold text-white shadow-cta transition hover:bg-brand-primary-dk">
               Schedule a test drive →
             </Link>
-            <Link href="/service-appointment" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[.06] px-6 py-3 text-[14px] font-bold text-white transition hover:bg-white/[.14]">
+            <Link href="/service-appointment" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[.06] px-6 py-3 text-[14px] font-bold text-white transition hover:bg-white/[.14]">
               Schedule service
             </Link>
           </div>
@@ -100,13 +100,13 @@ export default function Footer({ settings, brands = [] }: { settings: Settings; 
       </div>
 
       {/* columns */}
-      <div className="container-site relative grid grid-cols-2 gap-8 pt-12 text-center sm:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.4fr] lg:gap-8 lg:text-left">
-        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-          <Image src="/brand/logo-white.svg" alt={settings.siteName} width={360} height={64} unoptimized className="mx-auto h-11 w-auto lg:mx-0" />
-          <p className="mx-auto mt-4 max-w-[300px] text-[13.5px] leading-relaxed text-ondark-muted lg:mx-0 lg:max-w-[260px]">
+      <div className="container-site relative grid grid-cols-2 gap-x-4 gap-y-6 pt-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-9 xl:grid-cols-[1.2fr_1fr_1fr_.9fr_1.6fr] xl:gap-6 xl:pt-12">
+        <div className="col-span-2 sm:col-span-3 xl:col-span-1">
+          <Image src="/brand/logo-white.svg" alt={settings.siteName} width={360} height={64} unoptimized className="h-10 w-auto xl:h-11" />
+          <p className="mt-3 max-w-[340px] text-[13.5px] leading-relaxed text-ondark-soft xl:mt-4 xl:max-w-[260px]">
             {settings.tagline}. New vehicles, certified pre-owned, service, parts and collision repair.
           </p>
-          <div className="mt-[18px] flex justify-center gap-2.5 lg:justify-start">
+          <div className="mt-4 flex gap-2.5 xl:mt-[18px]">
             {SOCIALS.map((s) => (
               <a
                 key={s.name}
@@ -122,58 +122,75 @@ export default function Footer({ settings, brands = [] }: { settings: Settings; 
           </div>
         </div>
 
-        <FooterCol title="New Vehicles" links={VEHICLES} />
+        <FooterCol title="New Vehicles" links={VEHICLES} wide />
         <FooterCol title="Service & Parts" links={SERVICE} />
         <FooterCol title="Company" links={COMPANY} />
 
-        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-          <div className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-white">Visit us</div>
-          <div className="mx-auto mt-4 max-w-[340px] space-y-3.5 lg:mx-0">
-            <div className="flex items-start justify-center gap-2.5 text-left lg:justify-start">
-              <span className="mt-0.5 text-brand-sky"><PinIcon /></span>
+        <div className="col-span-2 border-t border-white/[.1] pt-5 sm:col-span-3 xl:col-span-1 xl:border-0 xl:pt-0">
+          <div className={COL_TITLE}>Visit us</div>
+          <div className="mt-3 grid gap-3.5 sm:grid-cols-2 sm:gap-x-6 xl:mt-4 xl:grid-cols-1">
+            <div className="flex items-start gap-2.5">
+              <span className="mt-0.5 shrink-0 text-brand-sky"><PinIcon /></span>
               <div className="text-[13.5px] leading-relaxed text-ondark-soft">{settings.address}</div>
             </div>
-            <div className="flex items-start justify-center gap-2.5 text-left lg:justify-start">
-              <span className="mt-0.5 text-brand-sky"><PhoneIcon /></span>
-              <div className="space-y-1">
+            <a href={`mailto:${settings.email}`} className="group flex items-center gap-2.5 sm:items-start">
+              <span className="shrink-0 text-brand-sky"><MailIcon /></span>
+              <span className="min-w-0 break-words text-[14px] font-semibold text-white transition group-hover:text-brand-sky">{settings.email}</span>
+            </a>
+            <div className="flex items-start gap-2.5">
+              <span className="mt-1.5 shrink-0 text-brand-sky xl:mt-0.5"><PhoneIcon /></span>
+              <div className="flex-1">
                 {PHONES.map((p) => (
-                  <a key={p.label} href={telHref(p.value)} className="block text-[13.5px] text-ondark-soft transition hover:text-white">
-                    <span className="inline-block w-[58px] text-ondark-faint">{p.label}</span>
+                  <a key={p.label} href={telHref(p.value)} className="flex items-baseline gap-2 py-1.5 text-[13.5px] transition hover:underline xl:py-0.5">
+                    <span className="w-[58px] shrink-0 text-ondark-muted">{p.label}</span>
                     <span className="font-semibold text-white">{p.value}</span>
                   </a>
                 ))}
               </div>
             </div>
-            <a href={`mailto:${settings.email}`} className="group flex items-center justify-center gap-2.5 lg:justify-start">
-              <span className="text-brand-sky"><MailIcon /></span>
-              <span className="text-[14px] font-semibold text-white transition group-hover:text-brand-sky">{settings.email}</span>
-            </a>
-            <div className="flex items-start justify-center gap-2.5 text-left lg:justify-start">
-              <span className="mt-0.5 text-brand-sky"><ClockIcon /></span>
-              <div className="space-y-0.5 text-[13px] leading-relaxed text-ondark-soft">
+            <div className="flex items-start gap-2.5">
+              <span className="mt-0.5 shrink-0 text-brand-sky"><ClockIcon /></span>
+              <dl className="flex-1 space-y-2 text-[13px] leading-relaxed text-ondark-soft">
                 {dealerHours.map((h) => (
-                  <div key={h.dept}><span className="font-semibold text-white">{h.dept}:</span> {h.summary}</div>
+                  <div key={h.dept} className="flex gap-2">
+                    <dt className="w-[58px] shrink-0 font-semibold text-white">{h.dept}</dt>
+                    <dd>
+                      {/* weekdays first; weekend shares a line until the wide desktop column */}
+                      <span className="block">{h.summary.split(" · ")[0]}</span>
+                      {h.summary.split(" · ").slice(1).map((line, n) => (
+                        <span key={line} className="xl:block">
+                          {n > 0 && <span className="xl:hidden"> · </span>}
+                          {line}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
                 ))}
-              </div>
+              </dl>
             </div>
           </div>
         </div>
       </div>
 
       {/* trademark / demo notice */}
-      <div className="container-site relative mt-12">
-        <p className="rounded-xl border border-white/[.08] bg-white/[.03] px-5 py-4 text-[12px] leading-relaxed text-ondark-faint">{TRADEMARK_NOTICE}</p>
+      <div className="container-site relative mt-8 lg:mt-12">
+        <p className="rounded-xl border border-white/[.08] bg-white/[.03] px-4 py-3.5 text-[12px] leading-relaxed text-ondark-muted lg:px-5 lg:py-4">{TRADEMARK_NOTICE}</p>
       </div>
 
-      {/* bottom bar */}
-      <div className="container-site relative mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/[.08] py-6 text-center text-[12.5px] text-ondark-faint lg:flex-row lg:text-left">
+      {/* bottom bar (extra desktop padding keeps the floating theme/admin pills off the text) */}
+      <div
+        className={cn(
+          "container-site relative mt-5 flex flex-col-reverse items-start justify-between gap-3 border-t border-white/[.08] py-5 text-[12.5px] text-ondark-muted lg:mt-6 lg:flex-row lg:items-center lg:py-6",
+          settings.themeSwitcher && "lg:pb-[84px]",
+        )}
+      >
         <div>© {new Date().getFullYear()} {settings.siteName}. All rights reserved.</div>
-        <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:justify-end">
           {LEGAL.map((l) => (
             l.href.startsWith("/images/") ? (
-              <a key={l.href} href={l.href} className="transition hover:text-white">{l.label}</a>
+              <a key={l.href} href={l.href} className="py-1 transition hover:text-white">{l.label}</a>
             ) : (
-              <Link key={l.href} href={l.href} className="transition hover:text-white">{l.label}</Link>
+              <Link key={l.href} href={l.href} className="py-1 transition hover:text-white">{l.label}</Link>
             )
           ))}
         </nav>
@@ -182,17 +199,20 @@ export default function Footer({ settings, brands = [] }: { settings: Settings; 
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: { href: string; label: string; badge?: string }[] }) {
+const COL_TITLE = "font-display text-[13px] font-bold uppercase tracking-[0.06em] text-white";
+
+/** `wide` spans the full phone width with its links in two columns; the others sit side by side. */
+function FooterCol({ title, links, wide }: { title: string; links: { href: string; label: string; badge?: string }[]; wide?: boolean }) {
   return (
-    <div>
-      <div className={`font-display text-[13px] font-bold uppercase tracking-[0.06em] text-white`}>{title}</div>
-      <div className="mt-4 flex flex-col items-center gap-[11px] lg:items-start">
+    <div className={cn("border-t border-white/[.1] pt-5 sm:border-0 sm:pt-0", wide && "col-span-2 sm:col-span-1")}>
+      <div className={COL_TITLE}>{title}</div>
+      <div className={cn("mt-2 grid content-start gap-x-4 sm:mt-3 sm:grid-cols-1 xl:mt-4 xl:gap-y-[11px]", wide ? "grid-cols-2" : "grid-cols-1")}>
         {links.map((l) => (
-          <Link key={l.href} href={l.href} className="group inline-flex items-center gap-2 text-[13.5px] text-ondark-soft transition hover:text-white">
-            <span aria-hidden className="h-px w-0 bg-brand-primary transition-all duration-300 group-hover:w-3.5" />
+          <Link key={l.href} href={l.href} className="group inline-flex items-center py-1.5 text-[13.5px] leading-snug text-ondark-soft transition hover:text-white xl:py-0">
+            <span aria-hidden className="h-px w-0 shrink-0 bg-brand-primary transition-all duration-300 group-hover:mr-2 group-hover:w-3.5" />
             {l.label}
             {l.badge && (
-              <span className="rounded-full bg-brand-primary px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">{l.badge}</span>
+              <span className="ml-2 rounded-full bg-brand-primary px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">{l.badge}</span>
             )}
           </Link>
         ))}

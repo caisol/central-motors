@@ -13,12 +13,15 @@ export type HeroSlide = {
   /** Full-bleed background photo. */
   image?: string | null;
   imageAlt?: string;
+  /** CSS object-position used below the desktop breakpoint, where the photo is cropped to portrait. */
+  mobilePosition?: string;
   tone: string;
   cta: { href: string; label: string };
   secondary?: { href: string; label: string };
 };
 
 const INTERVAL = 6000;
+const SWIPE_MIN = 48; // px of mostly-horizontal travel that counts as a swipe
 
 const TONES: Record<string, { glow: string; accent: string; rim: string }> = {
   warm: { glow: "rgba(255,150,64,.32)", accent: "#FFB068", rim: "rgba(255,196,140,.5)" },
@@ -34,6 +37,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1); // 1 = forward, -1 = back
   const paused = useRef(false);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const n = slides.length;
   const many = n > 1;
 
@@ -54,15 +58,29 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       }
     }, INTERVAL);
     return () => clearInterval(t);
-  }, [many, n]);
+  }, [many, n, i]);
 
   if (!n) return null;
 
   return (
     <section
-      className="relative isolate min-h-[580px] overflow-hidden bg-brand-darker text-white sm:min-h-[700px] lg:min-h-[760px]"
-      onMouseEnter={() => (paused.current = true)}
-      onMouseLeave={() => (paused.current = false)}
+      className="relative isolate grid min-h-[580px] touch-pan-y grid-cols-1 overflow-hidden bg-brand-darker text-white sm:min-h-[700px] lg:min-h-[760px]"
+      // Pause on mouse hover only: a tap would otherwise stop the slider for good on touch screens.
+      onPointerEnter={(e) => e.pointerType === "mouse" && (paused.current = true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && (paused.current = false)}
+      onTouchStart={(e) => {
+        touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+      }}
+      onTouchEnd={(e) => {
+        const start = touch.current;
+        touch.current = null;
+        if (!start || !many) return;
+        const dx = e.changedTouches[0].clientX - start.x;
+        const dy = e.changedTouches[0].clientY - start.y;
+        if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        const d = dx < 0 ? 1 : -1;
+        go(i + d, d);
+      }}
     >
       {/* ── shared base backdrop (never changes) ─────────────── */}
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -78,12 +96,13 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       {slides.map((s, idx) => {
         const active = idx === i;
         const tone = TONES[s.tone] ?? TONES.cool;
+        const Heading = idx === 0 ? "h1" : "h2"; // one h1 per page
         return (
           <div
             key={idx}
             aria-hidden={!active}
             className={cn(
-              "absolute inset-0 transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(.22,.61,.36,1)] will-change-[opacity,transform]",
+              "relative min-w-0 [grid-area:1/1] transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(.22,.61,.36,1)] will-change-[opacity,transform]",
               active ? "z-[1] opacity-100 blur-0" : "z-0 opacity-0 blur-[6px]",
             )}
             style={{ transform: active ? "scale(1)" : `scale(1.05) translateX(${dir * 3}%)` }}
@@ -98,7 +117,8 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   priority={idx === 0}
                   sizes="100vw"
                   quality={80}
-                  className="object-cover object-center"
+                  className="object-cover [object-position:var(--pos)] lg:object-center"
+                  style={{ "--pos": s.mobilePosition ?? "center" } as React.CSSProperties}
                 />
               </div>
             )}
@@ -109,7 +129,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             />
 
             {/* legibility scrim */}
-            <div className="absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,rgba(4,10,20,.82),rgba(4,10,20,.55)_55%,rgba(4,10,20,.7))] lg:bg-[linear-gradient(to_right,rgba(4,10,20,.9)_8%,rgba(4,10,20,.55)_38%,rgba(4,10,20,.1)_70%)]" />
+            <div className="absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,rgba(4,10,20,.86),rgba(4,10,20,.74)_58%,rgba(4,10,20,.56)_78%,rgba(4,10,20,.36))] lg:bg-[linear-gradient(to_right,rgba(4,10,20,.92)_8%,rgba(4,10,20,.74)_40%,rgba(4,10,20,.1)_76%)]" />
 
             {/* content */}
             <div className="relative z-[3] mx-auto flex w-full max-w-[1500px] flex-col justify-start px-6 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:min-h-[760px] lg:justify-center lg:px-14 lg:pb-24 lg:pt-24">
@@ -117,16 +137,16 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 <div className={cn("hero-kicker text-[12.5px] font-bold uppercase tracking-[0.22em]", active && "animate-hero-reveal")} style={{ color: tone.accent, animationDelay: "120ms" }}>
                   {s.kicker}
                 </div>
-                <h1 className="mt-3 font-display font-black uppercase leading-[.92] tracking-tight">
+                <Heading className="mt-3 font-display font-black uppercase leading-[.92] tracking-tight">
                   {idx === 0 && <span className="sr-only">New BMW, Mercedes-Benz, Audi and Lexus vehicles at our dealership. </span>}
-                  <span className={cn("hero-lead block text-[clamp(20px,2.4vw,30px)] text-white/65", active && "animate-hero-reveal")} style={{ animationDelay: "220ms" }}>
+                  <span className={cn("hero-lead block text-[clamp(20px,2.4vw,30px)] text-white/85", active && "animate-hero-reveal")} style={{ animationDelay: "220ms" }}>
                     {s.lead}
                   </span>
                   <span className={cn("mt-0.5 block text-[clamp(38px,4.8vw,64px)] text-white [text-shadow:0_14px_50px_rgba(0,0,0,.5)]", active && "animate-hero-rise")} style={{ animationDelay: "320ms" }}>
                     {s.big}
                   </span>
-                </h1>
-                <p className={cn("mt-3 line-clamp-2 max-w-[400px] text-[14px] leading-relaxed text-ondark [text-shadow:0_2px_10px_rgba(0,0,0,.5)] sm:text-[15px] lg:mt-4 lg:line-clamp-none", active && "animate-hero-reveal")} style={{ animationDelay: "430ms" }}>
+                </Heading>
+                <p className={cn("mt-3 max-w-[400px] text-[14px] leading-relaxed text-ondark [text-shadow:0_2px_10px_rgba(0,0,0,.5)] sm:text-[15px] lg:mt-4", active && "animate-hero-reveal")} style={{ animationDelay: "430ms" }}>
                   {s.sub}
                 </p>
                 <div className={cn("mt-5 flex flex-wrap items-center gap-3 lg:mt-7", active && "animate-hero-reveal")} style={{ animationDelay: "530ms" }}>

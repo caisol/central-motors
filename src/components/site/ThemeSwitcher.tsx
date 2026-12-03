@@ -6,7 +6,8 @@ import { THEMES, THEME_COOKIE, THEME_PARAM, isTheme, type ThemeId } from "@/lib/
 import { cn } from "@/lib/utils";
 
 /**
- * Floating "Theme" button (bottom-left). Picking a theme:
+ * "Theme" button: floating bottom-left on desktop; on narrower screens it sits in its own
+ * strip below the footer so it never covers forms or links. Picking a theme:
  *   - re-colours the page at once (data-theme on <html>),
  *   - remembers it in the cm_theme cookie for later visits,
  *   - puts ?theme=<id> in the address bar so the link can be shared.
@@ -50,12 +51,15 @@ export default function ThemeSwitcher() {
   }
 
   return (
-    <div ref={box} className="fixed bottom-5 left-5 z-[150] print:hidden">
+    <div
+      ref={box}
+      className="relative z-[150] border-t border-white/[.08] bg-brand-darker px-5 py-4 print:hidden sm:px-8 lg:fixed lg:bottom-5 lg:left-5 lg:border-0 lg:bg-transparent lg:p-0"
+    >
       {open && (
         <div
           role="radiogroup"
           aria-label="Site theme"
-          className="absolute bottom-[56px] left-0 w-[268px] rounded-2xl border border-line bg-white p-2 shadow-liftlg"
+          className="absolute bottom-[68px] left-5 w-[268px] sm:left-8 lg:bottom-[56px] lg:left-0 rounded-2xl border border-line bg-white p-2 shadow-liftlg"
         >
           <div className="px-2.5 pb-1.5 pt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-muted">Choose a theme</div>
           {THEMES.map((t) => {

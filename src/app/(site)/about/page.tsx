@@ -66,8 +66,8 @@ export default function AboutPage() {
       <section className="mt-16 bg-brand-dark">
         <div className="container-site grid grid-cols-2 gap-5 py-12 lg:grid-cols-4">
           {aboutStats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 60}>
-              <div className="font-display text-[40px] font-black leading-none text-white">{s.num}</div>
+            <Reveal key={s.label} delay={i * 60} className="min-w-0">
+              <div className="break-words font-display text-[clamp(26px,7.5vw,40px)] font-black leading-none text-white">{s.num}</div>
               <div className="mt-1.5 text-[13.5px] font-medium text-ondark-muted">{s.label}</div>
             </Reveal>
           ))}
